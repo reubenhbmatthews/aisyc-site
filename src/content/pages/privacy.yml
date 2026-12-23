@@ -2,15 +2,43 @@ heading: Privacy
 form_note: Read our [privacy page](/privacy/) to see how we use your details.
 sections:
   - heading: What we collect
-    text: '[What each form asks for: mailing list, event sign-up, start a local group and petition.]'
+    text: >-
+      AI Safety Youth Coalition runs this website. [Name of the person or people
+      responsible] is responsible for your details.
+
+
+      Mailing list: your email. Petition: your email and country. Event sign-up:
+      your name, email and the event. Start a local group: your name, age,
+      location, email and what you tell us about why you care.
   - heading: Why we collect it
-    text: '[What you use the details for, and your legal basis for using them.]'
+    text: >-
+      We use your details only for what you gave them for: sending you news,
+      counting your signature, running events or helping you start a group. We
+      do this because you agreed to it when you sent the form. You can change
+      your mind at any time by emailing us.
   - heading: Who can see it
-    text: '[Who in the group can see the details, and which services store them, such as Netlify.]'
+    text: >-
+      Only [who, e.g. our two lead organisers] can see your details. Netlify,
+      which runs our website, stores them for us. We never sell them or make
+      them public.
+
+
+      Some parts of the site use other services, which can see your IP address:
+      Google (fonts), OpenStreetMap (the map) and postcodes.io (the town or
+      postcode you search for). If you join our WhatsApp group, other members
+      can see your phone number.
   - heading: How long we keep it
-    text: '[How long you keep details, and when you delete them.]'
+    text: >-
+      Mailing list: until you ask to leave. Events: [3 months] after the event.
+      Petition: until [1 month] after we hand it in. Local groups: while you run
+      the group. After that, we delete them.
   - heading: If you are under 13
-    text: '[What someone under 13 should do before sending you their details.]'
+    text: >-
+      Please don't send us your details. If you think someone under 13 has,
+      email us and we'll delete them.
   - heading: Your rights
-    text: '[How someone can see, correct or delete their details.]'
+    text: >-
+      You can ask to see, correct or delete your details by emailing us. If
+      you're unhappy with how we've used them, you can write an email to
+      aisafetyyouthcoalition@gmail.com and we will address any concern!
 contact_heading: Contact us
