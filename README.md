@@ -1,6 +1,6 @@
 # AI Safety Youth Coalition website
 
-The code and content for [aisyc.com](https://aisyc.com). Edit the site in **Pages CMS**, check it on the **preview site**, then press **Publish**.
+The code and content for [aisyc.org](https://aisyc.org). Edit the site in **Pages CMS**, check it on the **preview site**, then press **Publish**.
 
 ## Edit the site
 
@@ -18,7 +18,7 @@ The code and content for [aisyc.com](https://aisyc.com). Edit the site in **Page
 | Words and photos on a page | Page text |
 | WhatsApp link and QR code, contact email, social links | Settings |
 
-Your changes show on the preview site after a minute or two: `https://drafts--YOUR-SITE.netlify.app`
+Your changes show on the preview site after a minute or two: `https://drafts--aisyc-site.netlify.app`
 
 ### Publish
 
@@ -72,22 +72,22 @@ Then, on GitHub, go to **Settings > General > Default branch** and choose **draf
 2. Open the project on the `drafts` branch.
 3. Invite other editors by email from **Collaborators**. They don't need a GitHub account.
 
-### 4. Point aisyc.com at Netlify
+### 4. Point aisyc.org at Netlify
 
-The domain stays registered at Hostinger.
+The domain is registered at GoDaddy and stays there.
 
-1. In Netlify, open the site's domain settings and add `aisyc.com`. Netlify adds `www.aisyc.com` too.
-2. In Hostinger, open the DNS settings for `aisyc.com`.
-3. Delete any existing A, AAAA, ALIAS or CNAME records for `@` and `www`. Leave MX and TXT records alone, because they run your email.
-4. Add these two records:
+1. In Netlify, open the site's domain settings and add `aisyc.org`. Netlify adds `www.aisyc.org` too.
+2. In GoDaddy, open the DNS settings for `aisyc.org`.
+3. Delete the existing A records for `@`. If GoDaddy won't let you, disconnect its website builder or domain forwarding first.
+4. Set these two records:
 
    | Type | Name | Points to |
    | --- | --- | --- |
-   | ALIAS | `@` | `apex-loadbalancer.netlify.com` |
-   | CNAME | `www` | `YOUR-SITE.netlify.app` |
+   | A | `@` | `75.2.60.5` |
+   | CNAME | `www` | `aisyc-site.netlify.app` |
 
-   If Hostinger doesn't offer ALIAS, add an A record for `@` that points to `75.2.60.5` instead.
-5. Wait for it to take effect. It's often quick but can take up to a day. Netlify then sets up the secure `https` address itself.
+5. Leave the NS and SOA records alone, and any MX or TXT records if you add email later.
+6. Wait for it to take effect. It's often quick but can take up to a day. Netlify then sets up the secure `https` address itself.
 
 If Netlify shows different values for your site, use those.
 

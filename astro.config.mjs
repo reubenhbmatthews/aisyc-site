@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://aisyc.com',
+  site: 'https://aisyc.org',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
 });
