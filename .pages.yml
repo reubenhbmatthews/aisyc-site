@@ -128,6 +128,7 @@ content:
               - { name: text, label: Text, type: text }
           - { name: news_heading, label: 'News: heading', type: string }
           - { name: news_link, label: 'News: link', type: string }
+          - { name: news_empty, label: 'News: heading when there are no events', type: string }
           - { name: donate_heading, label: 'Donations: heading', type: string }
           - { name: donate_text, label: 'Donations: text', type: text }
           - { name: donate_often_label, label: 'Donations: how often label', type: string }

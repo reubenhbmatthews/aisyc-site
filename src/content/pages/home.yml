@@ -36,6 +36,7 @@ stand_items:
     text: '-'
 news_heading: Latest news
 news_link: See all events
+news_empty: Events coming soon
 donate_heading: Donations
 donate_text: Donations aren’t open yet. [Join the mailing list](#mailing-list) and we’ll tell you when they are.
 donate_often_label: How often

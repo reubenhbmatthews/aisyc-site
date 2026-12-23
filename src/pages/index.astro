@@ -110,10 +110,15 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
             {leadImage ? (
               <Image class="slot shot" src={leadImage} alt={lead?.data.image_alt ?? ''} widths={[400, 700, 1000, 1300]} sizes="(max-width: 960px) 92vw, 640px" quality={65} />
             ) : (
-              (!lead || !lead.data.image) && <div class="slot shot">Event photo</div>
+              (!lead || !lead.data.image) && <div class="slot shot"></div>
             )}
-            <p class="when">{lead ? [dateParts(lead.data.date).full, lead.data.place].filter(Boolean).join(', ') : '[Date], [place]'}</p>
-            <h3 class="leadtitle"><a href={lead ? `/events/#${lead.id}` : '/events/'}>{lead ? lead.data.title : '[Biggest news goes here]'}</a></h3>
+            {/* Until the first event is added, "covered" hides the sample details behind a plain box. */}
+            {lead ? (
+              <p class="when">{[dateParts(lead.data.date).full, lead.data.place].filter(Boolean).join(', ')}</p>
+            ) : (
+              <p class="when covered" aria-hidden="true">[Date], [place]</p>
+            )}
+            <h3 class="leadtitle"><a href={lead ? `/events/#${lead.id}` : '/events/'}>{lead ? lead.data.title : t.news_empty || 'Events coming soon'}</a></h3>
             <p class="leadtext" set:html={rich(lead ? lead.data.text : '-\n-')} />
           </article>
           <div class="stack side">
@@ -131,7 +136,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
                   );
                 })
               : ['[Event name]', '[Event name]', '-'].map((name) => (
-                  <article class="dated">
+                  <article class="dated covered" aria-hidden="true" inert>
                     <div class="tile"><b>00</b><span>Month</span></div>
                     <div class="stack" style="--gap: 8px">
                       <h3><a href="/events/">{name}</a></h3>
@@ -239,6 +244,9 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .newshead a { display: flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 700; }
   .shot { aspect-ratio: 16 / 8; height: auto; }
   .when { font-weight: 700; color: #a01418; }
+  .covered { position: relative; }
+  .covered::after { content: ''; position: absolute; inset: 0; background: var(--orange); }
+  p.covered { align-self: flex-start; }
   .leadtitle { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
   .leadtext { max-width: 54ch; }
   .leadtitle a, .side a { text-decoration: none; }
