@@ -3,9 +3,15 @@ import { getPage } from '../lib/content';
 import { rich } from '../lib/text';
 
 // One of our forms: saved by Netlify Forms, with a hidden field that catches spam bots.
-interface Props { name: string; success: string; class?: string }
+interface Props {
+  name: string;
+  success: string;
+  class?: string;
+  /** Set to false when the page shows the privacy line somewhere else. */
+  privacy?: boolean;
+}
 // `rest` carries the page's style marker, so each page can style its own form.
-const { name, success, class: classes, ...rest } = Astro.props;
+const { name, success, class: classes, privacy = true, ...rest } = Astro.props;
 const { form_note } = await getPage('privacy');
 ---
 <form name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" data-success={success} class:list={['stack', classes]} {...rest}>
@@ -14,7 +20,7 @@ const { form_note } = await getPage('privacy');
   <slot />
   <p role="status" class="status" data-status></p>
   <slot name="after" />
-  <p class="small" set:html={rich(form_note)} />
+  {privacy && <p class="small" set:html={rich(form_note)} />}
 </form>
 
 <script>

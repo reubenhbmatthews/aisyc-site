@@ -9,6 +9,7 @@ import { dateParts, getEvents, getPage, getSettings, getUpload } from '../lib/co
 import { rich, safeUrl } from '../lib/text';
 
 const t = await getPage('home');
+const { form_note } = await getPage('privacy');
 const settings = await getSettings();
 const waLink = safeUrl(settings.whatsapp_link);
 const qr = getUpload(settings.whatsapp_qr);
@@ -39,7 +40,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
         <div class="stack" style="--gap: 12px">
           <h2 class="h2 tight orange fight">{t.join_heading}</h2>
           <a class="btn cream wa" href={waLink} target="_blank" rel="noopener" data-wa>{t.whatsapp_button}</a>
-          <NetlifyForm name="mailing-list" success={t.mailing_success} class="mailing">
+          <NetlifyForm name="mailing-list" success={t.mailing_success} class="mailing" privacy={false}>
             <div class="row">
               <input class="input" type="email" name="email" required aria-label="Your email address" autocomplete="email" placeholder="you@example.com" />
               <button type="submit" class="btn orange">{t.mailing_button}</button>
@@ -52,6 +53,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
               <p set:html={rich(t.action_text)} />
             </div>
           </div>
+          <p class="privacy" set:html={rich(form_note)} />
         </div>
       </div>
     </div>
@@ -213,6 +215,8 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
   .act .btn { flex: 1 1 240px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.5; }
   .act > div { flex: 1 1 200px; }
+  .privacy { font-size: 13px; }
+  .privacy :global(a) { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .five { font-size: 20px; font-weight: 700; }
 
   dialog { box-sizing: border-box; width: min(360px, calc(100vw - 40px)); padding: 28px; border: 0; background: var(--cream); color: var(--ink); text-align: center; }
