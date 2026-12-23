@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { getUi } from '../lib/content';
+import { basePath, langCodes, langOf, LANGS, localise } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -10,12 +12,18 @@ interface Props {
   /** Pages with the large orange header put the menu inside it themselves. */
   nav?: boolean;
 }
-const { title, description = 'We’re a coalition of young people fighting for a say in the future of AI.', class: name, nav = false } = Astro.props;
+const lang = langOf(Astro.url);
+const ui = await getUi(lang);
+const path = basePath(Astro.url);
+const { title, description = ui.description, class: name, nav = false } = Astro.props;
 // Netlify sets CONTEXT. Only the live site should turn up in search engines.
 const hidden = process.env.CONTEXT !== undefined && process.env.CONTEXT !== 'production';
+// The design's fonts have no Arabic or Chinese letters, so those pages load a matching pair.
+const extraFonts = { ar: '&family=Lalezar&family=Noto+Sans+Arabic:wght@400;500;600;700', zh: '&family=Noto+Sans+SC:wght@400;500;600;700;900' };
+const fonts = `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Schibsted+Grotesk:wght@400;500;600;700${extraFonts[lang as 'ar'] ?? ''}&display=swap`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={LANGS[lang].html} dir={LANGS[lang].rtl ? 'rtl' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,6 +31,8 @@ const hidden = process.env.CONTEXT !== undefined && process.env.CONTEXT !== 'pro
     <meta name="description" content={description} />
     {hidden && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {langCodes.map((l) => <link rel="alternate" hreflang={LANGS[l].html} href={new URL(localise(path, l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -30,11 +40,11 @@ const hidden = process.env.CONTEXT !== undefined && process.env.CONTEXT !== 'pro
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href={fonts} />
   </head>
   <body>
     <div class:list={['page', name]}>
-      <a class="skip" href="#content">Skip to content</a>
+      <a class="skip" href="#content">{ui.skip}</a>
       {nav && <SiteNav />}
       <slot />
       <SiteFooter />

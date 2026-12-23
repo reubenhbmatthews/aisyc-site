@@ -1,0 +1,22 @@
+heading: Agir
+email_heading: Écris à tes représentants
+country_label: Ton pays
+uk_help: 'Va sur ce site pour trouver ton député ou ta députée (MP) et regarde comment t’adresser à cette personne dans l’e-mail : [https://members.parliament.uk/](https://members.parliament.uk/)'
+template_label: Modèle d’e-mail
+templates:
+  - label: Je veux un rendez-vous
+  - label: Je ne veux pas de rendez-vous
+gmail_button: Ouvrir dans Gmail
+copy_button: Copier le texte
+groups_heading: Trouve ton groupe local
+groups_label: Ta ville
+groups_button: Chercher
+groups_help: Tu ne trouves pas de groupe ? Descends plus bas.
+photo_alt: Des personnes assises autour d’une table
+photo_caption: AISYC Londres, première réunion
+start_heading: Crée un groupe local
+start_text: Remplis le formulaire et crée un groupe près de chez toi en 3 minutes.
+start_question: Pour quoi te bats-tu quand il s’agit de l’IA et de notre avenir ?
+start_question_hint: Quelques mots suffisent
+start_button: Envoyer pour créer ton groupe !
+start_success: Merci. Nous avons reçu tes informations et nous te contacterons pour créer ton groupe.

@@ -1,24 +1,27 @@
 ---
 import { Image } from 'astro:assets';
-import Layout from '../layouts/Layout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import { getPage, getUpload } from '../lib/content';
-import { paragraphs, rich } from '../lib/text';
-const t = await getPage('about');
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getPage, getUpload } from '../../lib/content';
+import { langOf, langPaths } from '../../lib/i18n';
+import { paragraphs, rich } from '../../lib/text';
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = await getPage('about', lang);
 const photo = getUpload(t.photo);
 ---
-<Layout title="About us | AI Safety Youth Coalition">
+<Layout title={`${t.heading} | AI Safety Youth Coalition`}>
   <PageHeader heading={t.heading} circleTop={300} />
   <main id="content" class="main">
     <div class="cols" style="--col: 460px; --gap: 64px">
       <div class="stack" style="--gap: 32px">
-        <p class="intro" set:html={rich(t.intro)} />
-        {paragraphs(t.text).map((p) => <p class="measure" set:html={rich(p)} />)}
+        <p class="intro" set:html={rich(t.intro, lang)} />
+        {paragraphs(t.text).map((p) => <p class="measure" set:html={rich(p, lang)} />)}
       </div>
       {photo ? (
         <Image class="slot team" src={photo} alt={t.photo_alt || 'Team photo'} widths={[400, 700, 1000, 1300]} sizes="(max-width: 1040px) 92vw, 640px" quality={65} />
       ) : (
-        <div class="slot team">Team photo</div>
+        <div class="slot team">{t.photo_alt}</div>
       )}
     </div>
   </main>

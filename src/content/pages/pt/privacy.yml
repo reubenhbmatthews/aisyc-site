@@ -1,0 +1,22 @@
+heading: Privacidade
+form_note: Leia a nossa [página de privacidade](/privacy/) para saber como usamos os seus dados.
+sections:
+  - heading: O que coletamos
+    text: |-
+      A AI Safety Youth Coalition mantém este site. [Nome da pessoa ou das pessoas responsáveis] é responsável pelos seus dados.
+
+      Lista de e-mails: seu e-mail. Petição: seu e-mail e país. Inscrição em eventos: seu nome, e-mail e o evento. Criar um grupo local: seu nome, idade, localização, e-mail e o que você nos contar sobre por que se importa.
+  - heading: Por que coletamos
+    text: 'Usamos os seus dados apenas para o motivo pelo qual você os forneceu: enviar novidades, contar a sua assinatura, organizar eventos ou ajudar você a criar um grupo. Fazemos isso porque você concordou ao enviar o formulário. Você pode mudar de ideia a qualquer momento, enviando um e-mail para nós.'
+  - heading: Quem pode ver
+    text: |-
+      Apenas [quem, por ex. as duas pessoas que lideram a organização] pode ver os seus dados. A Netlify, que hospeda o nosso site, armazena os dados para nós. Nunca vendemos nem divulgamos os seus dados.
+
+      Algumas partes do site usam outros serviços, que podem ver o seu endereço IP: Google (fontes), OpenStreetMap (o mapa) e postcodes.io (a cidade ou o código postal que você busca). Se você entrar no nosso grupo do WhatsApp, os outros membros poderão ver o seu número de telefone.
+  - heading: Por quanto tempo guardamos
+    text: 'Lista de e-mails: até você pedir para sair. Eventos: [3 meses] após o evento. Petição: até [1 mês] após a entrega. Grupos locais: enquanto você coordenar o grupo. Depois disso, apagamos os dados.'
+  - heading: Se você tem menos de 13 anos
+    text: Por favor, não nos envie os seus dados. Se você acha que alguém com menos de 13 anos enviou, escreva para nós e apagaremos os dados.
+  - heading: Seus direitos
+    text: Você pode pedir para ver, corrigir ou apagar os seus dados escrevendo para nós. Se não concordar com a forma como os usamos, envie um e-mail para aisafetyyouthcoalition@gmail.com e trataremos de qualquer preocupação.
+contact_heading: Fale conosco

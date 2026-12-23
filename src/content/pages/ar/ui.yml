@@ -1,0 +1,76 @@
+menu_find: المجموعات المحلية
+menu_action: تحرّكوا
+menu_donate: تبرعوا
+menu_events: الفعاليات
+menu_about: من نحن
+menu_resources: الموارد
+menu_petition: وقّعوا العريضة
+footer_home: الرئيسية
+footer_join: انضموا
+footer_resources: الموارد
+footer_action: تحرّكوا
+footer_petition: العريضة
+footer_events: الفعاليات
+footer_about: من نحن
+footer_donate: تبرعوا
+footer_heading: تابعونا
+footer_button: وقّعوا العريضة
+credit_label: 'الخلفية:'
+credit_place: كهف الأيدي، الأرجنتين
+credit_text: أول فن بشري
+description: نحن تحالف من الشباب نناضل ليكون لنا رأي في مستقبل الذكاء الاصطناعي.
+menu_name: القائمة الرئيسية
+logo_alt: AI Safety Youth Coalition، الصفحة الرئيسية
+language: اللغة
+skip: انتقل إلى المحتوى
+hand_alt: بصمة يد بالطلاء الأحمر تشبه رسوم الكهوف
+close: إغلاق
+qr_missing: رمز QR لواتساب
+every_month: كل شهر
+just_once: مرة واحدة
+give_month: تبرعوا بـ {amount} شهريًا
+give_once: تبرعوا بـ {amount}
+label_email: بريدكم الإلكتروني
+label_name: اسمكم
+label_country: بلدكم
+label_age: العمر
+label_location: موقعكم
+label_event: الفعالية
+age_under: أقل من 13
+age_over: أكثر من 25
+bad_email: أدخلوا بريدًا إلكترونيًا كاملًا، مثل you@example.com.
+bad_empty: املؤوا هذا الحقل.
+need_name: أدخلوا اسمكم.
+need_country: أدخلوا بلدكم.
+need_location: أدخلوا موقعكم.
+sending: جارٍ الإرسال…
+send_failed: تعذّر الإرسال. تحققوا من الاتصال وحاولوا مرة أخرى.
+nearest: أقرب المجموعات إلى {place}
+no_groups: لا توجد مجموعات بعد.
+under_mile: على بُعد أقل من ميل
+one_mile: على بُعد ميل واحد
+miles: 'المسافة: {n} ميل'
+join_group: انضموا إلى هذه المجموعة على واتساب
+join_short: انضموا على واتساب
+place_empty: أدخلوا مدينتكم أو الرمز البريدي.
+place_unknown: لم نعثر على هذا المكان. تحققوا من الكتابة أو جرّبوا الرمز البريدي.
+place_down: البحث لا يعمل حاليًا. حاولوا مرة أخرى بعد قليل.
+map: خريطة المجموعات المحلية
+country_uk: المملكة المتحدة
+country_ca: كندا
+country_au: أستراليا
+country_nz: نيوزيلندا
+mail_to: إلى
+mail_to_hint: ممثلكم
+mail_subject: الموضوع
+mail_message: نص الرسالة
+mail_note: الرسالة مكتوبة بالإنجليزية ليتمكن ممثلكم من قراءتها.
+copied: تم النسخ
+more: اعرفوا المزيد
+download: تنزيل
+full_screen: فتح بملء الشاشة
+petition_pdf: ملف العريضة PDF
+copy_link: نسخ الرابط
+link_copied: تم نسخ الرابط.
+insta_copied: تم نسخ الرابط. الصقوه في قصتكم أو نبذتكم على إنستغرام.
+copy_by_hand: 'انسخوا هذا الرابط: {url}'

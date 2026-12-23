@@ -1,0 +1,22 @@
+heading: 采取行动
+email_heading: 给你的议员写信
+country_label: 你所在的国家
+uk_help: 请在此网站查找你所在选区的议员（MP），并留意邮件中应如何称呼对方：[https://members.parliament.uk/](https://members.parliament.uk/)
+template_label: 邮件模板
+templates:
+  - label: 我想与议员见面
+  - label: 我不想见面
+gmail_button: 在 Gmail 中打开
+copy_button: 复制文本
+groups_heading: 查找你附近的小组
+groups_label: 你所在的城镇或城市
+groups_button: 查找小组
+groups_help: 找不到小组？请向下滚动。
+photo_alt: 几个人围坐在桌旁
+photo_caption: AISYC 伦敦小组，第一次聚会
+start_heading: 创建本地小组
+start_text: 填写表单，3 分钟即可在你的地区创建小组。
+start_question: 面对 AI 与我们的未来，你为何而战？
+start_question_hint: 简短说明即可
+start_button: 提交，我们来帮你创建小组！
+start_success: 谢谢。我们已收到你的信息，会就创建小组与你联系。

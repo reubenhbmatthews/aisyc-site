@@ -1,3 +1,5 @@
+import { localise, type Lang } from './i18n';
+
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -9,11 +11,12 @@ export function safeUrl(url?: string | null): string {
 
 /**
  * Turns editor text into HTML: line breaks, **bold** and [link text](address).
+ * Links to our own pages stay in the reader's language.
  * Plain [square brackets] are left alone, because they mark placeholders.
  */
-export function rich(value: unknown): string {
+export function rich(value: unknown, lang: Lang = 'en'): string {
   return escape(String(value ?? '').trim())
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, url) => (safeUrl(url) ? `<a href="${url}">${label}</a>` : all))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, url) => (safeUrl(url) ? `<a href="${localise(url, lang)}"${label.startsWith('http') ? ' dir="ltr"' : ''}>${label}</a>` : all))
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\r?\n/g, '<br>');
 }

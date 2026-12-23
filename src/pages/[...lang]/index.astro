@@ -1,15 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import Layout from '../layouts/Layout.astro';
-import SiteNav from '../components/SiteNav.astro';
-import GroupFinder from '../components/GroupFinder.astro';
-import GroupPhoto from '../components/GroupPhoto.astro';
-import NetlifyForm from '../components/NetlifyForm.astro';
-import { dateParts, getEvents, getPage, getSettings, getUpload } from '../lib/content';
-import { rich, safeUrl } from '../lib/text';
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import GroupFinder from '../../components/GroupFinder.astro';
+import GroupPhoto from '../../components/GroupPhoto.astro';
+import NetlifyForm from '../../components/NetlifyForm.astro';
+import { dateParts, getEvents, getPage, getSettings, getUi, getUpload } from '../../lib/content';
+import { langOf, langPaths, localise } from '../../lib/i18n';
+import { rich, safeUrl } from '../../lib/text';
 
-const t = await getPage('home');
-const { form_note } = await getPage('privacy');
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = await getPage('home', lang);
+const ui = await getUi(lang);
+const { form_note } = await getPage('privacy', lang);
 const settings = await getSettings();
 const waLink = safeUrl(settings.whatsapp_link);
 const qr = getUpload(settings.whatsapp_qr);
@@ -29,31 +33,31 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
     <div class="top">
       <div class="nav"><SiteNav /></div>
       <div class="hero">
-        <h1 set:html={rich(t.hero_heading)} />
-        <img src="/images/handprint.svg" width="400" height="400" alt="A handprint stencilled in red paint, like a cave painting" />
+        <h1 set:html={rich(t.hero_heading, lang)} />
+        <img src="/images/handprint.svg" width="400" height="400" alt={ui.hand_alt} />
       </div>
     </div>
 
     <div id="mailing-list">
       <div class="inner cols">
-        <div class="intro"><p class="lede" set:html={rich(t.intro)} /></div>
+        <div class="intro"><p class="lede" set:html={rich(t.intro, lang)} /></div>
         <div class="stack" style="--gap: 12px">
           <h2 class="h2 tight orange fight">{t.join_heading}</h2>
           <a class="btn cream wa" href={waLink} target="_blank" rel="noopener" data-wa>{t.whatsapp_button}</a>
           <NetlifyForm name="mailing-list" success={t.mailing_success} class="mailing" privacy={false}>
             <div class="row">
-              <input class="input" type="email" name="email" required aria-label="Your email address" autocomplete="email" placeholder="you@example.com" />
+              <input class="input" type="email" name="email" required aria-label={ui.label_email} autocomplete="email" placeholder="you@example.com" />
               <button type="submit" class="btn orange">{t.mailing_button}</button>
             </div>
           </NetlifyForm>
           <div class="act">
-            <a class="btn red" href="/take-action/">{t.action_button}</a>
+            <a class="btn red" href={localise('/take-action/', lang)}>{t.action_button}</a>
             <div>
               <p class="five">{t.action_heading}</p>
-              <p set:html={rich(t.action_text)} />
+              <p set:html={rich(t.action_text, lang)} />
             </div>
           </div>
-          <p class="privacy" set:html={rich(form_note)} />
+          <p class="privacy" set:html={rich(form_note, lang)} />
         </div>
       </div>
     </div>
@@ -62,13 +66,13 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   <dialog id="wa-popup" aria-labelledby="wa-title">
     <h2 id="wa-title">{t.whatsapp_button}</h2>
     {qr ? (
-      <Image class="qr" src={qr} alt="QR code for the WhatsApp group" width={480} quality={95} loading="eager" />
+      <Image class="qr" src={qr} alt={ui.qr_missing} width={480} quality={95} loading="eager" />
     ) : (
-      <div class="qr">WhatsApp QR code</div>
+      <div class="qr">{ui.qr_missing}</div>
     )}
     <p>{t.whatsapp_popup_text}</p>
     <a href={waLink} target="_blank" rel="noopener">{t.whatsapp_popup_link}</a>
-    <form method="dialog"><button class="btn dark">Close</button></form>
+    <form method="dialog"><button class="btn dark">{ui.close}</button></form>
   </dialog>
 
   <main>
@@ -79,7 +83,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
             <h2 class="h2">{t.groups_heading}</h2>
             <GroupFinder label={t.groups_label} button={t.groups_button} />
           </div>
-          <p class="help" set:html={rich(t.groups_help)} />
+          <p class="help" set:html={rich(t.groups_help, lang)} />
         </div>
         <GroupPhoto src={t.photo} alt={t.photo_alt} caption={t.photo_caption} />
       </div>
@@ -91,8 +95,8 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
         <div class="stack" style="--gap: 32px">
           {(t.stand_items ?? []).map((item: any) => (
             <div class="cols" style="--gap: 12px 64px; align-items: stretch">
-              <h3 set:html={rich(item.heading)} />
-              <p set:html={rich(item.text)} />
+              <h3 set:html={rich(item.heading, lang)} />
+              <p set:html={rich(item.text, lang)} />
             </div>
           ))}
         </div>
@@ -103,7 +107,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
       <div class="wrap stack" style="--gap: 32px">
         <div class="newshead">
           <h2 class="h2">{t.news_heading}</h2>
-          <a href="/events/">{t.news_link}</a>
+          <a href={localise('/events/', lang)}>{t.news_link}</a>
         </div>
         <div class="cols" style="--col: 420px; --gap: 32px 64px; align-items: stretch">
           <article class="stack">
@@ -114,23 +118,23 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
             )}
             {/* Until the first event is added, "covered" hides the sample details behind a box in the background colour. */}
             {lead ? (
-              <p class="when">{[dateParts(lead.data.date).full, lead.data.place].filter(Boolean).join(', ')}</p>
+              <p class="when">{[dateParts(lead.data.date, lang).full, lead.data.place].filter(Boolean).join(', ')}</p>
             ) : (
               <p class="when covered" aria-hidden="true">[Date], [place]</p>
             )}
-            <h3 class="leadtitle"><a href={lead ? `/events/#${lead.id}` : '/events/'}>{lead ? lead.data.title : t.news_empty || 'Events coming soon'}</a></h3>
-            <p class="leadtext" set:html={rich(lead ? lead.data.text : '-\n-')} />
+            <h3 class="leadtitle"><a href={localise(lead ? `/events/#${lead.id}` : '/events/', lang)}>{lead ? lead.data.title : t.news_empty || 'Events coming soon'}</a></h3>
+            <p class="leadtext" set:html={rich(lead ? lead.data.text : '-\n-', lang)} />
           </article>
           <div class="stack side">
             {lead
               ? others.map((e) => {
-                  const d = dateParts(e.data.date);
+                  const d = dateParts(e.data.date, lang);
                   return (
                     <article class="dated">
                       <div class:list={['tile', d.month.length > 7 && 'long']}><b>{d.day}</b><span>{d.month}</span></div>
                       <div class="stack" style="--gap: 8px">
-                        <h3><a href={`/events/#${e.id}`}>{e.data.title}</a></h3>
-                        <p set:html={rich(e.data.text)} />
+                        <h3><a href={localise(`/events/#${e.id}`, lang)}>{e.data.title}</a></h3>
+                        <p set:html={rich(e.data.text, lang)} />
                       </div>
                     </article>
                   );
@@ -139,7 +143,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
                   <article class="dated covered" aria-hidden="true" inert>
                     <div class="tile"><b>00</b><span>Month</span></div>
                     <div class="stack" style="--gap: 8px">
-                      <h3><a href="/events/">{name}</a></h3>
+                      <h3><a href={localise('/events/', lang)}>{name}</a></h3>
                       <p>-</p>
                     </div>
                   </article>
@@ -154,13 +158,13 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
       <div class="give">
         <div class="stack" style="--gap: 12px; text-align: center">
           <h2 class="h2">{t.donate_heading}</h2>
-          <p class="closed" set:html={rich(t.donate_text)} />
+          <p class="closed" set:html={rich(t.donate_text, lang)} />
         </div>
         <fieldset>
           <legend>{t.donate_often_label}</legend>
           <div class="freqs">
-            <button type="button" class="pick" data-monthly="true" aria-pressed="true">Every month</button>
-            <button type="button" class="pick" data-monthly="false" aria-pressed="false">Just once</button>
+            <button type="button" class="pick" data-monthly="true" aria-pressed="true">{ui.every_month}</button>
+            <button type="button" class="pick" data-monthly="false" aria-pressed="false">{ui.just_once}</button>
           </div>
         </fieldset>
         <fieldset>
@@ -170,7 +174,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
           </div>
         </fieldset>
         <!-- Payments aren't open yet, so this goes to the mailing list. -->
-        <a class="btn orange" href="#mailing-list" data-give>Donate £{chosen} a month</a>
+        <a class="btn orange" href="#mailing-list" data-give data-month={ui.give_month} data-once={ui.give_once}>{ui.give_month.replace('{amount}', lang === 'ar' ? `\u2066£${chosen}\u2069` : `£${chosen}`)}</a>
       </div>
     </section>
   </main>
@@ -194,7 +198,10 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
       b.addEventListener('click', () => {
         all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         const on = (s: string) => document.querySelector<HTMLElement>(`${s}[aria-pressed="true"]`)!.dataset;
-        give.textContent = `Donate £${on('[data-amount]').amount}${on('[data-monthly]').monthly === 'true' ? ' a month' : ''}`;
+        const words = on('[data-monthly]').monthly === 'true' ? give.dataset.month! : give.dataset.once!;
+        const amount = `£${on('[data-amount]').amount}`;
+        // In Arabic, invisible marks keep the pound sign on the left of the number.
+        give.textContent = words.replace('{amount}', () => (document.dir === 'rtl' ? `\u2066${amount}\u2069` : amount));
       }),
     );
   press('[data-monthly]');
@@ -205,8 +212,8 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .top { position: relative; overflow-x: clip; background: var(--orange); }
   .nav { position: relative; z-index: 3; }
   .hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2vw; padding: 0 var(--gutter) 20px; }
-  h1 { position: relative; z-index: 1; flex: none; font-family: var(--display); font-weight: 400; font-size: min(5.8vw, 96px); line-height: 1.06; letter-spacing: -0.01em; }
-  .hero img { display: block; flex: 0 1 min(27vw, 480px); min-width: 0; height: auto; margin-right: min(10vw, 160px); aspect-ratio: 1 / 1; transform: rotate(30deg) scale(1.38); }
+  h1 { position: relative; z-index: 1; flex: none; font-family: var(--display); font-weight: var(--display-weight); font-size: min(5.8vw, 96px); line-height: 1.06; letter-spacing: -0.01em; }
+  .hero img { display: block; flex: 0 1 min(27vw, 480px); min-width: 0; height: auto; margin-inline-end: min(10vw, 160px); aspect-ratio: 1 / 1; transform: rotate(30deg) scale(1.38); }
 
   #mailing-list { position: relative; z-index: 2; background: var(--ink); color: var(--cream); }
   #mailing-list > .inner { max-width: 1440px; margin: 0 auto; padding: 32px var(--gutter) 44px; box-sizing: border-box; --gap: 32px 64px; align-items: end; }
@@ -236,7 +243,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .help :global(a) { font-weight: 700; }
 
   .stand { background: var(--red); color: var(--cream); }
-  .stand h3 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; text-wrap: balance; }
+  .stand h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(22px, 2vw, 30px); line-height: 1.2; text-wrap: balance; }
   .stand p { max-width: 50ch; font-size: 19px; text-wrap: pretty; }
 
   .news { background: var(--cream); }
@@ -247,7 +254,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .covered { position: relative; }
   .covered::after { content: ''; position: absolute; inset: 0; background: var(--cream); }
   p.covered { align-self: flex-start; }
-  .leadtitle { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
+  .leadtitle { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
   .leadtext { max-width: 54ch; }
   .leadtitle a, .side a { text-decoration: none; }
   .leadtitle a:hover, .side a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
@@ -262,13 +269,13 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .closed { font-size: 20px; text-wrap: balance; }
   .freqs, .amounts { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 8px; }
   .freqs .pick { height: 56px; }
-  .amounts .pick { height: 64px; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); }
+  .amounts .pick { height: 64px; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(22px, 2.2vw, 28px); }
   .give .btn { font-size: 22px; }
 
   @media (max-width: 760px) {
     .hero { gap: 6px; padding-bottom: 12px; }
     h1 { font-size: 7.4vw; }
-    .hero img { flex: 0 1 29vw; margin-right: 5vw; }
+    .hero img { flex: 0 1 29vw; margin-inline-end: 5vw; }
     .lede { font-size: 24px; }
     .wa, .mailing .btn, .give .btn { font-size: 20px; padding: 0 16px; }
   }

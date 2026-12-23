@@ -1,25 +1,29 @@
 ---
 import { getCollection } from 'astro:content';
-import Layout from '../layouts/Layout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import PdfViewer from '../components/PdfViewer.astro';
-import { getPage } from '../lib/content';
-import { rich, safeUrl } from '../lib/text';
-const t = await getPage('resources');
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PdfViewer from '../../components/PdfViewer.astro';
+import { getPage, getUi } from '../../lib/content';
+import { langOf, langPaths } from '../../lib/i18n';
+import { rich, safeUrl } from '../../lib/text';
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = await getPage('resources', lang);
+const ui = await getUi(lang);
 const files = (await getCollection('resources'))
   .filter((f) => safeUrl(f.data.file))
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title));
 ---
-<Layout title="Resources | AI Safety Youth Coalition">
+<Layout title={`${t.heading} | AI Safety Youth Coalition`}>
   <PageHeader heading={t.heading} circleTop={250} />
   <main id="content" class="main stack" style="--gap: 88px">
-    {t.intro && <p class="intro" set:html={rich(t.intro)} />}
+    {t.intro && <p class="intro" set:html={rich(t.intro, lang)} />}
     <div class="cols" style="--col: 460px; --gap: 64px">
       <div class="stack" style="--gap: 56px">
         {(t.sections ?? []).map((s: any) => (
           <section class="stack" style="--gap: 14px">
-            <h2 class="sub" set:html={rich(s.heading)} />
-            <p class="measure" set:html={rich(s.text)} />
+            <h2 class="sub" set:html={rich(s.heading, lang)} />
+            <p class="measure" set:html={rich(s.text, lang)} />
           </section>
         ))}
       </div>
@@ -32,8 +36,8 @@ const files = (await getCollection('resources'))
           {files.map(({ data }) => (
             <li class="stack" style="--gap: 8px">
               <h3>{data.title}</h3>
-              {data.text && <p set:html={rich(data.text)} />}
-              <a class="btn dark" href={safeUrl(data.file)} download aria-label={`Download ${data.title}`}>Download</a>
+              {data.text && <p set:html={rich(data.text, lang)} />}
+              <a class="btn dark" href={safeUrl(data.file)} download aria-label={`${ui.download}: ${data.title}`}>{ui.download}</a>
             </li>
           ))}
         </ul>
@@ -43,8 +47,8 @@ const files = (await getCollection('resources'))
 </Layout>
 
 <style>
-  .intro { max-width: 17em; font-family: var(--display); font-size: clamp(34px, 4.4vw, 64px); line-height: 1.14; text-wrap: balance; }
-  .sub { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.2; }
+  .intro { max-width: 17em; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(34px, 4.4vw, 64px); line-height: 1.14; text-wrap: balance; }
+  .sub { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(26px, 2.5vw, 36px); line-height: 1.2; }
   h3 { font-size: 22px; line-height: 1.2; }
   li .btn { align-self: flex-start; min-height: 56px; }
 </style>

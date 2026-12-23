@@ -1,5 +1,6 @@
 ---
-import { getPage } from '../lib/content';
+import { getPage, getUi } from '../lib/content';
+import { langOf } from '../lib/i18n';
 import { rich } from '../lib/text';
 
 // One of our forms: saved by Netlify Forms, with a hidden field that catches spam bots.
@@ -12,22 +13,25 @@ interface Props {
 }
 // `rest` carries the page's style marker, so each page can style its own form.
 const { name, success, class: classes, privacy = true, ...rest } = Astro.props;
-const { form_note } = await getPage('privacy');
+const lang = langOf(Astro.url);
+const { form_note } = await getPage('privacy', lang);
+const ui = await getUi(lang);
+const words = JSON.stringify({ email: ui.bad_email, empty: ui.bad_empty, sending: ui.sending, failed: ui.send_failed });
 ---
-<form name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form data-success={success} class:list={['stack', classes]} {...rest}>
+<form name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form data-words={words} data-success={success} class:list={['stack', classes]} {...rest}>
   <input type="hidden" name="form-name" value={name} />
   <p class="trap" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   <slot />
   <p role="status" class="status" data-status></p>
   <slot name="after" />
-  {privacy && <p class="small" set:html={rich(form_note)} />}
+  {privacy && <p class="small" set:html={rich(form_note, lang)} />}
 </form>
 
 <script>
-  const problem = (el: HTMLInputElement) => {
+  const problem = (el: HTMLInputElement, words: Record<string, string>) => {
     const value = el.value.trim();
-    if (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return 'Enter a full email address, like you@example.com.';
-    if (el.required && !value) return el.dataset.missing ?? 'Fill in this box.';
+    if (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return words.email;
+    if (el.required && !value) return el.dataset.missing ?? words.empty;
     return '';
   };
 
@@ -35,6 +39,7 @@ const { form_note } = await getPage('privacy');
   document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const words = JSON.parse(form.dataset.words!);
     form.noValidate = true;
 
     form.addEventListener('input', (e) => {
@@ -45,7 +50,7 @@ const { form_note } = await getPage('privacy');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       for (const el of form.querySelectorAll<HTMLInputElement>('.input')) {
-        const message = problem(el);
+        const message = problem(el, words);
         if (!message) continue;
         el.setAttribute('aria-invalid', 'true');
         el.focus();
@@ -53,7 +58,7 @@ const { form_note } = await getPage('privacy');
         return;
       }
       button.disabled = true;
-      status.textContent = 'Sending…';
+      status.textContent = words.sending;
       try {
         const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
         const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
@@ -61,7 +66,7 @@ const { form_note } = await getPage('privacy');
         form.reset();
         status.textContent = form.dataset.success!;
       } catch {
-        status.textContent = 'That didn’t send. Check your connection and try again.';
+        status.textContent = words.failed;
       }
       button.disabled = false;
     });

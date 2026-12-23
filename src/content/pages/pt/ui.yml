@@ -1,0 +1,76 @@
+menu_find: Grupos locais
+menu_action: Participe
+menu_donate: Doar
+menu_events: Eventos
+menu_about: Sobre
+menu_resources: Recursos
+menu_petition: Assinar petição
+footer_home: Início
+footer_join: Junte-se
+footer_resources: Recursos
+footer_action: Participe
+footer_petition: Petição
+footer_events: Eventos
+footer_about: Sobre
+footer_donate: Doar
+footer_heading: Siga-nos
+footer_button: Assinar a petição
+credit_label: 'Fundo:'
+credit_place: Cueva de las Manos, Argentina
+credit_text: A primeira arte humana
+description: Somos uma coalizão de jovens que luta para ter voz no futuro da IA.
+menu_name: Principal
+logo_alt: AI Safety Youth Coalition, início
+language: Idioma
+skip: Ir para o conteúdo
+hand_alt: O contorno de uma mão em tinta vermelha, como uma pintura rupestre
+close: Fechar
+qr_missing: QR code do WhatsApp
+every_month: Todo mês
+just_once: Uma vez
+give_month: Doar {amount} por mês
+give_once: Doar {amount}
+label_email: Seu e-mail
+label_name: Seu nome
+label_country: Seu país
+label_age: Idade
+label_location: Sua localização
+label_event: Evento
+age_under: Menos de 13
+age_over: Mais de 25
+bad_email: Digite um e-mail completo, como voce@exemplo.com.
+bad_empty: Preencha este campo.
+need_name: Digite seu nome.
+need_country: Digite seu país.
+need_location: Digite sua localização.
+sending: Enviando…
+send_failed: Não foi possível enviar. Verifique sua conexão e tente de novo.
+nearest: Grupos mais próximos de {place}
+no_groups: Ainda não há grupos.
+under_mile: A menos de uma milha
+one_mile: A 1 milha
+miles: A {n} milhas
+join_group: Entre neste grupo no WhatsApp
+join_short: Entre no WhatsApp
+place_empty: Digite sua cidade ou código postal.
+place_unknown: Não encontramos esse lugar. Confira a ortografia ou tente o código postal.
+place_down: A busca não está funcionando agora. Tente de novo em um minuto.
+map: Mapa dos grupos locais
+country_uk: Reino Unido
+country_ca: Canadá
+country_au: Austrália
+country_nz: Nova Zelândia
+mail_to: Para
+mail_to_hint: Seu representante
+mail_subject: Assunto
+mail_message: Mensagem do e-mail
+mail_note: A mensagem está em inglês para que o seu representante possa ler.
+copied: Copiado
+more: Saiba mais
+download: Baixar
+full_screen: Abrir em tela cheia
+petition_pdf: PDF da petição
+copy_link: Copiar link
+link_copied: Link copiado.
+insta_copied: Link copiado. Cole no seu story ou na bio do Instagram.
+copy_by_hand: 'Copie este link: {url}'

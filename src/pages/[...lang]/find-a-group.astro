@@ -1,18 +1,22 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import GroupFinder from '../components/GroupFinder.astro';
-import GroupMap from '../components/GroupMap.astro';
-import { getPage } from '../lib/content';
-import { rich } from '../lib/text';
-const t = await getPage('find-a-group');
+import Layout from '../../layouts/Layout.astro';
+import GroupFinder from '../../components/GroupFinder.astro';
+import GroupMap from '../../components/GroupMap.astro';
+import { getPage, getUi } from '../../lib/content';
+import { langOf, langPaths } from '../../lib/i18n';
+import { rich } from '../../lib/text';
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = await getPage('find-a-group', lang);
+const ui = await getUi(lang);
 ---
-<Layout title="Find a local group | AI Safety Youth Coalition" class="join" nav>
+<Layout title={`${ui.menu_find} | AI Safety Youth Coalition`} class="join" nav>
   <main id="content" class="cols">
     <h1 class="h1">{t.heading}</h1>
     <div class="stack" style="--gap: 32px">
       <GroupFinder label={t.label} button={t.button} level={2} />
       <GroupMap />
-      <p class="help" set:html={rich(t.help)} />
+      <p class="help" set:html={rich(t.help, lang)} />
     </div>
     <div class="handbox"><img class="hand" data-hand src="/images/handprint.svg" width="400" height="400" alt="" /></div>
   </main>

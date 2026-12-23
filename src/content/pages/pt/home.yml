@@ -1,0 +1,33 @@
+hero_heading: |-
+  O futuro
+  ainda deve
+  ter seres
+  humanos.
+intro: |-
+  As empresas de IA estão apostando com as nossas vidas.
+  Somos uma coalizão de jovens que luta para ter voz.
+join_heading: Lute pelo nosso futuro
+whatsapp_button: Entre no grupo do WhatsApp
+whatsapp_popup_text: Escaneie este código com a câmera do celular para entrar no grupo.
+whatsapp_popup_link: Ou abra o link de convite
+mailing_button: Receber novidades
+mailing_success: Você está na lista.
+action_button: Participe
+action_heading: Faça a diferença em 5 minutos.
+action_text: Podemos causar impacto
+groups_heading: Encontre um grupo local
+groups_label: Sua cidade
+groups_button: Buscar grupos
+groups_help: Não encontrou um grupo? Crie um em 3 minutos [aqui](/take-action/#start-group) e espalhe esta causa pelo mundo.
+photo_alt: Pessoas sentadas ao redor de uma mesa
+photo_caption: AISYC Londres, primeira reunião
+stand_heading: O que defendemos
+stand_items:
+  - text: 'Ação: na página [Recursos](/resources/) há cartazes e panfletos para imprimir e distribuir.'
+news_heading: Últimas notícias
+news_link: Ver todos os eventos
+news_empty: Eventos em breve
+donate_heading: Doações
+donate_text: Ainda não estamos recebendo doações. [Entre na nossa lista de e-mails](#mailing-list) e avisaremos quando começarmos.
+donate_often_label: Frequência
+donate_amount_label: Valor

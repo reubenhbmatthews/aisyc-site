@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getPage, getSettings } from '../../lib/content';
+import { langOf, langPaths } from '../../lib/i18n';
+import { paragraphs, rich } from '../../lib/text';
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = await getPage('privacy', lang);
+const { contact_email } = await getSettings();
+---
+<Layout title={`${t.heading} | AI Safety Youth Coalition`}>
+  <PageHeader heading={t.heading} />
+  <main id="content" class="main stack" style="--gap: 48px">
+    {(t.sections ?? []).map((s: any) => (
+      <section class="stack" style="--gap: 14px">
+        <h2 class="sub">{s.heading}</h2>
+        {paragraphs(s.text).map((p) => <p class="measure" set:html={rich(p, lang)} />)}
+      </section>
+    ))}
+    {contact_email && (
+      <section class="stack" style="--gap: 14px">
+        <h2 class="sub">{t.contact_heading}</h2>
+        <p><a href={`mailto:${contact_email}`}>{contact_email}</a></p>
+      </section>
+    )}
+  </main>
+</Layout>
+
+<style>
+  .sub { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(26px, 2.5vw, 36px); line-height: 1.2; }
+  a { overflow-wrap: anywhere; }
+</style>

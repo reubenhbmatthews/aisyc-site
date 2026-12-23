@@ -7,8 +7,13 @@
   --dark-red: #7f0f13;
   --body: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --display: 'Dela Gothic One', 'Arial Black', Impact, sans-serif;
+  --display-weight: 400;
   --gutter: clamp(20px, 3.4vw, 48px);
 }
+
+/* The design's fonts have no Arabic or Chinese letters, so these languages use the closest match. */
+:root:lang(ar) { --body: 'Noto Sans Arabic', 'Schibsted Grotesk', Tahoma, Arial, sans-serif; --display: 'Lalezar', 'Noto Sans Arabic', Tahoma, sans-serif; }
+:root:lang(zh) { --body: 'Schibsted Grotesk', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; --display: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; --display-weight: 900; }
 
 body { margin: 0; background: var(--ink); }
 a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 2px; }
@@ -25,17 +30,18 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .page.home { font-size: 18px; line-height: 1.5; background: var(--orange); }
 .page.join { line-height: 1.5; background: var(--orange); }
 
-.skip { position: absolute; left: 8px; top: -100px; z-index: 10; padding: 12px 18px; background: var(--ink); color: var(--cream); font-weight: 700; }
+.skip { position: absolute; inset-inline-start: 8px; top: -100px; z-index: 10; padding: 12px 18px; background: var(--ink); color: var(--cream); font-weight: 700; }
 .skip:focus { top: 8px; }
-.trap { position: absolute; left: -9999px; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .wrap { max-width: 1440px; margin: 0 auto; padding: 64px var(--gutter) 72px; box-sizing: border-box; }
 .main { max-width: 1440px; margin: 0 auto; padding: 96px var(--gutter) 120px; box-sizing: border-box; }
 .stack { --gap: 20px; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .cols { --col: 440px; --gap: 40px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--col), 100%), 1fr)); gap: var(--gap); align-items: start; }
 
-.h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 5.8vw, 96px); line-height: 1.06; }
-.h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 52px); line-height: 1.1; text-wrap: balance; }
+.h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(46px, 5.8vw, 96px); line-height: 1.06; }
+.h1:lang(fr) { font-size: clamp(min(46px, 10vw), 5.8vw, 96px); }
+.h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(32px, 3.4vw, 52px); line-height: 1.1; text-wrap: balance; }
 .h2.tight { line-height: 1.04; }
 .h2.orange { color: var(--orange); }
 .label { font-weight: 600; }
@@ -50,7 +56,7 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .btn.orange:hover, .btn.cream:hover { background: #fff; }
 .btn.dark { background: var(--ink); color: var(--cream); }
 .btn.dark:hover { background: var(--red); }
-.btn.red { background: var(--red); color: var(--cream); font-family: var(--display); font-weight: 400; }
+.btn.red { background: var(--red); color: var(--cream); font-family: var(--display); font-weight: var(--display-weight); }
 .btn.red:hover { background: var(--dark-red); }
 
 /* Pressed / not pressed choices */
@@ -71,12 +77,12 @@ textarea.input { display: block; width: 100%; height: auto; min-height: 120px; p
 /* Images and the coloured boxes that stand in for missing ones */
 .slot { width: 100%; background: var(--orange); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; }
 img.slot { display: block; object-fit: cover; }
-.photo { display: flex; flex-direction: column; gap: 8px; min-width: 0; width: 100%; max-width: 560px; justify-self: start; margin: 0; margin-left: max(0px, calc((100% - 560px) / 2 - (64px + max(0px, 100% - 620px) - var(--gutter)) / 2)); }
+.photo { display: flex; flex-direction: column; gap: 8px; min-width: 0; width: 100%; max-width: 560px; justify-self: start; margin: 0; margin-inline-start: max(0px, calc((100% - 560px) / 2 - (64px + max(0px, 100% - 620px) - var(--gutter)) / 2)); }
 .photo img { width: 100%; height: auto; display: block; }
 .photo figcaption { font-size: 18px; line-height: 1.5; }
 
 /* Date tile, used for events */
 .tile { background: var(--red); color: var(--cream); width: 88px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; font-weight: 600; font-size: 18px; }
 .tile.long { font-size: 15px; }
-.tile b { font-family: var(--display); font-weight: 400; font-size: 32px; }
+.tile b { font-family: var(--display); font-weight: var(--display-weight); font-size: 32px; }
 .dated { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 24px; align-items: start; }

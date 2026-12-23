@@ -1,0 +1,22 @@
+heading: تحرّكوا
+email_heading: راسلوا ممثليكم
+country_label: بلدكم
+uk_help: 'ابحثوا في هذا الموقع عن نائب دائرتكم في البرلمان (MP)، ولاحظوا كيف ينبغي مخاطبته في الرسالة: [https://members.parliament.uk/](https://members.parliament.uk/)'
+template_label: نموذج الرسالة
+templates:
+  - label: أريد مقابلة ممثلي
+  - label: لا أريد مقابلة
+gmail_button: افتحوا في Gmail
+copy_button: نسخ النص
+groups_heading: ابحثوا عن مجموعتكم المحلية
+groups_label: مدينتكم
+groups_button: ابحثوا
+groups_help: لم تجدوا مجموعة؟ انتقلوا إلى الأسفل.
+photo_alt: أشخاص يجلسون حول طاولة
+photo_caption: AISYC لندن، الاجتماع الأول
+start_heading: أنشئوا مجموعة محلية
+start_text: املؤوا النموذج وأنشئوا مجموعة في منطقتكم خلال 3 دقائق.
+start_question: ما الذي تناضلون من أجله فيما يخص الذكاء الاصطناعي ومستقبلنا؟
+start_question_hint: تكفي إجابة قصيرة
+start_button: أرسلوا الطلب وسننشئ مجموعتكم!
+start_success: شكرًا. وصلتنا بياناتكم وسنتواصل معكم بشأن إنشاء مجموعتكم.

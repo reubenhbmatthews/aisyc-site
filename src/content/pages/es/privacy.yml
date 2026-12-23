@@ -1,0 +1,22 @@
+heading: Privacidad
+form_note: Lee nuestra [página de privacidad](/privacy/) para saber cómo usamos tus datos.
+sections:
+  - heading: Qué datos recogemos
+    text: |-
+      AI Safety Youth Coalition gestiona este sitio web. [Nombre de la persona o personas responsables] es responsable de tus datos.
+
+      Lista de correo: tu correo electrónico. Petición: tu correo y tu país. Inscripción a eventos: tu nombre, tu correo y el evento. Crear un grupo local: tu nombre, edad, ubicación, correo y lo que nos cuentes sobre por qué te importa.
+  - heading: Por qué los recogemos
+    text: 'Usamos tus datos solo para aquello para lo que nos los diste: enviarte novedades, contar tu firma, organizar eventos o ayudarte a crear un grupo. Lo hacemos porque diste tu consentimiento al enviar el formulario. Puedes cambiar de opinión en cualquier momento escribiéndonos un correo.'
+  - heading: Quién puede verlos
+    text: |-
+      Solo [quién, p. ej. nuestras dos personas organizadoras principales] puede ver tus datos. Netlify, que aloja nuestro sitio web, los almacena por nosotros. Nunca los vendemos ni los hacemos públicos.
+
+      Algunas partes del sitio usan otros servicios que pueden ver tu dirección IP: Google (tipografías), OpenStreetMap (el mapa) y postcodes.io (la ciudad o el código postal que buscas). Si te unes a nuestro grupo de WhatsApp, los demás miembros pueden ver tu número de teléfono.
+  - heading: Cuánto tiempo los guardamos
+    text: 'Lista de correo: hasta que pidas darte de baja. Eventos: [3 meses] después del evento. Petición: hasta [1 mes] después de entregarla. Grupos locales: mientras gestiones el grupo. Después, los borramos.'
+  - heading: Si tienes menos de 13 años
+    text: No nos envíes tus datos, por favor. Si crees que alguien menor de 13 años lo ha hecho, escríbenos y los borraremos.
+  - heading: Tus derechos
+    text: Puedes pedirnos por correo ver, corregir o borrar tus datos. Si no estás conforme con cómo los hemos usado, escribe a aisafetyyouthcoalition@gmail.com y atenderemos cualquier inquietud.
+contact_heading: Contacto

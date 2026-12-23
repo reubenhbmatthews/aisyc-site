@@ -1,28 +1,32 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import PdfViewer from '../components/PdfViewer.astro';
-import NetlifyForm from '../components/NetlifyForm.astro';
-import { getPage } from '../lib/content';
-import { safeUrl } from '../lib/text';
-const t = await getPage('petition');
-const url = new URL('/petition/', Astro.site).href;
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PdfViewer from '../../components/PdfViewer.astro';
+import NetlifyForm from '../../components/NetlifyForm.astro';
+import { getPage, getUi } from '../../lib/content';
+import { langOf, langPaths, localise } from '../../lib/i18n';
+import { safeUrl } from '../../lib/text';
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = await getPage('petition', lang);
+const ui = await getUi(lang);
+const url = new URL(localise('/petition/', lang), Astro.site).href;
 const share = encodeURIComponent(t.share_text);
 ---
-<Layout title="Sign the petition | AI Safety Youth Coalition">
+<Layout title={`${t.heading} | AI Safety Youth Coalition`}>
   <PageHeader heading={t.heading} circleTop={170} />
   <main id="content" class="main">
     <div class="cols" style="--gap: 48px 64px">
-      {safeUrl(t.petition_pdf) ? <PdfViewer file={t.petition_pdf} title="Petition PDF" /> : <div class="pdf">Petition PDF</div>}
+      {safeUrl(t.petition_pdf) ? <PdfViewer file={t.petition_pdf} title={ui.petition_pdf} /> : <div class="pdf">{ui.petition_pdf}</div>}
       <div class="stack" style="--gap: 24px">
         <NetlifyForm name="petition" success={t.success} class="sign">
           <div class="field">
-            <label for="pet-email" class="label">Your email</label>
+            <label for="pet-email" class="label">{ui.label_email}</label>
             <input id="pet-email" name="email" class="input" type="email" autocomplete="email" placeholder="you@example.com" required />
           </div>
           <div class="field">
-            <label for="pet-country" class="label">Your country</label>
-            <input id="pet-country" name="country" class="input" type="text" autocomplete="country-name" required data-missing="Enter your country." />
+            <label for="pet-country" class="label">{ui.label_country}</label>
+            <input id="pet-country" name="country" class="input" type="text" autocomplete="country-name" required data-missing={ui.need_country} />
           </div>
           <button type="submit" class="btn orange">{t.button}</button>
           <p slot="after">{t.email_note}</p>
@@ -30,12 +34,12 @@ const share = encodeURIComponent(t.share_text);
         <div class="stack" style="--gap: 12px">
           <h2>{t.share_heading}</h2>
           <div class="shares">
-            <button type="button" class="share" data-copy="Link copied. Paste it into your Instagram story or bio.">Instagram</button>
+            <button type="button" class="share" data-copy={ui.insta_copied}>Instagram</button>
             <a class="share" href={`https://x.com/intent/post?text=${share}&url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">X</a>
             <a class="share" href={`https://wa.me/?text=${encodeURIComponent(`${t.share_text} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
-            <button type="button" class="share" data-copy="Link copied.">Copy link</button>
+            <button type="button" class="share" data-copy={ui.link_copied}>{ui.copy_link}</button>
           </div>
-          <p role="status" class="status shared" data-shared data-url={url}></p>
+          <p role="status" class="status shared" data-shared data-url={url} data-manual={ui.copy_by_hand}></p>
         </div>
       </div>
     </div>
@@ -51,7 +55,7 @@ const share = encodeURIComponent(t.share_text);
         await navigator.clipboard.writeText(url);
         note.textContent = b.dataset.copy!;
       } catch {
-        note.textContent = `Copy this link: ${url}`;
+        note.textContent = note.dataset.manual!.replace('{url}', () => url);
       }
     }),
   );

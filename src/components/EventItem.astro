@@ -1,11 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import { dateParts, getUpload } from '../lib/content';
+import { dateParts, getUi, getUpload } from '../lib/content';
+import { langOf } from '../lib/i18n';
 import { rich, safeUrl } from '../lib/text';
 interface Props { event: CollectionEntry<'events'> }
 const { id, data } = Astro.props.event;
-const d = dateParts(data.date);
+const lang = langOf(Astro.url);
+const ui = await getUi(lang);
+const d = dateParts(data.date, lang);
 const image = getUpload(data.image);
 ---
 <li id={id} class="event" data-date={data.date}>
@@ -14,8 +17,8 @@ const image = getUpload(data.image);
     <div class="stack" style="--gap: 12px">
       <p class="when">{[d.full, data.place].filter(Boolean).join(', ')}</p>
       <h3>{data.title}</h3>
-      {data.text && <p class="measure" set:html={rich(data.text)} />}
-      {safeUrl(data.link) && <a class="more" href={safeUrl(data.link)} aria-label={`More about ${data.title}`}>Find out more</a>}
+      {data.text && <p class="measure" set:html={rich(data.text, lang)} />}
+      {safeUrl(data.link) && <a class="more" href={safeUrl(data.link)} aria-label={`${ui.more}: ${data.title}`}>{ui.more}</a>}
       {image && <Image class="shot" src={image} alt={data.image_alt} widths={[400, 700, 1000]} sizes="(max-width: 760px) 70vw, 560px" quality={65} />}
     </div>
   </article>
@@ -24,7 +27,7 @@ const image = getUpload(data.image);
 <style>
   .event { scroll-margin-top: 24px; }
   .when { font-weight: 700; color: #a01418; }
-  h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; overflow-wrap: anywhere; }
+  h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; overflow-wrap: anywhere; }
   .more { align-self: flex-start; display: flex; align-items: center; min-height: 44px; font-weight: 700; }
   .shot { display: block; width: 100%; max-width: 560px; height: auto; }
   @media (max-width: 760px) { .dated { gap: 16px; } }

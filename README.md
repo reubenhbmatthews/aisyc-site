@@ -17,6 +17,7 @@ The code and content for [aisyc.org](https://aisyc.org). Edit the site in **Page
 | The petition PDF | Page text > Petition |
 | Words and photos on a page | Page text |
 | WhatsApp link and QR code, contact email, social links | Settings |
+| A translation | Translations, then the language |
 
 Your changes show on the preview site after a minute or two: `https://drafts--aisyc-site.netlify.app`
 
@@ -36,6 +37,17 @@ You can also publish from GitHub: **Actions > Publish drafts > Run workflow**.
 - **Local groups:** the map shows the exact place you enter, so use a public meeting place, never a home address. For a group outside the UK, fill in latitude and longitude.
 - **Photos:** use JPG, PNG or WebP. They are compressed for you. iPhone HEIC photos need converting first.
 - **Email templates:** write `{rep}` where it should say MP. It turns into "Representative" for other countries.
+
+## Translations
+
+The site is in English, Spanish, Chinese (simplified), Arabic, French and Portuguese (Brazilian). The globe menu switches between them. English is at `aisyc.org`, and the others are at `aisyc.org/es/`, `/zh/`, `/ar/`, `/fr/` and `/pt/`.
+
+- **Changing English text doesn't change the translations.** Update each language too, under **Translations**.
+- Anything left empty in a translation shows in English.
+- Photos, PDFs, donation amounts and Settings are shared by every language.
+- Events, local groups and downloads appear as you typed them. Only the dates and buttons around them are translated.
+- The emails to MPs stay in English, because MPs read them.
+- Keep words in curly brackets, such as `{place}`, exactly as they are. The site fills them in.
 
 ## See who filled in a form
 
@@ -103,6 +115,7 @@ npm run build    # build into dist/
 ```
 
 - `src/content/` holds all editable content, and `src/uploads/` and `public/files/` hold uploads.
+- `src/lib/i18n.ts` lists the languages. Every page in `src/pages/[...lang]/` is built once for each.
 - `.pages.yml` sets up the editor. Its field names must match the content files.
 - `src/lib/geo.ts` looks up places with postcodes.io. A group without coordinates is placed at build time.
 - Forms only save on Netlify. On your own computer they show an error.

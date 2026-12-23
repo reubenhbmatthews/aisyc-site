@@ -1,0 +1,76 @@
+menu_find: 本地小组
+menu_action: 采取行动
+menu_donate: 捐款
+menu_events: 活动
+menu_about: 关于
+menu_resources: 资源
+menu_petition: 签署请愿书
+footer_home: 首页
+footer_join: 加入我们
+footer_resources: 资源
+footer_action: 采取行动
+footer_petition: 请愿书
+footer_events: 活动
+footer_about: 关于我们
+footer_donate: 捐款
+footer_heading: 关注我们
+footer_button: 签署请愿书
+credit_label: 背景：
+credit_place: 阿根廷手洞
+credit_text: 人类最早的艺术
+description: 我们是一个青年联盟，为在 AI 的未来中争取话语权而奋斗。
+menu_name: 主菜单
+logo_alt: AI Safety Youth Coalition，首页
+language: 语言
+skip: 跳到正文
+hand_alt: 红色颜料喷绘的手印，宛如洞穴壁画
+close: 关闭
+qr_missing: WhatsApp 二维码
+every_month: 每月
+just_once: 仅一次
+give_month: 每月捐款 {amount}
+give_once: 捐款 {amount}
+label_email: 你的邮箱
+label_name: 你的姓名
+label_country: 你所在的国家
+label_age: 年龄
+label_location: 你所在的地点
+label_event: 活动
+age_under: 13 岁以下
+age_over: 25 岁以上
+bad_email: 请输入完整的邮箱地址，例如 you@example.com。
+bad_empty: 请填写此项。
+need_name: 请输入你的姓名。
+need_country: 请输入你所在的国家。
+need_location: 请输入你所在的地点。
+sending: 正在发送…
+send_failed: 发送失败。请检查网络连接后重试。
+nearest: 距离 {place} 最近的小组
+no_groups: 目前还没有小组。
+under_mile: 不到 1 英里
+one_mile: 1 英里
+miles: '{n} 英里'
+join_group: 在 WhatsApp 上加入此小组
+join_short: 在 WhatsApp 上加入
+place_empty: 请输入城镇或邮编。
+place_unknown: 找不到该地点。请检查拼写，或尝试输入邮编。
+place_down: 搜索暂时无法使用，请稍后再试。
+map: 本地小组地图
+country_uk: 英国
+country_ca: 加拿大
+country_au: 澳大利亚
+country_nz: 新西兰
+mail_to: 收件人
+mail_to_hint: 你的议员
+mail_subject: 主题
+mail_message: 邮件正文
+mail_note: 邮件以英文书写，方便议员阅读。
+copied: 已复制
+more: 了解更多
+download: 下载
+full_screen: 全屏打开
+petition_pdf: 请愿书 PDF
+copy_link: 复制链接
+link_copied: 链接已复制。
+insta_copied: 链接已复制。粘贴到你的 Instagram 快拍或简介中。
+copy_by_hand: 请复制此链接：{url}

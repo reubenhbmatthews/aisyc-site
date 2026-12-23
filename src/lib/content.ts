@@ -1,12 +1,29 @@
 import { getCollection, getEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import { LANGS, type Lang } from './i18n';
 
-/** The text of one page, from src/content/pages. */
-export async function getPage(id: string): Promise<Record<string, any>> {
-  const entry = await getEntry('pages', id);
-  if (!entry) throw new Error(`Missing content file: src/content/pages/${id}.yml`);
-  return entry.data;
+/** Uses the translation where there is one, and English for anything left empty. */
+function overlay(english: any, translated: any): any {
+  if (translated === undefined || translated === null || translated === '') return english;
+  if (Array.isArray(english)) return english.map((item, i) => overlay(item, translated[i]));
+  if (english && typeof english === 'object') {
+    const keys = new Set([...Object.keys(english), ...Object.keys(translated)]);
+    return Object.fromEntries([...keys].map((k) => [k, overlay(english[k], translated[k])]));
+  }
+  return translated;
 }
+
+/** The text of one page. English is in src/content/pages, translations in src/content/pages/es and so on. */
+export async function getPage(id: string, lang: Lang = 'en'): Promise<Record<string, any>> {
+  const pages = await getCollection('pages');
+  const find = (name: string) => pages.find((p) => p.id === name)?.data;
+  const english = find(id);
+  if (!english) throw new Error(`Missing content file: src/content/pages/${id}.yml`);
+  return lang === 'en' ? english : overlay(english, find(`${lang}/${id}`));
+}
+
+/** Buttons, menus and messages that appear across the site. */
+export const getUi = (lang: Lang) => getPage('ui', lang) as Promise<Record<string, string>>;
 
 export async function getSettings() {
   const entry = await getEntry('settings', 'settings');
@@ -34,11 +51,11 @@ export async function getEvents() {
 
 export const today = () => new Date().toISOString().slice(0, 10);
 
-export function dateParts(iso: string) {
+export function dateParts(iso: string, lang: Lang = 'en') {
   const d = new Date(`${iso}T00:00:00Z`);
-  const f = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  const f = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString(LANGS[lang].locale, { ...o, timeZone: 'UTC' });
   return {
-    day: f({ day: '2-digit' }),
+    day: iso.slice(8, 10),
     month: f({ month: 'long' }),
     full: f({ day: 'numeric', month: 'long', year: 'numeric' }),
   };

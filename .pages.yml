@@ -277,6 +277,1363 @@ content:
               - { name: text, label: Text, type: text }
           - { name: contact_heading, label: Heading above the contact email, type: string }
 
+      - name: page_ui
+        label: Buttons, menus and messages
+        type: file
+        path: src/content/pages/ui.yml
+        format: yaml
+        operations: false
+        fields:
+          - {name: menu_find, label: 'Menu: find a local group', type: string}
+          - {name: menu_action, label: 'Menu: take action', type: string}
+          - {name: menu_donate, label: 'Menu: donate', type: string}
+          - {name: menu_events, label: 'Menu: events', type: string}
+          - {name: menu_about, label: 'Menu: about', type: string}
+          - {name: menu_resources, label: 'Menu: resources', type: string}
+          - {name: menu_petition, label: 'Menu: petition button', type: string}
+          - {name: footer_home, label: 'Footer: home', type: string}
+          - {name: footer_join, label: 'Footer: join us', type: string}
+          - {name: footer_resources, label: 'Footer: resources', type: string}
+          - {name: footer_action, label: 'Footer: take action', type: string}
+          - {name: footer_petition, label: 'Footer: petition', type: string}
+          - {name: footer_events, label: 'Footer: events', type: string}
+          - {name: footer_about, label: 'Footer: about us', type: string}
+          - {name: footer_donate, label: 'Footer: donate', type: string}
+          - {name: credit_label, label: 'Footer: background credit', type: string}
+          - {name: credit_place, label: 'Footer: background place', type: string}
+          - {name: credit_text, label: 'Footer: background text', type: string}
+          - {name: description, label: Description for search engines, type: string}
+          - {name: menu_name, label: 'Read aloud: menu', type: string}
+          - {name: logo_alt, label: 'Read aloud: logo', type: string}
+          - {name: language, label: 'Read aloud: language menu', type: string}
+          - {name: skip, label: Skip link, type: string}
+          - {name: hand_alt, label: 'Read aloud: handprint', type: string}
+          - {name: close, label: Close button, type: string}
+          - {name: qr_missing, label: WhatsApp QR code, type: string}
+          - {name: every_month, label: 'Donations: every month', type: string}
+          - {name: just_once, label: 'Donations: just once', type: string}
+          - {name: give_month, label: 'Donations: monthly button', type: string}
+          - {name: give_once, label: 'Donations: one-off button', type: string}
+          - {name: label_email, label: 'Forms: email', type: string}
+          - {name: label_name, label: 'Forms: name', type: string}
+          - {name: label_country, label: 'Forms: country', type: string}
+          - {name: label_age, label: 'Forms: age', type: string}
+          - {name: label_location, label: 'Forms: location', type: string}
+          - {name: label_event, label: 'Forms: event', type: string}
+          - {name: age_under, label: 'Forms: youngest age', type: string}
+          - {name: age_over, label: 'Forms: oldest age', type: string}
+          - {name: bad_email, label: 'Forms: email problem', type: string}
+          - {name: bad_empty, label: 'Forms: empty box', type: string}
+          - {name: need_name, label: 'Forms: missing name', type: string}
+          - {name: need_country, label: 'Forms: missing country', type: string}
+          - {name: need_location, label: 'Forms: missing location', type: string}
+          - {name: sending, label: 'Forms: sending', type: string}
+          - {name: send_failed, label: 'Forms: sending failed', type: string}
+          - {name: nearest, label: 'Group search: heading', type: string}
+          - {name: no_groups, label: 'Group search: no groups', type: string}
+          - {name: under_mile, label: 'Group search: under a mile', type: string}
+          - {name: one_mile, label: 'Group search: one mile', type: string}
+          - {name: miles, label: 'Group search: distance', type: string}
+          - {name: join_group, label: 'Group search: join button', type: string}
+          - {name: join_short, label: 'Map: join link', type: string}
+          - {name: place_empty, label: 'Group search: nothing typed', type: string}
+          - {name: place_unknown, label: 'Group search: not found', type: string}
+          - {name: place_down, label: 'Group search: not working', type: string}
+          - {name: map, label: Map name, type: string}
+          - {name: country_uk, label: 'Country: UK', type: string}
+          - {name: country_ca, label: 'Country: Canada', type: string}
+          - {name: country_au, label: 'Country: Australia', type: string}
+          - {name: country_nz, label: 'Country: New Zealand', type: string}
+          - {name: mail_to, label: 'Email: to', type: string}
+          - {name: mail_to_hint, label: 'Email: who it goes to', type: string}
+          - {name: mail_subject, label: 'Email: subject', type: string}
+          - {name: mail_message, label: 'Read aloud: email message', type: string}
+          - {name: copied, label: 'Email: copied', type: string}
+          - {name: more, label: 'Events: link', type: string}
+          - {name: download, label: Download button, type: string}
+          - {name: full_screen, label: 'PDF: full screen', type: string}
+          - {name: petition_pdf, label: Petition PDF, type: string}
+          - {name: copy_link, label: 'Share: copy link', type: string}
+          - {name: link_copied, label: 'Share: copied', type: string}
+          - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
+          - {name: copy_by_hand, label: 'Share: copy by hand', type: string}
+
+  # Anything left empty in a translation shows in English.
+  - name: translations
+    label: Translations
+    type: group
+    items:
+      - name: translations_es
+        label: Español
+        type: group
+        items:
+          - name: es_page_home
+            label: Homepage
+            type: file
+            path: src/content/pages/es/home.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: hero_heading, label: Main heading, type: text}
+              - {name: intro, label: Introduction, type: text}
+              - {name: join_heading, label: 'Join: heading', type: string}
+              - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
+              - {name: whatsapp_popup_text, label: 'WhatsApp pop-up: text', type: string}
+              - {name: whatsapp_popup_link, label: 'WhatsApp pop-up: link text', type: string}
+              - {name: mailing_button, label: 'Mailing list: button', type: string}
+              - {name: mailing_success, label: 'Mailing list: message after joining', type: string}
+              - {name: action_button, label: 'Take action: button', type: string}
+              - {name: action_heading, label: 'Take action: bold text', type: string}
+              - {name: action_text, label: 'Take action: text', type: text}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: stand_heading, label: 'What we stand for: heading', type: string}
+              - name: stand_items
+                label: What we stand for
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: text}
+                  - {name: text, label: Text, type: text}
+              - {name: news_heading, label: 'News: heading', type: string}
+              - {name: news_link, label: 'News: link', type: string}
+              - {name: news_empty, label: 'News: heading when there are no events', type: string}
+              - {name: donate_heading, label: 'Donations: heading', type: string}
+              - {name: donate_text, label: 'Donations: text', type: text}
+              - {name: donate_often_label, label: 'Donations: how often label', type: string}
+              - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: es_page_find
+            label: Find a local group
+            type: file
+            path: src/content/pages/es/find-a-group.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: label, label: Search label, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: help, label: Text below the map, type: text}
+          - name: es_page_action
+            label: Take action
+            type: file
+            path: src/content/pages/es/take-action.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: email_heading, label: 'Email: heading', type: string}
+              - {name: country_label, label: 'Email: country label', type: string}
+              - {name: uk_help, label: 'Email: help for the UK', type: text}
+              - {name: template_label, label: 'Email: template label', type: string}
+              - name: templates
+                label: Email templates
+                type: object
+                description: Only the buttons are translated. The messages stay in English, for MPs to read.
+                list: {collapsible: {collapsed: true, summary: '{fields.label}'}}
+                fields:
+                  - {name: label, label: Button, type: string}
+              - {name: gmail_button, label: 'Email: Gmail button', type: string}
+              - {name: copy_button, label: 'Email: copy button', type: string}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: start_heading, label: 'Start a group: heading', type: string}
+              - {name: start_text, label: 'Start a group: text', type: text}
+              - {name: start_question, label: 'Start a group: question', type: string}
+              - {name: start_question_hint, label: 'Start a group: hint', type: string}
+              - {name: start_button, label: 'Start a group: button', type: string}
+              - {name: start_success, label: 'Start a group: message after sending', type: string}
+          - name: es_page_events
+            label: Events page
+            type: file
+            path: src/content/pages/es/events.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: empty_text, label: Text when there are no events, type: text}
+              - {name: empty_link, label: Link when there are no events, type: string}
+              - {name: upcoming_heading, label: Heading for upcoming events, type: string}
+              - {name: past_heading, label: Heading for past events, type: string}
+              - {name: signup_heading, label: 'Sign-up: heading', type: string}
+              - {name: signup_button, label: 'Sign-up: button', type: string}
+              - {name: signup_success, label: 'Sign-up: message after sending', type: string}
+          - name: es_page_resources
+            label: Resources page and manifesto
+            type: file
+            path: src/content/pages/es/resources.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: manifesto_title, label: Manifesto title, type: string}
+              - {name: downloads_heading, label: Heading above the downloads, type: string}
+          - name: es_page_about
+            label: About us
+            type: file
+            path: src/content/pages/es/about.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: photo_alt, label: What the photo shows, type: string}
+          - name: es_page_donate
+            label: Donate
+            type: file
+            path: src/content/pages/es/donate.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: text, label: Text, type: text}
+              - {name: link, label: Link, type: string}
+          - name: es_page_petition
+            label: Petition
+            type: file
+            path: src/content/pages/es/petition.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: email_note, label: Note under the button, type: string}
+              - {name: success, label: Message after signing, type: string}
+              - {name: share_heading, label: 'Share: heading', type: string}
+              - {name: share_text, label: 'Share: message people post', type: text}
+          - name: es_page_privacy
+            label: Privacy
+            type: file
+            path: src/content/pages/es/privacy.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: form_note, label: Line shown under every form, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: contact_heading, label: Heading above the contact email, type: string}
+          - name: es_page_ui
+            label: Buttons, menus and messages
+            type: file
+            path: src/content/pages/es/ui.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: menu_find, label: 'Menu: find a local group', type: string}
+              - {name: menu_action, label: 'Menu: take action', type: string}
+              - {name: menu_donate, label: 'Menu: donate', type: string}
+              - {name: menu_events, label: 'Menu: events', type: string}
+              - {name: menu_about, label: 'Menu: about', type: string}
+              - {name: menu_resources, label: 'Menu: resources', type: string}
+              - {name: menu_petition, label: 'Menu: petition button', type: string}
+              - {name: footer_home, label: 'Footer: home', type: string}
+              - {name: footer_join, label: 'Footer: join us', type: string}
+              - {name: footer_resources, label: 'Footer: resources', type: string}
+              - {name: footer_action, label: 'Footer: take action', type: string}
+              - {name: footer_petition, label: 'Footer: petition', type: string}
+              - {name: footer_events, label: 'Footer: events', type: string}
+              - {name: footer_about, label: 'Footer: about us', type: string}
+              - {name: footer_donate, label: 'Footer: donate', type: string}
+              - {name: footer_heading, label: 'Footer: heading', type: string}
+              - {name: footer_button, label: 'Footer: button', type: string}
+              - {name: credit_label, label: 'Footer: background credit', type: string}
+              - {name: credit_place, label: 'Footer: background place', type: string}
+              - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: description, label: Description for search engines, type: string}
+              - {name: menu_name, label: 'Read aloud: menu', type: string}
+              - {name: logo_alt, label: 'Read aloud: logo', type: string}
+              - {name: language, label: 'Read aloud: language menu', type: string}
+              - {name: skip, label: Skip link, type: string}
+              - {name: hand_alt, label: 'Read aloud: handprint', type: string}
+              - {name: close, label: Close button, type: string}
+              - {name: qr_missing, label: WhatsApp QR code, type: string}
+              - {name: every_month, label: 'Donations: every month', type: string}
+              - {name: just_once, label: 'Donations: just once', type: string}
+              - {name: give_month, label: 'Donations: monthly button', type: string}
+              - {name: give_once, label: 'Donations: one-off button', type: string}
+              - {name: label_email, label: 'Forms: email', type: string}
+              - {name: label_name, label: 'Forms: name', type: string}
+              - {name: label_country, label: 'Forms: country', type: string}
+              - {name: label_age, label: 'Forms: age', type: string}
+              - {name: label_location, label: 'Forms: location', type: string}
+              - {name: label_event, label: 'Forms: event', type: string}
+              - {name: age_under, label: 'Forms: youngest age', type: string}
+              - {name: age_over, label: 'Forms: oldest age', type: string}
+              - {name: bad_email, label: 'Forms: email problem', type: string}
+              - {name: bad_empty, label: 'Forms: empty box', type: string}
+              - {name: need_name, label: 'Forms: missing name', type: string}
+              - {name: need_country, label: 'Forms: missing country', type: string}
+              - {name: need_location, label: 'Forms: missing location', type: string}
+              - {name: sending, label: 'Forms: sending', type: string}
+              - {name: send_failed, label: 'Forms: sending failed', type: string}
+              - {name: nearest, label: 'Group search: heading', type: string}
+              - {name: no_groups, label: 'Group search: no groups', type: string}
+              - {name: under_mile, label: 'Group search: under a mile', type: string}
+              - {name: one_mile, label: 'Group search: one mile', type: string}
+              - {name: miles, label: 'Group search: distance', type: string}
+              - {name: join_group, label: 'Group search: join button', type: string}
+              - {name: join_short, label: 'Map: join link', type: string}
+              - {name: place_empty, label: 'Group search: nothing typed', type: string}
+              - {name: place_unknown, label: 'Group search: not found', type: string}
+              - {name: place_down, label: 'Group search: not working', type: string}
+              - {name: map, label: Map name, type: string}
+              - {name: country_uk, label: 'Country: UK', type: string}
+              - {name: country_ca, label: 'Country: Canada', type: string}
+              - {name: country_au, label: 'Country: Australia', type: string}
+              - {name: country_nz, label: 'Country: New Zealand', type: string}
+              - {name: mail_to, label: 'Email: to', type: string}
+              - {name: mail_to_hint, label: 'Email: who it goes to', type: string}
+              - {name: mail_subject, label: 'Email: subject', type: string}
+              - {name: mail_message, label: 'Read aloud: email message', type: string}
+              - {name: mail_note, label: 'Email: why it is in English', type: string}
+              - {name: copied, label: 'Email: copied', type: string}
+              - {name: more, label: 'Events: link', type: string}
+              - {name: download, label: Download button, type: string}
+              - {name: full_screen, label: 'PDF: full screen', type: string}
+              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: copy_link, label: 'Share: copy link', type: string}
+              - {name: link_copied, label: 'Share: copied', type: string}
+              - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
+              - {name: copy_by_hand, label: 'Share: copy by hand', type: string}
+      - name: translations_zh
+        label: 中文
+        type: group
+        items:
+          - name: zh_page_home
+            label: Homepage
+            type: file
+            path: src/content/pages/zh/home.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: hero_heading, label: Main heading, type: text}
+              - {name: intro, label: Introduction, type: text}
+              - {name: join_heading, label: 'Join: heading', type: string}
+              - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
+              - {name: whatsapp_popup_text, label: 'WhatsApp pop-up: text', type: string}
+              - {name: whatsapp_popup_link, label: 'WhatsApp pop-up: link text', type: string}
+              - {name: mailing_button, label: 'Mailing list: button', type: string}
+              - {name: mailing_success, label: 'Mailing list: message after joining', type: string}
+              - {name: action_button, label: 'Take action: button', type: string}
+              - {name: action_heading, label: 'Take action: bold text', type: string}
+              - {name: action_text, label: 'Take action: text', type: text}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: stand_heading, label: 'What we stand for: heading', type: string}
+              - name: stand_items
+                label: What we stand for
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: text}
+                  - {name: text, label: Text, type: text}
+              - {name: news_heading, label: 'News: heading', type: string}
+              - {name: news_link, label: 'News: link', type: string}
+              - {name: news_empty, label: 'News: heading when there are no events', type: string}
+              - {name: donate_heading, label: 'Donations: heading', type: string}
+              - {name: donate_text, label: 'Donations: text', type: text}
+              - {name: donate_often_label, label: 'Donations: how often label', type: string}
+              - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: zh_page_find
+            label: Find a local group
+            type: file
+            path: src/content/pages/zh/find-a-group.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: label, label: Search label, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: help, label: Text below the map, type: text}
+          - name: zh_page_action
+            label: Take action
+            type: file
+            path: src/content/pages/zh/take-action.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: email_heading, label: 'Email: heading', type: string}
+              - {name: country_label, label: 'Email: country label', type: string}
+              - {name: uk_help, label: 'Email: help for the UK', type: text}
+              - {name: template_label, label: 'Email: template label', type: string}
+              - name: templates
+                label: Email templates
+                type: object
+                description: Only the buttons are translated. The messages stay in English, for MPs to read.
+                list: {collapsible: {collapsed: true, summary: '{fields.label}'}}
+                fields:
+                  - {name: label, label: Button, type: string}
+              - {name: gmail_button, label: 'Email: Gmail button', type: string}
+              - {name: copy_button, label: 'Email: copy button', type: string}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: start_heading, label: 'Start a group: heading', type: string}
+              - {name: start_text, label: 'Start a group: text', type: text}
+              - {name: start_question, label: 'Start a group: question', type: string}
+              - {name: start_question_hint, label: 'Start a group: hint', type: string}
+              - {name: start_button, label: 'Start a group: button', type: string}
+              - {name: start_success, label: 'Start a group: message after sending', type: string}
+          - name: zh_page_events
+            label: Events page
+            type: file
+            path: src/content/pages/zh/events.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: empty_text, label: Text when there are no events, type: text}
+              - {name: empty_link, label: Link when there are no events, type: string}
+              - {name: upcoming_heading, label: Heading for upcoming events, type: string}
+              - {name: past_heading, label: Heading for past events, type: string}
+              - {name: signup_heading, label: 'Sign-up: heading', type: string}
+              - {name: signup_button, label: 'Sign-up: button', type: string}
+              - {name: signup_success, label: 'Sign-up: message after sending', type: string}
+          - name: zh_page_resources
+            label: Resources page and manifesto
+            type: file
+            path: src/content/pages/zh/resources.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: manifesto_title, label: Manifesto title, type: string}
+              - {name: downloads_heading, label: Heading above the downloads, type: string}
+          - name: zh_page_about
+            label: About us
+            type: file
+            path: src/content/pages/zh/about.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: photo_alt, label: What the photo shows, type: string}
+          - name: zh_page_donate
+            label: Donate
+            type: file
+            path: src/content/pages/zh/donate.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: text, label: Text, type: text}
+              - {name: link, label: Link, type: string}
+          - name: zh_page_petition
+            label: Petition
+            type: file
+            path: src/content/pages/zh/petition.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: email_note, label: Note under the button, type: string}
+              - {name: success, label: Message after signing, type: string}
+              - {name: share_heading, label: 'Share: heading', type: string}
+              - {name: share_text, label: 'Share: message people post', type: text}
+          - name: zh_page_privacy
+            label: Privacy
+            type: file
+            path: src/content/pages/zh/privacy.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: form_note, label: Line shown under every form, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: contact_heading, label: Heading above the contact email, type: string}
+          - name: zh_page_ui
+            label: Buttons, menus and messages
+            type: file
+            path: src/content/pages/zh/ui.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: menu_find, label: 'Menu: find a local group', type: string}
+              - {name: menu_action, label: 'Menu: take action', type: string}
+              - {name: menu_donate, label: 'Menu: donate', type: string}
+              - {name: menu_events, label: 'Menu: events', type: string}
+              - {name: menu_about, label: 'Menu: about', type: string}
+              - {name: menu_resources, label: 'Menu: resources', type: string}
+              - {name: menu_petition, label: 'Menu: petition button', type: string}
+              - {name: footer_home, label: 'Footer: home', type: string}
+              - {name: footer_join, label: 'Footer: join us', type: string}
+              - {name: footer_resources, label: 'Footer: resources', type: string}
+              - {name: footer_action, label: 'Footer: take action', type: string}
+              - {name: footer_petition, label: 'Footer: petition', type: string}
+              - {name: footer_events, label: 'Footer: events', type: string}
+              - {name: footer_about, label: 'Footer: about us', type: string}
+              - {name: footer_donate, label: 'Footer: donate', type: string}
+              - {name: footer_heading, label: 'Footer: heading', type: string}
+              - {name: footer_button, label: 'Footer: button', type: string}
+              - {name: credit_label, label: 'Footer: background credit', type: string}
+              - {name: credit_place, label: 'Footer: background place', type: string}
+              - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: description, label: Description for search engines, type: string}
+              - {name: menu_name, label: 'Read aloud: menu', type: string}
+              - {name: logo_alt, label: 'Read aloud: logo', type: string}
+              - {name: language, label: 'Read aloud: language menu', type: string}
+              - {name: skip, label: Skip link, type: string}
+              - {name: hand_alt, label: 'Read aloud: handprint', type: string}
+              - {name: close, label: Close button, type: string}
+              - {name: qr_missing, label: WhatsApp QR code, type: string}
+              - {name: every_month, label: 'Donations: every month', type: string}
+              - {name: just_once, label: 'Donations: just once', type: string}
+              - {name: give_month, label: 'Donations: monthly button', type: string}
+              - {name: give_once, label: 'Donations: one-off button', type: string}
+              - {name: label_email, label: 'Forms: email', type: string}
+              - {name: label_name, label: 'Forms: name', type: string}
+              - {name: label_country, label: 'Forms: country', type: string}
+              - {name: label_age, label: 'Forms: age', type: string}
+              - {name: label_location, label: 'Forms: location', type: string}
+              - {name: label_event, label: 'Forms: event', type: string}
+              - {name: age_under, label: 'Forms: youngest age', type: string}
+              - {name: age_over, label: 'Forms: oldest age', type: string}
+              - {name: bad_email, label: 'Forms: email problem', type: string}
+              - {name: bad_empty, label: 'Forms: empty box', type: string}
+              - {name: need_name, label: 'Forms: missing name', type: string}
+              - {name: need_country, label: 'Forms: missing country', type: string}
+              - {name: need_location, label: 'Forms: missing location', type: string}
+              - {name: sending, label: 'Forms: sending', type: string}
+              - {name: send_failed, label: 'Forms: sending failed', type: string}
+              - {name: nearest, label: 'Group search: heading', type: string}
+              - {name: no_groups, label: 'Group search: no groups', type: string}
+              - {name: under_mile, label: 'Group search: under a mile', type: string}
+              - {name: one_mile, label: 'Group search: one mile', type: string}
+              - {name: miles, label: 'Group search: distance', type: string}
+              - {name: join_group, label: 'Group search: join button', type: string}
+              - {name: join_short, label: 'Map: join link', type: string}
+              - {name: place_empty, label: 'Group search: nothing typed', type: string}
+              - {name: place_unknown, label: 'Group search: not found', type: string}
+              - {name: place_down, label: 'Group search: not working', type: string}
+              - {name: map, label: Map name, type: string}
+              - {name: country_uk, label: 'Country: UK', type: string}
+              - {name: country_ca, label: 'Country: Canada', type: string}
+              - {name: country_au, label: 'Country: Australia', type: string}
+              - {name: country_nz, label: 'Country: New Zealand', type: string}
+              - {name: mail_to, label: 'Email: to', type: string}
+              - {name: mail_to_hint, label: 'Email: who it goes to', type: string}
+              - {name: mail_subject, label: 'Email: subject', type: string}
+              - {name: mail_message, label: 'Read aloud: email message', type: string}
+              - {name: mail_note, label: 'Email: why it is in English', type: string}
+              - {name: copied, label: 'Email: copied', type: string}
+              - {name: more, label: 'Events: link', type: string}
+              - {name: download, label: Download button, type: string}
+              - {name: full_screen, label: 'PDF: full screen', type: string}
+              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: copy_link, label: 'Share: copy link', type: string}
+              - {name: link_copied, label: 'Share: copied', type: string}
+              - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
+              - {name: copy_by_hand, label: 'Share: copy by hand', type: string}
+      - name: translations_ar
+        label: العربية
+        type: group
+        items:
+          - name: ar_page_home
+            label: Homepage
+            type: file
+            path: src/content/pages/ar/home.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: hero_heading, label: Main heading, type: text}
+              - {name: intro, label: Introduction, type: text}
+              - {name: join_heading, label: 'Join: heading', type: string}
+              - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
+              - {name: whatsapp_popup_text, label: 'WhatsApp pop-up: text', type: string}
+              - {name: whatsapp_popup_link, label: 'WhatsApp pop-up: link text', type: string}
+              - {name: mailing_button, label: 'Mailing list: button', type: string}
+              - {name: mailing_success, label: 'Mailing list: message after joining', type: string}
+              - {name: action_button, label: 'Take action: button', type: string}
+              - {name: action_heading, label: 'Take action: bold text', type: string}
+              - {name: action_text, label: 'Take action: text', type: text}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: stand_heading, label: 'What we stand for: heading', type: string}
+              - name: stand_items
+                label: What we stand for
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: text}
+                  - {name: text, label: Text, type: text}
+              - {name: news_heading, label: 'News: heading', type: string}
+              - {name: news_link, label: 'News: link', type: string}
+              - {name: news_empty, label: 'News: heading when there are no events', type: string}
+              - {name: donate_heading, label: 'Donations: heading', type: string}
+              - {name: donate_text, label: 'Donations: text', type: text}
+              - {name: donate_often_label, label: 'Donations: how often label', type: string}
+              - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: ar_page_find
+            label: Find a local group
+            type: file
+            path: src/content/pages/ar/find-a-group.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: label, label: Search label, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: help, label: Text below the map, type: text}
+          - name: ar_page_action
+            label: Take action
+            type: file
+            path: src/content/pages/ar/take-action.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: email_heading, label: 'Email: heading', type: string}
+              - {name: country_label, label: 'Email: country label', type: string}
+              - {name: uk_help, label: 'Email: help for the UK', type: text}
+              - {name: template_label, label: 'Email: template label', type: string}
+              - name: templates
+                label: Email templates
+                type: object
+                description: Only the buttons are translated. The messages stay in English, for MPs to read.
+                list: {collapsible: {collapsed: true, summary: '{fields.label}'}}
+                fields:
+                  - {name: label, label: Button, type: string}
+              - {name: gmail_button, label: 'Email: Gmail button', type: string}
+              - {name: copy_button, label: 'Email: copy button', type: string}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: start_heading, label: 'Start a group: heading', type: string}
+              - {name: start_text, label: 'Start a group: text', type: text}
+              - {name: start_question, label: 'Start a group: question', type: string}
+              - {name: start_question_hint, label: 'Start a group: hint', type: string}
+              - {name: start_button, label: 'Start a group: button', type: string}
+              - {name: start_success, label: 'Start a group: message after sending', type: string}
+          - name: ar_page_events
+            label: Events page
+            type: file
+            path: src/content/pages/ar/events.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: empty_text, label: Text when there are no events, type: text}
+              - {name: empty_link, label: Link when there are no events, type: string}
+              - {name: upcoming_heading, label: Heading for upcoming events, type: string}
+              - {name: past_heading, label: Heading for past events, type: string}
+              - {name: signup_heading, label: 'Sign-up: heading', type: string}
+              - {name: signup_button, label: 'Sign-up: button', type: string}
+              - {name: signup_success, label: 'Sign-up: message after sending', type: string}
+          - name: ar_page_resources
+            label: Resources page and manifesto
+            type: file
+            path: src/content/pages/ar/resources.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: manifesto_title, label: Manifesto title, type: string}
+              - {name: downloads_heading, label: Heading above the downloads, type: string}
+          - name: ar_page_about
+            label: About us
+            type: file
+            path: src/content/pages/ar/about.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: photo_alt, label: What the photo shows, type: string}
+          - name: ar_page_donate
+            label: Donate
+            type: file
+            path: src/content/pages/ar/donate.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: text, label: Text, type: text}
+              - {name: link, label: Link, type: string}
+          - name: ar_page_petition
+            label: Petition
+            type: file
+            path: src/content/pages/ar/petition.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: email_note, label: Note under the button, type: string}
+              - {name: success, label: Message after signing, type: string}
+              - {name: share_heading, label: 'Share: heading', type: string}
+              - {name: share_text, label: 'Share: message people post', type: text}
+          - name: ar_page_privacy
+            label: Privacy
+            type: file
+            path: src/content/pages/ar/privacy.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: form_note, label: Line shown under every form, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: contact_heading, label: Heading above the contact email, type: string}
+          - name: ar_page_ui
+            label: Buttons, menus and messages
+            type: file
+            path: src/content/pages/ar/ui.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: menu_find, label: 'Menu: find a local group', type: string}
+              - {name: menu_action, label: 'Menu: take action', type: string}
+              - {name: menu_donate, label: 'Menu: donate', type: string}
+              - {name: menu_events, label: 'Menu: events', type: string}
+              - {name: menu_about, label: 'Menu: about', type: string}
+              - {name: menu_resources, label: 'Menu: resources', type: string}
+              - {name: menu_petition, label: 'Menu: petition button', type: string}
+              - {name: footer_home, label: 'Footer: home', type: string}
+              - {name: footer_join, label: 'Footer: join us', type: string}
+              - {name: footer_resources, label: 'Footer: resources', type: string}
+              - {name: footer_action, label: 'Footer: take action', type: string}
+              - {name: footer_petition, label: 'Footer: petition', type: string}
+              - {name: footer_events, label: 'Footer: events', type: string}
+              - {name: footer_about, label: 'Footer: about us', type: string}
+              - {name: footer_donate, label: 'Footer: donate', type: string}
+              - {name: footer_heading, label: 'Footer: heading', type: string}
+              - {name: footer_button, label: 'Footer: button', type: string}
+              - {name: credit_label, label: 'Footer: background credit', type: string}
+              - {name: credit_place, label: 'Footer: background place', type: string}
+              - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: description, label: Description for search engines, type: string}
+              - {name: menu_name, label: 'Read aloud: menu', type: string}
+              - {name: logo_alt, label: 'Read aloud: logo', type: string}
+              - {name: language, label: 'Read aloud: language menu', type: string}
+              - {name: skip, label: Skip link, type: string}
+              - {name: hand_alt, label: 'Read aloud: handprint', type: string}
+              - {name: close, label: Close button, type: string}
+              - {name: qr_missing, label: WhatsApp QR code, type: string}
+              - {name: every_month, label: 'Donations: every month', type: string}
+              - {name: just_once, label: 'Donations: just once', type: string}
+              - {name: give_month, label: 'Donations: monthly button', type: string}
+              - {name: give_once, label: 'Donations: one-off button', type: string}
+              - {name: label_email, label: 'Forms: email', type: string}
+              - {name: label_name, label: 'Forms: name', type: string}
+              - {name: label_country, label: 'Forms: country', type: string}
+              - {name: label_age, label: 'Forms: age', type: string}
+              - {name: label_location, label: 'Forms: location', type: string}
+              - {name: label_event, label: 'Forms: event', type: string}
+              - {name: age_under, label: 'Forms: youngest age', type: string}
+              - {name: age_over, label: 'Forms: oldest age', type: string}
+              - {name: bad_email, label: 'Forms: email problem', type: string}
+              - {name: bad_empty, label: 'Forms: empty box', type: string}
+              - {name: need_name, label: 'Forms: missing name', type: string}
+              - {name: need_country, label: 'Forms: missing country', type: string}
+              - {name: need_location, label: 'Forms: missing location', type: string}
+              - {name: sending, label: 'Forms: sending', type: string}
+              - {name: send_failed, label: 'Forms: sending failed', type: string}
+              - {name: nearest, label: 'Group search: heading', type: string}
+              - {name: no_groups, label: 'Group search: no groups', type: string}
+              - {name: under_mile, label: 'Group search: under a mile', type: string}
+              - {name: one_mile, label: 'Group search: one mile', type: string}
+              - {name: miles, label: 'Group search: distance', type: string}
+              - {name: join_group, label: 'Group search: join button', type: string}
+              - {name: join_short, label: 'Map: join link', type: string}
+              - {name: place_empty, label: 'Group search: nothing typed', type: string}
+              - {name: place_unknown, label: 'Group search: not found', type: string}
+              - {name: place_down, label: 'Group search: not working', type: string}
+              - {name: map, label: Map name, type: string}
+              - {name: country_uk, label: 'Country: UK', type: string}
+              - {name: country_ca, label: 'Country: Canada', type: string}
+              - {name: country_au, label: 'Country: Australia', type: string}
+              - {name: country_nz, label: 'Country: New Zealand', type: string}
+              - {name: mail_to, label: 'Email: to', type: string}
+              - {name: mail_to_hint, label: 'Email: who it goes to', type: string}
+              - {name: mail_subject, label: 'Email: subject', type: string}
+              - {name: mail_message, label: 'Read aloud: email message', type: string}
+              - {name: mail_note, label: 'Email: why it is in English', type: string}
+              - {name: copied, label: 'Email: copied', type: string}
+              - {name: more, label: 'Events: link', type: string}
+              - {name: download, label: Download button, type: string}
+              - {name: full_screen, label: 'PDF: full screen', type: string}
+              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: copy_link, label: 'Share: copy link', type: string}
+              - {name: link_copied, label: 'Share: copied', type: string}
+              - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
+              - {name: copy_by_hand, label: 'Share: copy by hand', type: string}
+      - name: translations_fr
+        label: Français
+        type: group
+        items:
+          - name: fr_page_home
+            label: Homepage
+            type: file
+            path: src/content/pages/fr/home.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: hero_heading, label: Main heading, type: text}
+              - {name: intro, label: Introduction, type: text}
+              - {name: join_heading, label: 'Join: heading', type: string}
+              - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
+              - {name: whatsapp_popup_text, label: 'WhatsApp pop-up: text', type: string}
+              - {name: whatsapp_popup_link, label: 'WhatsApp pop-up: link text', type: string}
+              - {name: mailing_button, label: 'Mailing list: button', type: string}
+              - {name: mailing_success, label: 'Mailing list: message after joining', type: string}
+              - {name: action_button, label: 'Take action: button', type: string}
+              - {name: action_heading, label: 'Take action: bold text', type: string}
+              - {name: action_text, label: 'Take action: text', type: text}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: stand_heading, label: 'What we stand for: heading', type: string}
+              - name: stand_items
+                label: What we stand for
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: text}
+                  - {name: text, label: Text, type: text}
+              - {name: news_heading, label: 'News: heading', type: string}
+              - {name: news_link, label: 'News: link', type: string}
+              - {name: news_empty, label: 'News: heading when there are no events', type: string}
+              - {name: donate_heading, label: 'Donations: heading', type: string}
+              - {name: donate_text, label: 'Donations: text', type: text}
+              - {name: donate_often_label, label: 'Donations: how often label', type: string}
+              - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: fr_page_find
+            label: Find a local group
+            type: file
+            path: src/content/pages/fr/find-a-group.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: label, label: Search label, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: help, label: Text below the map, type: text}
+          - name: fr_page_action
+            label: Take action
+            type: file
+            path: src/content/pages/fr/take-action.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: email_heading, label: 'Email: heading', type: string}
+              - {name: country_label, label: 'Email: country label', type: string}
+              - {name: uk_help, label: 'Email: help for the UK', type: text}
+              - {name: template_label, label: 'Email: template label', type: string}
+              - name: templates
+                label: Email templates
+                type: object
+                description: Only the buttons are translated. The messages stay in English, for MPs to read.
+                list: {collapsible: {collapsed: true, summary: '{fields.label}'}}
+                fields:
+                  - {name: label, label: Button, type: string}
+              - {name: gmail_button, label: 'Email: Gmail button', type: string}
+              - {name: copy_button, label: 'Email: copy button', type: string}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: start_heading, label: 'Start a group: heading', type: string}
+              - {name: start_text, label: 'Start a group: text', type: text}
+              - {name: start_question, label: 'Start a group: question', type: string}
+              - {name: start_question_hint, label: 'Start a group: hint', type: string}
+              - {name: start_button, label: 'Start a group: button', type: string}
+              - {name: start_success, label: 'Start a group: message after sending', type: string}
+          - name: fr_page_events
+            label: Events page
+            type: file
+            path: src/content/pages/fr/events.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: empty_text, label: Text when there are no events, type: text}
+              - {name: empty_link, label: Link when there are no events, type: string}
+              - {name: upcoming_heading, label: Heading for upcoming events, type: string}
+              - {name: past_heading, label: Heading for past events, type: string}
+              - {name: signup_heading, label: 'Sign-up: heading', type: string}
+              - {name: signup_button, label: 'Sign-up: button', type: string}
+              - {name: signup_success, label: 'Sign-up: message after sending', type: string}
+          - name: fr_page_resources
+            label: Resources page and manifesto
+            type: file
+            path: src/content/pages/fr/resources.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: manifesto_title, label: Manifesto title, type: string}
+              - {name: downloads_heading, label: Heading above the downloads, type: string}
+          - name: fr_page_about
+            label: About us
+            type: file
+            path: src/content/pages/fr/about.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: photo_alt, label: What the photo shows, type: string}
+          - name: fr_page_donate
+            label: Donate
+            type: file
+            path: src/content/pages/fr/donate.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: text, label: Text, type: text}
+              - {name: link, label: Link, type: string}
+          - name: fr_page_petition
+            label: Petition
+            type: file
+            path: src/content/pages/fr/petition.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: email_note, label: Note under the button, type: string}
+              - {name: success, label: Message after signing, type: string}
+              - {name: share_heading, label: 'Share: heading', type: string}
+              - {name: share_text, label: 'Share: message people post', type: text}
+          - name: fr_page_privacy
+            label: Privacy
+            type: file
+            path: src/content/pages/fr/privacy.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: form_note, label: Line shown under every form, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: contact_heading, label: Heading above the contact email, type: string}
+          - name: fr_page_ui
+            label: Buttons, menus and messages
+            type: file
+            path: src/content/pages/fr/ui.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: menu_find, label: 'Menu: find a local group', type: string}
+              - {name: menu_action, label: 'Menu: take action', type: string}
+              - {name: menu_donate, label: 'Menu: donate', type: string}
+              - {name: menu_events, label: 'Menu: events', type: string}
+              - {name: menu_about, label: 'Menu: about', type: string}
+              - {name: menu_resources, label: 'Menu: resources', type: string}
+              - {name: menu_petition, label: 'Menu: petition button', type: string}
+              - {name: footer_home, label: 'Footer: home', type: string}
+              - {name: footer_join, label: 'Footer: join us', type: string}
+              - {name: footer_resources, label: 'Footer: resources', type: string}
+              - {name: footer_action, label: 'Footer: take action', type: string}
+              - {name: footer_petition, label: 'Footer: petition', type: string}
+              - {name: footer_events, label: 'Footer: events', type: string}
+              - {name: footer_about, label: 'Footer: about us', type: string}
+              - {name: footer_donate, label: 'Footer: donate', type: string}
+              - {name: footer_heading, label: 'Footer: heading', type: string}
+              - {name: footer_button, label: 'Footer: button', type: string}
+              - {name: credit_label, label: 'Footer: background credit', type: string}
+              - {name: credit_place, label: 'Footer: background place', type: string}
+              - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: description, label: Description for search engines, type: string}
+              - {name: menu_name, label: 'Read aloud: menu', type: string}
+              - {name: logo_alt, label: 'Read aloud: logo', type: string}
+              - {name: language, label: 'Read aloud: language menu', type: string}
+              - {name: skip, label: Skip link, type: string}
+              - {name: hand_alt, label: 'Read aloud: handprint', type: string}
+              - {name: close, label: Close button, type: string}
+              - {name: qr_missing, label: WhatsApp QR code, type: string}
+              - {name: every_month, label: 'Donations: every month', type: string}
+              - {name: just_once, label: 'Donations: just once', type: string}
+              - {name: give_month, label: 'Donations: monthly button', type: string}
+              - {name: give_once, label: 'Donations: one-off button', type: string}
+              - {name: label_email, label: 'Forms: email', type: string}
+              - {name: label_name, label: 'Forms: name', type: string}
+              - {name: label_country, label: 'Forms: country', type: string}
+              - {name: label_age, label: 'Forms: age', type: string}
+              - {name: label_location, label: 'Forms: location', type: string}
+              - {name: label_event, label: 'Forms: event', type: string}
+              - {name: age_under, label: 'Forms: youngest age', type: string}
+              - {name: age_over, label: 'Forms: oldest age', type: string}
+              - {name: bad_email, label: 'Forms: email problem', type: string}
+              - {name: bad_empty, label: 'Forms: empty box', type: string}
+              - {name: need_name, label: 'Forms: missing name', type: string}
+              - {name: need_country, label: 'Forms: missing country', type: string}
+              - {name: need_location, label: 'Forms: missing location', type: string}
+              - {name: sending, label: 'Forms: sending', type: string}
+              - {name: send_failed, label: 'Forms: sending failed', type: string}
+              - {name: nearest, label: 'Group search: heading', type: string}
+              - {name: no_groups, label: 'Group search: no groups', type: string}
+              - {name: under_mile, label: 'Group search: under a mile', type: string}
+              - {name: one_mile, label: 'Group search: one mile', type: string}
+              - {name: miles, label: 'Group search: distance', type: string}
+              - {name: join_group, label: 'Group search: join button', type: string}
+              - {name: join_short, label: 'Map: join link', type: string}
+              - {name: place_empty, label: 'Group search: nothing typed', type: string}
+              - {name: place_unknown, label: 'Group search: not found', type: string}
+              - {name: place_down, label: 'Group search: not working', type: string}
+              - {name: map, label: Map name, type: string}
+              - {name: country_uk, label: 'Country: UK', type: string}
+              - {name: country_ca, label: 'Country: Canada', type: string}
+              - {name: country_au, label: 'Country: Australia', type: string}
+              - {name: country_nz, label: 'Country: New Zealand', type: string}
+              - {name: mail_to, label: 'Email: to', type: string}
+              - {name: mail_to_hint, label: 'Email: who it goes to', type: string}
+              - {name: mail_subject, label: 'Email: subject', type: string}
+              - {name: mail_message, label: 'Read aloud: email message', type: string}
+              - {name: mail_note, label: 'Email: why it is in English', type: string}
+              - {name: copied, label: 'Email: copied', type: string}
+              - {name: more, label: 'Events: link', type: string}
+              - {name: download, label: Download button, type: string}
+              - {name: full_screen, label: 'PDF: full screen', type: string}
+              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: copy_link, label: 'Share: copy link', type: string}
+              - {name: link_copied, label: 'Share: copied', type: string}
+              - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
+              - {name: copy_by_hand, label: 'Share: copy by hand', type: string}
+      - name: translations_pt
+        label: Português
+        type: group
+        items:
+          - name: pt_page_home
+            label: Homepage
+            type: file
+            path: src/content/pages/pt/home.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: hero_heading, label: Main heading, type: text}
+              - {name: intro, label: Introduction, type: text}
+              - {name: join_heading, label: 'Join: heading', type: string}
+              - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
+              - {name: whatsapp_popup_text, label: 'WhatsApp pop-up: text', type: string}
+              - {name: whatsapp_popup_link, label: 'WhatsApp pop-up: link text', type: string}
+              - {name: mailing_button, label: 'Mailing list: button', type: string}
+              - {name: mailing_success, label: 'Mailing list: message after joining', type: string}
+              - {name: action_button, label: 'Take action: button', type: string}
+              - {name: action_heading, label: 'Take action: bold text', type: string}
+              - {name: action_text, label: 'Take action: text', type: text}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: stand_heading, label: 'What we stand for: heading', type: string}
+              - name: stand_items
+                label: What we stand for
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: text}
+                  - {name: text, label: Text, type: text}
+              - {name: news_heading, label: 'News: heading', type: string}
+              - {name: news_link, label: 'News: link', type: string}
+              - {name: news_empty, label: 'News: heading when there are no events', type: string}
+              - {name: donate_heading, label: 'Donations: heading', type: string}
+              - {name: donate_text, label: 'Donations: text', type: text}
+              - {name: donate_often_label, label: 'Donations: how often label', type: string}
+              - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: pt_page_find
+            label: Find a local group
+            type: file
+            path: src/content/pages/pt/find-a-group.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: label, label: Search label, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: help, label: Text below the map, type: text}
+          - name: pt_page_action
+            label: Take action
+            type: file
+            path: src/content/pages/pt/take-action.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: email_heading, label: 'Email: heading', type: string}
+              - {name: country_label, label: 'Email: country label', type: string}
+              - {name: uk_help, label: 'Email: help for the UK', type: text}
+              - {name: template_label, label: 'Email: template label', type: string}
+              - name: templates
+                label: Email templates
+                type: object
+                description: Only the buttons are translated. The messages stay in English, for MPs to read.
+                list: {collapsible: {collapsed: true, summary: '{fields.label}'}}
+                fields:
+                  - {name: label, label: Button, type: string}
+              - {name: gmail_button, label: 'Email: Gmail button', type: string}
+              - {name: copy_button, label: 'Email: copy button', type: string}
+              - {name: groups_heading, label: 'Local group: heading', type: string}
+              - {name: groups_label, label: 'Local group: search label', type: string}
+              - {name: groups_button, label: 'Local group: button', type: string}
+              - {name: groups_help, label: 'Local group: text below', type: text}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_caption, label: Photo caption, type: string}
+              - {name: start_heading, label: 'Start a group: heading', type: string}
+              - {name: start_text, label: 'Start a group: text', type: text}
+              - {name: start_question, label: 'Start a group: question', type: string}
+              - {name: start_question_hint, label: 'Start a group: hint', type: string}
+              - {name: start_button, label: 'Start a group: button', type: string}
+              - {name: start_success, label: 'Start a group: message after sending', type: string}
+          - name: pt_page_events
+            label: Events page
+            type: file
+            path: src/content/pages/pt/events.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: empty_text, label: Text when there are no events, type: text}
+              - {name: empty_link, label: Link when there are no events, type: string}
+              - {name: upcoming_heading, label: Heading for upcoming events, type: string}
+              - {name: past_heading, label: Heading for past events, type: string}
+              - {name: signup_heading, label: 'Sign-up: heading', type: string}
+              - {name: signup_button, label: 'Sign-up: button', type: string}
+              - {name: signup_success, label: 'Sign-up: message after sending', type: string}
+          - name: pt_page_resources
+            label: Resources page and manifesto
+            type: file
+            path: src/content/pages/pt/resources.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: manifesto_title, label: Manifesto title, type: string}
+              - {name: downloads_heading, label: Heading above the downloads, type: string}
+          - name: pt_page_about
+            label: About us
+            type: file
+            path: src/content/pages/pt/about.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: intro, label: Introduction, type: text}
+              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: photo_alt, label: What the photo shows, type: string}
+          - name: pt_page_donate
+            label: Donate
+            type: file
+            path: src/content/pages/pt/donate.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: text, label: Text, type: text}
+              - {name: link, label: Link, type: string}
+          - name: pt_page_petition
+            label: Petition
+            type: file
+            path: src/content/pages/pt/petition.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: button, label: Button, type: string}
+              - {name: email_note, label: Note under the button, type: string}
+              - {name: success, label: Message after signing, type: string}
+              - {name: share_heading, label: 'Share: heading', type: string}
+              - {name: share_text, label: 'Share: message people post', type: text}
+          - name: pt_page_privacy
+            label: Privacy
+            type: file
+            path: src/content/pages/pt/privacy.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: heading, label: Heading, type: string}
+              - {name: form_note, label: Line shown under every form, type: text}
+              - name: sections
+                label: Sections
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Heading, type: string}
+                  - {name: text, label: Text, type: text}
+              - {name: contact_heading, label: Heading above the contact email, type: string}
+          - name: pt_page_ui
+            label: Buttons, menus and messages
+            type: file
+            path: src/content/pages/pt/ui.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: menu_find, label: 'Menu: find a local group', type: string}
+              - {name: menu_action, label: 'Menu: take action', type: string}
+              - {name: menu_donate, label: 'Menu: donate', type: string}
+              - {name: menu_events, label: 'Menu: events', type: string}
+              - {name: menu_about, label: 'Menu: about', type: string}
+              - {name: menu_resources, label: 'Menu: resources', type: string}
+              - {name: menu_petition, label: 'Menu: petition button', type: string}
+              - {name: footer_home, label: 'Footer: home', type: string}
+              - {name: footer_join, label: 'Footer: join us', type: string}
+              - {name: footer_resources, label: 'Footer: resources', type: string}
+              - {name: footer_action, label: 'Footer: take action', type: string}
+              - {name: footer_petition, label: 'Footer: petition', type: string}
+              - {name: footer_events, label: 'Footer: events', type: string}
+              - {name: footer_about, label: 'Footer: about us', type: string}
+              - {name: footer_donate, label: 'Footer: donate', type: string}
+              - {name: footer_heading, label: 'Footer: heading', type: string}
+              - {name: footer_button, label: 'Footer: button', type: string}
+              - {name: credit_label, label: 'Footer: background credit', type: string}
+              - {name: credit_place, label: 'Footer: background place', type: string}
+              - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: description, label: Description for search engines, type: string}
+              - {name: menu_name, label: 'Read aloud: menu', type: string}
+              - {name: logo_alt, label: 'Read aloud: logo', type: string}
+              - {name: language, label: 'Read aloud: language menu', type: string}
+              - {name: skip, label: Skip link, type: string}
+              - {name: hand_alt, label: 'Read aloud: handprint', type: string}
+              - {name: close, label: Close button, type: string}
+              - {name: qr_missing, label: WhatsApp QR code, type: string}
+              - {name: every_month, label: 'Donations: every month', type: string}
+              - {name: just_once, label: 'Donations: just once', type: string}
+              - {name: give_month, label: 'Donations: monthly button', type: string}
+              - {name: give_once, label: 'Donations: one-off button', type: string}
+              - {name: label_email, label: 'Forms: email', type: string}
+              - {name: label_name, label: 'Forms: name', type: string}
+              - {name: label_country, label: 'Forms: country', type: string}
+              - {name: label_age, label: 'Forms: age', type: string}
+              - {name: label_location, label: 'Forms: location', type: string}
+              - {name: label_event, label: 'Forms: event', type: string}
+              - {name: age_under, label: 'Forms: youngest age', type: string}
+              - {name: age_over, label: 'Forms: oldest age', type: string}
+              - {name: bad_email, label: 'Forms: email problem', type: string}
+              - {name: bad_empty, label: 'Forms: empty box', type: string}
+              - {name: need_name, label: 'Forms: missing name', type: string}
+              - {name: need_country, label: 'Forms: missing country', type: string}
+              - {name: need_location, label: 'Forms: missing location', type: string}
+              - {name: sending, label: 'Forms: sending', type: string}
+              - {name: send_failed, label: 'Forms: sending failed', type: string}
+              - {name: nearest, label: 'Group search: heading', type: string}
+              - {name: no_groups, label: 'Group search: no groups', type: string}
+              - {name: under_mile, label: 'Group search: under a mile', type: string}
+              - {name: one_mile, label: 'Group search: one mile', type: string}
+              - {name: miles, label: 'Group search: distance', type: string}
+              - {name: join_group, label: 'Group search: join button', type: string}
+              - {name: join_short, label: 'Map: join link', type: string}
+              - {name: place_empty, label: 'Group search: nothing typed', type: string}
+              - {name: place_unknown, label: 'Group search: not found', type: string}
+              - {name: place_down, label: 'Group search: not working', type: string}
+              - {name: map, label: Map name, type: string}
+              - {name: country_uk, label: 'Country: UK', type: string}
+              - {name: country_ca, label: 'Country: Canada', type: string}
+              - {name: country_au, label: 'Country: Australia', type: string}
+              - {name: country_nz, label: 'Country: New Zealand', type: string}
+              - {name: mail_to, label: 'Email: to', type: string}
+              - {name: mail_to_hint, label: 'Email: who it goes to', type: string}
+              - {name: mail_subject, label: 'Email: subject', type: string}
+              - {name: mail_message, label: 'Read aloud: email message', type: string}
+              - {name: mail_note, label: 'Email: why it is in English', type: string}
+              - {name: copied, label: 'Email: copied', type: string}
+              - {name: more, label: 'Events: link', type: string}
+              - {name: download, label: Download button, type: string}
+              - {name: full_screen, label: 'PDF: full screen', type: string}
+              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: copy_link, label: 'Share: copy link', type: string}
+              - {name: link_copied, label: 'Share: copied', type: string}
+              - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
+              - {name: copy_by_hand, label: 'Share: copy by hand', type: string}
+
   - name: settings
     label: Settings
     type: file

@@ -1,38 +1,37 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-aisyc-black.png';
+import { getUi } from '../lib/content';
+import { basePath, langCodes, langOf, LANGS, localise } from '../lib/i18n';
 
+const lang = langOf(Astro.url);
+const ui = await getUi(lang);
+const path = basePath(Astro.url);
 const links = [
-  ['Find a local group', '/find-a-group/'],
-  ['Take action', '/take-action/'],
-  ['Donate', '/donate/'],
-  ['Events', '/events/'],
-  ['About', '/about/'],
-  ['Resources', '/resources/'],
+  [ui.menu_find, '/find-a-group/'],
+  [ui.menu_action, '/take-action/'],
+  [ui.menu_donate, '/donate/'],
+  [ui.menu_events, '/events/'],
+  [ui.menu_about, '/about/'],
+  [ui.menu_resources, '/resources/'],
 ];
-const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefined);
+const current = (href: string) => (path === href ? 'page' : undefined);
 ---
-<nav aria-label="Main">
-  <a class="home" href="/">
-    <Image class="logo" src={logo} alt="AI Safety Youth Coalition, home" widths={[279, 558]} sizes="279px" quality={90} loading="eager" />
+<nav aria-label={ui.menu_name}>
+  <a class="home" href={localise('/', lang)}>
+    <Image class="logo" src={logo} alt={ui.logo_alt} widths={[279, 558]} sizes="279px" quality={90} loading="eager" />
   </a>
   <div class="links" data-menu>
-    {links.map(([label, href]) => <a href={href} aria-current={current(href)}>{label}</a>)}
+    {links.map(([label, href]) => <a href={localise(href, lang)} aria-current={current(href)}>{label}</a>)}
   </div>
   <div class="tools">
     <div class="lang">
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"></path></svg>
-      <!-- Translations aren't set up yet, so choosing a language does nothing for now. -->
-      <select aria-label="Language" autocomplete="off">
-        <option value="en" lang="en">English</option>
-        <option value="es" lang="es">Español</option>
-        <option value="zh" lang="zh">中文</option>
-        <option value="ar" lang="ar">العربية</option>
-        <option value="fr" lang="fr">Français</option>
-        <option value="pt" lang="pt">Português</option>
+      <select aria-label={ui.language} autocomplete="off" data-language>
+        {langCodes.map((l) => <option value={localise(path, l)} lang={LANGS[l].html} selected={l === lang}>{LANGS[l].name}</option>)}
       </select>
     </div>
-    <a class="petition" href="/petition/" aria-current={current('/petition/')}>Sign the petition</a>
+    <a class="petition" href={localise('/petition/', lang)} aria-current={current('/petition/')}>{ui.menu_petition}</a>
   </div>
 </nav>
 
@@ -40,25 +39,32 @@ const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefi
   // On phones the menu swipes sideways: fade its edge while there is more to see,
   // and start with the current page's link in view.
   const menu = document.querySelector<HTMLElement>('[data-menu]')!;
-  const update = () => menu.classList.toggle('more', menu.scrollLeft + menu.clientWidth < menu.scrollWidth - 4);
+  const update = () => menu.classList.toggle('more', Math.abs(menu.scrollLeft) + menu.clientWidth < menu.scrollWidth - 4);
   const here = menu.querySelector<HTMLElement>('[aria-current]');
   if (here && menu.scrollWidth > menu.clientWidth) {
     const a = here.getBoundingClientRect();
     const box = menu.getBoundingClientRect();
     if (a.right > box.right - 56) menu.scrollLeft += a.right - box.right + 56;
+    if (a.left < box.left) menu.scrollLeft += a.left - box.left - 56;
   }
   menu.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   document.fonts.ready.then(update);
   update();
+
+  // The globe opens the same page in the chosen language.
+  const language = document.querySelector<HTMLSelectElement>('[data-language]')!;
+  const chosen = language.value;
+  language.addEventListener('change', () => location.assign(language.value));
+  window.addEventListener('pageshow', () => (language.value = chosen));
 </script>
 
 <style>
   nav { color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px clamp(8px, 2.2vw, 32px); padding: 20px var(--gutter); font-size: clamp(16px, 1.2vw, 17px); line-height: 1.2; font-weight: 600; }
   a { display: flex; align-items: center; min-height: 48px; text-decoration: none; }
   a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-  .logo { display: block; height: clamp(64px, 6.7vw, 96px); width: auto; max-width: 62vw; margin: -20px 0 -20px calc(-1 * var(--gutter)); }
-  .links { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(14px, 2.2vw, 32px); }
+  .logo { display: block; height: clamp(64px, 6.7vw, 96px); width: auto; max-width: 62vw; margin-block: -20px; margin-inline: calc(-1 * var(--gutter)) 0; }
+  .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(14px, 2.2vw, 32px); }
   .tools { display: flex; align-items: center; gap: 8px; }
   .petition { padding: 0 18px; background: var(--ink); color: var(--cream); }
   .petition:hover { color: var(--cream); }
@@ -67,14 +73,14 @@ const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefi
   .lang:has(select:focus-visible) { outline: 4px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 8px var(--ink); }
   select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; border: 0; font: inherit; cursor: pointer; }
   @media (max-width: 1100px) {
-    .links { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
+    .links { order: 3; width: 100%; margin-inline-start: 0; justify-content: space-between; }
     .logo { margin-bottom: 0; }
   }
   /* Phones: logo, language and petition share the top line. The menu is one row below that swipes sideways. */
   @media (max-width: 760px) {
     nav { gap: 4px 6px; padding: 0 var(--gutter) 8px; }
     .home { flex: none; }
-    .logo { height: clamp(48px, 13.3vw, 64px); margin: 0 0 0 calc(-1 * var(--gutter)); }
+    .logo { height: clamp(48px, 13.3vw, 64px); margin-block: 0; margin-inline: calc(-1 * var(--gutter)) 0; }
     .tools { gap: 6px; }
     .lang { width: 44px; height: 44px; }
     .petition { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
@@ -84,5 +90,6 @@ const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefi
     .links a:focus-visible { outline-offset: -4px; box-shadow: none; outline-color: var(--ink); }
     /* A soft fade on the right shows there is more to swipe to. */
     .links.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+    :global([dir='rtl']) .links.more { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
   }
 </style>

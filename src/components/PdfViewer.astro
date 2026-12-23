@@ -1,15 +1,18 @@
 ---
+import { getUi } from '../lib/content';
+import { langOf } from '../lib/i18n';
 import { safeUrl } from '../lib/text';
 interface Props { file?: string; title: string }
 const { file, title } = Astro.props;
 const src = safeUrl(file);
+const ui = await getUi(langOf(Astro.url));
 ---
 {src && (
   <div class="viewer">
     <iframe src={src} title={title} loading="lazy"></iframe>
     <div class="buttons">
-      <a class="btn dark" href={src} target="_blank" rel="noopener">Open full screen</a>
-      <a class="btn dark" href={src} download>Download</a>
+      <a class="btn dark" href={src} target="_blank" rel="noopener">{ui.full_screen}</a>
+      <a class="btn dark" href={src} download>{ui.download}</a>
     </div>
   </div>
 )}

@@ -1,9 +1,12 @@
 ---
 import { getImage } from 'astro:assets';
 import cave from '../assets/cave-of-the-hands.webp';
-import { getSettings } from '../lib/content';
+import { getSettings, getUi } from '../lib/content';
+import { langOf, localise } from '../lib/i18n';
 import { safeUrl } from '../lib/text';
 
+const lang = langOf(Astro.url);
+const ui = await getUi(lang);
 const settings = await getSettings();
 const socials = settings.social_links.filter((s) => s.label && safeUrl(s.url));
 // The picture sits under an 80% dark layer, so strong compression doesn't show.
@@ -12,14 +15,14 @@ const [wide, narrow] = await Promise.all([
   getImage({ src: cave, width: 900, quality: 25, format: 'webp' }),
 ]);
 const pages = [
-  ['Home', '/'],
-  ['Join us', '/find-a-group/'],
-  ['Resources', '/resources/'],
-  ['Take action', '/take-action/'],
-  ['Petition', '/petition/'],
-  ['Events', '/events/'],
-  ['About us', '/about/'],
-  ['Donate', '/donate/'],
+  [ui.footer_home, '/'],
+  [ui.footer_join, '/find-a-group/'],
+  [ui.footer_resources, '/resources/'],
+  [ui.footer_action, '/take-action/'],
+  [ui.footer_petition, '/petition/'],
+  [ui.footer_events, '/events/'],
+  [ui.footer_about, '/about/'],
+  [ui.footer_donate, '/donate/'],
 ];
 ---
 <footer style={`--wide: url(${wide.src}); --narrow: url(${narrow.src})`}>
@@ -27,8 +30,8 @@ const pages = [
   <div class="inner">
     <div class="top">
       <div class="find">
-        <h2>{settings.footer_heading}</h2>
-        <a class="btn red" href="/petition/">{settings.footer_button}</a>
+        <h2>{ui.footer_heading || settings.footer_heading}</h2>
+        <a class="btn red" href={localise('/petition/', lang)}>{ui.footer_button || settings.footer_button}</a>
       </div>
       <div class="socials">
         {socials.map((s) => <a href={s.url}>{s.label}</a>)}
@@ -36,11 +39,11 @@ const pages = [
     </div>
     <div class="bottom">
       <div class="pages">
-        {pages.map(([label, href]) => <a href={href}>{label}</a>)}
+        {pages.map(([label, href]) => <a href={localise(href, lang)}>{label}</a>)}
       </div>
       <div class="credit">
-        <span>Background:</span><span>Cave of the Hands, Argentina</span>
-        <span></span><span>The first human art</span>
+        <span>{ui.credit_label}</span><span>{ui.credit_place}</span>
+        <span></span><span>{ui.credit_text}</span>
       </div>
     </div>
   </div>
@@ -52,7 +55,7 @@ const pages = [
   .inner { position: relative; max-width: 1440px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) var(--gutter) clamp(32px, 3.4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 5vw, 72px); }
   .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(16px, 3.4vw, 48px); align-items: start; }
   .find { display: flex; flex-direction: column; align-items: flex-start; gap: 44px; min-width: 0; }
-  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.4vw, 48px); line-height: 1.1; }
+  h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(26px, 3.4vw, 48px); line-height: 1.1; }
   .btn { max-width: 100%; padding: 10px 28px; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.15; }
   .socials a, .pages a { display: flex; align-items: center; white-space: nowrap; }
   .socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px clamp(12px, 2.2vw, 32px); font-size: clamp(16px, 1.7vw, 24px); font-weight: 600; }
@@ -69,5 +72,6 @@ const pages = [
     footer { background-image: var(--narrow); }
     .top { grid-template-columns: minmax(0, 1fr); }
     .pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+    .pages:lang(fr) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

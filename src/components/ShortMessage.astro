@@ -1,11 +1,13 @@
 ---
+import { langOf, localise } from '../lib/i18n';
 import { rich } from '../lib/text';
 interface Props { text: string; link: string }
 const { text, link } = Astro.props;
+const lang = langOf(Astro.url);
 ---
 <div class="message">
-  <p set:html={rich(text)} />
-  <a href="/">{link}</a>
+  <p set:html={rich(text, lang)} />
+  <a href={localise('/', lang)}>{link}</a>
 </div>
 
 <style>

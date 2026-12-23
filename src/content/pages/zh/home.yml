@@ -1,0 +1,32 @@
+hero_heading: |-
+  未来
+  不能没有
+  人类。
+intro: |-
+  AI 公司正在拿我们的生命做赌注。
+  我们是一个青年联盟，为争取话语权而奋斗。
+join_heading: 为我们的未来而战
+whatsapp_button: 加入 WhatsApp 群组
+whatsapp_popup_text: 用手机相机扫描二维码即可加入群组。
+whatsapp_popup_link: 或打开邀请链接
+mailing_button: 订阅邮件
+mailing_success: 订阅成功。
+action_button: 立即行动
+action_heading: 5 分钟，带来改变。
+action_text: 我们能够产生影响
+groups_heading: 查找本地小组
+groups_label: 你所在的城镇
+groups_button: 查找小组
+groups_help: 找不到小组？只需 3 分钟，[在这里](/take-action/#start-group)创建一个，把这项事业传播到全世界。
+photo_alt: 几个人围坐在桌旁
+photo_caption: AISYC 伦敦小组，第一次聚会
+stand_heading: 我们的主张
+stand_items:
+  - text: 行动：[资源](/resources/)页面提供可打印和分发的海报与传单。
+news_heading: 最新消息
+news_link: 查看全部活动
+news_empty: 活动即将推出
+donate_heading: 捐款
+donate_text: 目前尚未开放捐款。[订阅我们的邮件](#mailing-list)，开放后我们会通知你。
+donate_often_label: 捐款频率
+donate_amount_label: 捐款金额

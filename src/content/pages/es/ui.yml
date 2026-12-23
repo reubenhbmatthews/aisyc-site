@@ -1,0 +1,76 @@
+menu_find: Grupos locales
+menu_action: Actúa
+menu_donate: Donar
+menu_events: Eventos
+menu_about: Nosotros
+menu_resources: Recursos
+menu_petition: Firmar petición
+footer_home: Inicio
+footer_join: Únete
+footer_resources: Recursos
+footer_action: Actúa
+footer_petition: Petición
+footer_events: Eventos
+footer_about: Nosotros
+footer_donate: Donar
+footer_heading: Síguenos
+footer_button: Firmar la petición
+credit_label: 'Fondo:'
+credit_place: Cueva de las Manos, Argentina
+credit_text: El primer arte humano
+description: Somos una coalición de jóvenes que lucha por tener voz en el futuro de la IA.
+menu_name: Principal
+logo_alt: AI Safety Youth Coalition, inicio
+language: Idioma
+skip: Ir al contenido
+hand_alt: La silueta de una mano en pintura roja, como una pintura rupestre
+close: Cerrar
+qr_missing: Código QR de WhatsApp
+every_month: Cada mes
+just_once: Una vez
+give_month: Donar {amount} al mes
+give_once: Donar {amount}
+label_email: Tu correo electrónico
+label_name: Tu nombre
+label_country: Tu país
+label_age: Edad
+label_location: Tu ubicación
+label_event: Evento
+age_under: Menos de 13
+age_over: Más de 25
+bad_email: Escribe un correo completo, como tu@ejemplo.com.
+bad_empty: Rellena este campo.
+need_name: Escribe tu nombre.
+need_country: Escribe tu país.
+need_location: Escribe tu ubicación.
+sending: Enviando…
+send_failed: No se ha enviado. Comprueba tu conexión e inténtalo de nuevo.
+nearest: Grupos más cercanos a {place}
+no_groups: Todavía no hay grupos.
+under_mile: A menos de una milla
+one_mile: A 1 milla
+miles: A {n} millas
+join_group: Únete a este grupo en WhatsApp
+join_short: Únete en WhatsApp
+place_empty: Escribe tu ciudad o código postal.
+place_unknown: No encontramos ese lugar. Revisa la ortografía o prueba con tu código postal.
+place_down: La búsqueda no funciona en este momento. Inténtalo de nuevo en un minuto.
+map: Mapa de grupos locales
+country_uk: Reino Unido
+country_ca: Canadá
+country_au: Australia
+country_nz: Nueva Zelanda
+mail_to: Para
+mail_to_hint: Tu representante
+mail_subject: Asunto
+mail_message: Mensaje de correo
+mail_note: El mensaje está en inglés porque es el idioma de tu representante.
+copied: Copiado
+more: Más información
+download: Descargar
+full_screen: Pantalla completa
+petition_pdf: PDF de la petición
+copy_link: Copiar enlace
+link_copied: Enlace copiado.
+insta_copied: Enlace copiado. Pégalo en tu historia o biografía de Instagram.
+copy_by_hand: 'Copia este enlace: {url}'

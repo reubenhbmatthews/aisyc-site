@@ -1,16 +1,20 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import ShortMessage from '../components/ShortMessage.astro';
-import EventItem from '../components/EventItem.astro';
-import NetlifyForm from '../components/NetlifyForm.astro';
-import { dateParts, getEvents, getPage, today } from '../lib/content';
-const t = await getPage('events');
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ShortMessage from '../../components/ShortMessage.astro';
+import EventItem from '../../components/EventItem.astro';
+import NetlifyForm from '../../components/NetlifyForm.astro';
+import { dateParts, getEvents, getPage, getUi, today } from '../../lib/content';
+import { langOf, langPaths } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
+const t = await getPage('events', lang);
+const ui = await getUi(lang);
 const events = await getEvents();
 const upcoming = events.filter((e) => e.data.date >= today()).reverse();
 const past = events.filter((e) => e.data.date < today());
 ---
-<Layout title="Events | AI Safety Youth Coalition">
+<Layout title={`${t.heading} | AI Safety Youth Coalition`}>
   <PageHeader heading={t.heading} circleTop={150} />
   <main id="content" class="main">
     {events.length === 0 ? (
@@ -32,17 +36,17 @@ const past = events.filter((e) => e.data.date < today());
             <h2>{t.signup_heading}</h2>
             <NetlifyForm name="event-signup" success={t.signup_success}>
               <div class="field">
-                <label for="ev-event" class="label">Event</label>
+                <label for="ev-event" class="label">{ui.label_event}</label>
                 <select id="ev-event" name="event" class="input" required>
-                  {upcoming.map(({ data }) => <option data-date={data.date} value={`${data.title} (${data.date})`}>{data.title}, {dateParts(data.date).full}</option>)}
+                  {upcoming.map(({ data }) => <option data-date={data.date} value={`${data.title} (${data.date})`}>{data.title}, {dateParts(data.date, lang).full}</option>)}
                 </select>
               </div>
               <div class="field">
-                <label for="ev-name" class="label">Your name</label>
-                <input id="ev-name" name="name" class="input" type="text" autocomplete="name" required data-missing="Enter your name." />
+                <label for="ev-name" class="label">{ui.label_name}</label>
+                <input id="ev-name" name="name" class="input" type="text" autocomplete="name" required data-missing={ui.need_name} />
               </div>
               <div class="field">
-                <label for="ev-email" class="label">Your email</label>
+                <label for="ev-email" class="label">{ui.label_email}</label>
                 <input id="ev-email" name="email" class="input" type="email" autocomplete="email" placeholder="you@example.com" required />
               </div>
               <button type="submit" class="btn orange">{t.signup_button}</button>

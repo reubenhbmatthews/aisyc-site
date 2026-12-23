@@ -1,0 +1,76 @@
+menu_find: Groupes locaux
+menu_action: Agir
+menu_donate: Dons
+menu_events: Événements
+menu_about: À propos
+menu_resources: Ressources
+menu_petition: Signer la pétition
+footer_home: Accueil
+footer_join: Rejoins-nous
+footer_resources: Ressources
+footer_action: Agir
+footer_petition: Pétition
+footer_events: Événements
+footer_about: À propos
+footer_donate: Dons
+footer_heading: Suis-nous
+footer_button: Signer la pétition
+credit_label: 'Arrière-plan :'
+credit_place: Cueva de las Manos, Argentine
+credit_text: Le premier art humain
+description: Nous sommes une coalition de jeunes qui se bat pour avoir son mot à dire sur l’avenir de l’IA.
+menu_name: Principal
+logo_alt: AI Safety Youth Coalition, accueil
+language: Langue
+skip: Aller au contenu
+hand_alt: Une empreinte de main à la peinture rouge, comme une peinture rupestre
+close: Fermer
+qr_missing: QR code WhatsApp
+every_month: Tous les mois
+just_once: Une seule fois
+give_month: Donner {amount} par mois
+give_once: Donner {amount}
+label_email: Ton adresse e-mail
+label_name: Ton nom
+label_country: Ton pays
+label_age: Âge
+label_location: Ta localisation
+label_event: Événement
+age_under: Moins de 13
+age_over: Plus de 25
+bad_email: Saisis une adresse e-mail complète, comme toi@exemple.com.
+bad_empty: Remplis ce champ.
+need_name: Saisis ton nom.
+need_country: Saisis ton pays.
+need_location: Saisis ta localisation.
+sending: Envoi en cours…
+send_failed: L’envoi a échoué. Vérifie ta connexion et réessaie.
+nearest: Groupes les plus proches de {place}
+no_groups: Aucun groupe pour l’instant.
+under_mile: À moins d’un mile
+one_mile: À 1 mile
+miles: À {n} miles
+join_group: Rejoindre ce groupe sur WhatsApp
+join_short: Rejoindre sur WhatsApp
+place_empty: Saisis ta ville ou ton code postal.
+place_unknown: Lieu introuvable. Vérifie l’orthographe ou essaie avec ton code postal.
+place_down: La recherche ne fonctionne pas pour le moment. Réessaie dans une minute.
+map: Carte des groupes locaux
+country_uk: Royaume-Uni
+country_ca: Canada
+country_au: Australie
+country_nz: Nouvelle-Zélande
+mail_to: À
+mail_to_hint: Ton représentant ou ta représentante
+mail_subject: Objet
+mail_message: Message de l’e-mail
+mail_note: Le message est en anglais pour que la personne qui te représente puisse le lire.
+copied: Copié
+more: En savoir plus
+download: Télécharger
+full_screen: Plein écran
+petition_pdf: PDF de la pétition
+copy_link: Copier le lien
+link_copied: Lien copié.
+insta_copied: Lien copié. Colle-le dans ta story ou ta bio Instagram.
+copy_by_hand: 'Copie ce lien : {url}'

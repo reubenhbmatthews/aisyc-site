@@ -1,0 +1,22 @@
+heading: Confidentialité
+form_note: Consulte notre [page de confidentialité](/privacy/) pour savoir comment nous utilisons tes données.
+sections:
+  - heading: Ce que nous collectons
+    text: |-
+      AI Safety Youth Coalition gère ce site. [Nom de la ou des personnes responsables] est responsable de tes données.
+
+      Liste de diffusion : ton adresse e-mail. Pétition : ton adresse e-mail et ton pays. Inscription à un événement : ton nom, ton adresse e-mail et l’événement. Créer un groupe local : ton nom, ton âge, ta localisation, ton adresse e-mail et ce que tu nous dis de tes motivations.
+  - heading: Pourquoi nous les collectons
+    text: 'Nous utilisons tes données uniquement pour la raison pour laquelle tu nous les as données : t’envoyer des nouvelles, compter ta signature, organiser des événements ou t’aider à créer un groupe. Nous le faisons parce que tu as donné ton accord en envoyant le formulaire. Tu peux changer d’avis à tout moment en nous écrivant par e-mail.'
+  - heading: Qui peut les voir
+    text: |-
+      Seules [qui, par ex. nos deux personnes organisatrices principales] peuvent voir tes données. Netlify, qui héberge notre site, les stocke pour nous. Nous ne les vendons jamais et ne les rendons jamais publiques.
+
+      Certaines parties du site utilisent d’autres services qui peuvent voir ton adresse IP : Google (polices), OpenStreetMap (la carte) et postcodes.io (la ville ou le code postal que tu cherches). Si tu rejoins notre groupe WhatsApp, les autres membres peuvent voir ton numéro de téléphone.
+  - heading: Combien de temps nous les gardons
+    text: 'Liste de diffusion : jusqu’à ce que tu demandes à la quitter. Événements : [3 mois] après l’événement. Pétition : jusqu’à [1 mois] après sa remise. Groupes locaux : tant que tu gères le groupe. Ensuite, nous les supprimons.'
+  - heading: Si tu as moins de 13 ans
+    text: Merci de ne pas nous envoyer tes données. Si tu penses qu’une personne de moins de 13 ans l’a fait, écris-nous et nous les supprimerons.
+  - heading: Tes droits
+    text: Tu peux demander à voir, corriger ou supprimer tes données en nous écrivant. Si la façon dont nous les avons utilisées ne te convient pas, écris à aisafetyyouthcoalition@gmail.com et nous répondrons à tes préoccupations.
+contact_heading: Nous contacter

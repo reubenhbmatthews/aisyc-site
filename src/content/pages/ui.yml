@@ -1,0 +1,73 @@
+menu_find: Find a local group
+menu_action: Take action
+menu_donate: Donate
+menu_events: Events
+menu_about: About
+menu_resources: Resources
+menu_petition: Sign the petition
+footer_home: Home
+footer_join: Join us
+footer_resources: Resources
+footer_action: Take action
+footer_petition: Petition
+footer_events: Events
+footer_about: About us
+footer_donate: Donate
+credit_label: 'Background:'
+credit_place: Cave of the Hands, Argentina
+credit_text: The first human art
+description: We’re a coalition of young people fighting for a say in the future of AI.
+menu_name: Main
+logo_alt: AI Safety Youth Coalition, home
+language: Language
+skip: Skip to content
+hand_alt: A handprint stencilled in red paint, like a cave painting
+close: Close
+qr_missing: WhatsApp QR code
+every_month: Every month
+just_once: Just once
+give_month: Donate {amount} a month
+give_once: Donate {amount}
+label_email: Your email
+label_name: Your name
+label_country: Your country
+label_age: Age
+label_location: Your location
+label_event: Event
+age_under: Under 13
+age_over: Over 25
+bad_email: Enter a full email address, like you@example.com.
+bad_empty: Fill in this box.
+need_name: Enter your name.
+need_country: Enter your country.
+need_location: Enter your location.
+sending: Sending…
+send_failed: That didn’t send. Check your connection and try again.
+nearest: Groups nearest to {place}
+no_groups: No groups are listed yet.
+under_mile: Less than a mile away
+one_mile: 1 mile away
+miles: '{n} miles away'
+join_group: Join this group on WhatsApp
+join_short: Join on WhatsApp
+place_empty: Enter your town or postcode.
+place_unknown: We couldn’t find that place. Check the spelling, or try your postcode.
+place_down: The search isn’t working right now. Try again in a minute.
+map: Map of local groups
+country_uk: United Kingdom
+country_ca: Canada
+country_au: Australia
+country_nz: New Zealand
+mail_to: To
+mail_to_hint: Your {rep} here
+mail_subject: Subject
+mail_message: Email message
+copied: Copied
+more: Find out more
+download: Download
+full_screen: Open full screen
+petition_pdf: Petition PDF
+copy_link: Copy link
+link_copied: Link copied.
+insta_copied: Link copied. Paste it into your Instagram story or bio.
+copy_by_hand: 'Copy this link: {url}'

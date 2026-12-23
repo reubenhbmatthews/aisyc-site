@@ -1,13 +1,17 @@
 ---
 import { getGroups } from '../lib/groups';
 import { inlineJson } from '../lib/text';
+import { getUi } from '../lib/content';
+import { langOf } from '../lib/i18n';
 
 interface Props { label: string; button: string; level?: 2 | 3 }
 const { label, button, level = 3 } = Astro.props;
 const Heading = `h${level}` as 'h2';
 const groups = await getGroups();
+const ui = await getUi(langOf(Astro.url));
+const words = JSON.stringify(Object.fromEntries(['nearest', 'no_groups', 'under_mile', 'one_mile', 'miles', 'place_empty', 'place_unknown', 'place_down'].map((k) => [k, ui[k]])));
 ---
-<div class="finder" data-finder>
+<div class="finder" data-finder data-words={words}>
   <form novalidate>
     <label for="loc" class="label">{label}</label>
     <div class="row">
@@ -19,7 +23,7 @@ const groups = await getGroups();
   <div class="results" hidden>
     <Heading class="title" role="status"></Heading>
     <div class="list"></div>
-    <a class="btn dark join" target="_blank" rel="noopener" hidden>Join this group on WhatsApp</a>
+    <a class="btn dark join" target="_blank" rel="noopener" hidden>{ui.join_group}</a>
   </div>
   <script is:inline type="application/json" set:html={inlineJson(groups)} />
 </div>
@@ -32,6 +36,7 @@ const groups = await getGroups();
 
   document.querySelectorAll<HTMLElement>('[data-finder]').forEach((root) => {
     const groups: Group[] = JSON.parse(root.querySelector('script')!.textContent!);
+    const words: Record<string, string> = JSON.parse(root.dataset.words!);
     const form = root.querySelector('form')!;
     const input = root.querySelector<HTMLInputElement>('#loc')!;
     const error = root.querySelector<HTMLElement>('.error')!;
@@ -57,9 +62,9 @@ const groups = await getGroups();
 
     const distance = (miles: number) => {
       if (!Number.isFinite(miles)) return '';
-      if (miles < 1) return 'Less than a mile away';
+      if (miles < 1) return words.under_mile;
       const n = Math.round(miles);
-      return `${n} mile${n === 1 ? '' : 's'} away`;
+      return n === 1 ? words.one_mile : words.miles.replace('{n}', String(n));
     };
 
     const show = (place: { label: string; lat: number; lng: number }) => {
@@ -67,7 +72,7 @@ const groups = await getGroups();
         .map((g) => ({ g, miles: g.lat === null || g.lng === null ? Infinity : milesBetween(place, { lat: g.lat, lng: g.lng }) }))
         .sort((a, b) => (a.miles === b.miles ? 0 : a.miles - b.miles))
         .slice(0, SHOWN);
-      title.textContent = nearest.length ? `Groups nearest to ${place.label}` : 'No groups are listed yet.';
+      title.textContent = nearest.length ? words.nearest.replace('{place}', () => place.label) : words.no_groups;
       join.hidden = true;
       list.replaceChildren(
         ...nearest.map(({ g, miles }) => {
@@ -101,7 +106,7 @@ const groups = await getGroups();
       if (!q) {
         clear();
         if (!typed) {
-          fail('Enter your town or postcode.');
+          fail(words.place_empty);
           input.focus();
         }
         return;
@@ -120,12 +125,12 @@ const groups = await getGroups();
           show(place);
         } else {
           clear();
-          if (!typed) fail('We couldn’t find that place. Check the spelling, or try your postcode.');
+          if (!typed) fail(words.place_unknown);
         }
       } catch {
         if (mine.signal.aborted) return;
         clear();
-        if (!typed) fail('The search isn’t working right now. Try again in a minute.');
+        if (!typed) fail(words.place_down);
       }
     };
 
@@ -153,7 +158,7 @@ const groups = await getGroups();
   .finder .results { max-width: 620px; display: flex; flex-direction: column; gap: 12px; }
   .finder .title { margin: 0 0 4px; font-size: 22px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
   .finder .list { display: flex; flex-direction: column; gap: 12px; }
-  .finder .group { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 72px; padding: 12px 20px; border: 0; border-radius: 0; text-align: left; background: var(--cream); color: var(--ink); font: inherit; cursor: pointer; }
+  .finder .group { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 72px; padding: 12px 20px; border: 0; border-radius: 0; text-align: start; background: var(--cream); color: var(--ink); font: inherit; cursor: pointer; }
   .finder .group strong { font-size: 20px; }
   .finder .group:hover { box-shadow: inset 0 0 0 3px var(--red); }
   .finder .group:focus-visible { box-shadow: 0 0 0 8px var(--ink); }
