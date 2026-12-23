@@ -112,7 +112,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
             ) : (
               (!lead || !lead.data.image) && <div class="slot shot"></div>
             )}
-            {/* Until the first event is added, "covered" hides the sample details behind a plain box. */}
+            {/* Until the first event is added, "covered" hides the sample details behind a box in the background colour. */}
             {lead ? (
               <p class="when">{[dateParts(lead.data.date).full, lead.data.place].filter(Boolean).join(', ')}</p>
             ) : (
@@ -245,7 +245,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .shot { aspect-ratio: 16 / 8; height: auto; }
   .when { font-weight: 700; color: #a01418; }
   .covered { position: relative; }
-  .covered::after { content: ''; position: absolute; inset: 0; background: var(--orange); }
+  .covered::after { content: ''; position: absolute; inset: 0; background: var(--cream); }
   p.covered { align-self: flex-start; }
   .leadtitle { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
   .leadtext { max-width: 54ch; }
