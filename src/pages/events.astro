@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ShortMessage from '../components/ShortMessage.astro';
+import EventItem from '../components/EventItem.astro';
+import NetlifyForm from '../components/NetlifyForm.astro';
+import { dateParts, getEvents, getPage, today } from '../lib/content';
+const t = await getPage('events');
+const events = await getEvents();
+const upcoming = events.filter((e) => e.data.date >= today()).reverse();
+const past = events.filter((e) => e.data.date < today());
+---
+<Layout title="Events | AI Safety Youth Coalition">
+  <PageHeader heading={t.heading} circleTop={150} />
+  <main id="content" class="main">
+    {events.length === 0 ? (
+      <ShortMessage text={t.empty_text} link={t.empty_link} />
+    ) : (
+      <div class="cols" style="--gap: 64px">
+        <div class="stack" style="--gap: 72px">
+          <section class="stack" style="--gap: 40px" data-upcoming hidden={upcoming.length === 0}>
+            <h2 class="h2">{t.upcoming_heading}</h2>
+            <ul class="stack" style="--gap: 48px">{upcoming.map((event) => <EventItem event={event} />)}</ul>
+          </section>
+          <section class="stack" style="--gap: 40px" data-past hidden={past.length === 0}>
+            <h2 class="h2">{t.past_heading}</h2>
+            <ul class="stack" style="--gap: 48px">{past.map((event) => <EventItem event={event} />)}</ul>
+          </section>
+        </div>
+        {upcoming.length > 0 && (
+          <section class="signup stack" data-signup>
+            <h2>{t.signup_heading}</h2>
+            <NetlifyForm name="event-signup" success={t.signup_success}>
+              <div class="field">
+                <label for="ev-event" class="label">Event</label>
+                <select id="ev-event" name="event" class="input" required>
+                  {upcoming.map(({ data }) => <option data-date={data.date} value={`${data.title} (${data.date})`}>{data.title}, {dateParts(data.date).full}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="ev-name" class="label">Your name</label>
+                <input id="ev-name" name="name" class="input" type="text" autocomplete="name" required data-missing="Enter your name." />
+              </div>
+              <div class="field">
+                <label for="ev-email" class="label">Your email</label>
+                <input id="ev-email" name="email" class="input" type="email" autocomplete="email" placeholder="you@example.com" required />
+              </div>
+              <button type="submit" class="btn orange">{t.signup_button}</button>
+            </NetlifyForm>
+          </section>
+        )}
+      </div>
+    )}
+  </main>
+</Layout>
+
+<script>
+  // The page is only rebuilt when someone publishes, so move events that have
+  // passed since then out of "Coming up" when the page opens.
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  const upcoming = document.querySelector<HTMLElement>('[data-upcoming]');
+  const past = document.querySelector<HTMLElement>('[data-past]');
+  if (upcoming && past) {
+    for (const item of upcoming.querySelectorAll<HTMLElement>('[data-date]')) {
+      if (item.dataset.date! < today) past.querySelector('ul')!.prepend(item);
+    }
+    document.querySelectorAll<HTMLElement>('option[data-date]').forEach((o) => o.dataset.date! < today && o.remove());
+    past.hidden = !past.querySelector('li');
+    upcoming.hidden = !upcoming.querySelector('li');
+    if (upcoming.hidden) document.querySelector('[data-signup]')?.remove();
+  }
+</script>
+
+<style>
+  .signup { background: var(--ink); color: var(--cream); padding: clamp(24px, 3vw, 40px); }
+  .signup h2 { font-size: 22px; line-height: 1.3; }
+  select { width: 100%; }
+</style>

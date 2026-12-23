@@ -1,0 +1,73 @@
+---
+import { getImage } from 'astro:assets';
+import cave from '../assets/cave-of-the-hands.webp';
+import { getSettings } from '../lib/content';
+import { safeUrl } from '../lib/text';
+
+const settings = await getSettings();
+const socials = settings.social_links.filter((s) => s.label && safeUrl(s.url));
+// The picture sits under an 80% dark layer, so strong compression doesn't show.
+const [wide, narrow] = await Promise.all([
+  getImage({ src: cave, width: 1600, quality: 25, format: 'webp' }),
+  getImage({ src: cave, width: 900, quality: 25, format: 'webp' }),
+]);
+const pages = [
+  ['Home', '/'],
+  ['Join us', '/find-a-group/'],
+  ['Resources', '/resources/'],
+  ['Take action', '/take-action/'],
+  ['Petition', '/petition/'],
+  ['Events', '/events/'],
+  ['About us', '/about/'],
+  ['Donate', '/donate/'],
+];
+---
+<footer style={`--wide: url(${wide.src}); --narrow: url(${narrow.src})`}>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="top">
+      <div class="find">
+        <h2>{settings.footer_heading}</h2>
+        <a class="btn red" href="/petition/">{settings.footer_button}</a>
+      </div>
+      <div class="socials">
+        {socials.map((s) => <a href={s.url}>{s.label}</a>)}
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="pages">
+        {pages.map(([label, href]) => <a href={href}>{label}</a>)}
+      </div>
+      <div class="credit">
+        <span>Background:</span><span>Cave of the Hands, Argentina</span>
+        <span></span><span>The first human art</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { position: relative; overflow: hidden; color: var(--cream); background: var(--ink) var(--wide) center / cover no-repeat; font-size: 17px; line-height: 1.5; }
+  .shade { position: absolute; inset: 0; background: rgba(26, 20, 16, 0.8); }
+  .inner { position: relative; max-width: 1440px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) var(--gutter) clamp(32px, 3.4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 5vw, 72px); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(16px, 3.4vw, 48px); align-items: start; }
+  .find { display: flex; flex-direction: column; align-items: flex-start; gap: 44px; min-width: 0; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.4vw, 48px); line-height: 1.1; }
+  .btn { max-width: 100%; padding: 10px 28px; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.15; }
+  .socials a, .pages a { display: flex; align-items: center; white-space: nowrap; }
+  .socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px clamp(12px, 2.2vw, 32px); font-size: clamp(16px, 1.7vw, 24px); font-weight: 600; }
+  .socials a { min-height: 48px; }
+  .bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 48px; }
+  .pages { display: flex; gap: 4px clamp(14px, 2vw, 28px); font-size: clamp(14px, 1.2vw, 17px); }
+  .pages a { min-height: 44px; text-decoration: none; }
+  a:hover { text-decoration: underline; text-decoration-thickness: 4px; }
+  .credit { flex: none; display: grid; grid-template-columns: auto auto; column-gap: 0.6em; font-size: 15px; line-height: 1.4; }
+  @media (max-width: 1100px) {
+    .bottom { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    footer { background-image: var(--narrow); }
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  }
+</style>

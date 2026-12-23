@@ -1,0 +1,297 @@
+# Set-up for the Pages CMS editor (https://app.pagescms.org).
+# If you rename a field here, rename it in src/content and in the page that uses it too.
+media:
+  - name: images
+    label: Images
+    input: src/uploads
+    output: /src/uploads
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
+  - name: files
+    label: Files (PDFs)
+    input: public/files
+    output: /files
+    extensions: [pdf]
+    rename: safe
+    maxsize: 20MB
+
+settings:
+  content:
+    merge: true
+
+actions:
+  - name: publish
+    label: Publish to live site
+    workflow: publish.yml
+    ref: drafts
+    cancelable: false
+    confirm:
+      title: Publish all drafts?
+      message: Everything saved so far goes live in one go. Check the preview site first.
+      button: Publish
+
+content:
+  - name: events
+    label: Events and news
+    type: collection
+    path: src/content/events
+    format: yaml
+    filename: '{date}-{primary}.yml'
+    exclude: [.gitkeep]
+    view:
+      primary: title
+      fields: [title, date, place]
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: place, label: Place, type: string }
+      - { name: image, label: Image, type: image, options: { media: images } }
+      - { name: image_alt, label: What the image shows, type: string, description: Read aloud to people who can’t see the image. }
+      - { name: text, label: Short text, type: text }
+      - { name: link, label: Link, type: string, description: Optional. Start with https://, pattern: { regex: '^(https?://.*)?$', message: The link must start with https:// } }
+      - { name: main_story, label: Main story, type: boolean, default: false, description: 'Shows this as the big story on the homepage. If several are ticked, the newest one is used. If none are, the newest entry is used.' }
+
+  - name: groups
+    label: Local groups
+    type: collection
+    path: src/content/groups
+    format: yaml
+    filename: '{primary}.yml'
+    view:
+      primary: name
+      fields: [name, town, postcode]
+      sort: [name, town]
+    fields:
+      - { name: name, label: Group name, type: string, required: true }
+      - { name: town, label: Town, type: string, required: true }
+      - { name: postcode, label: UK postcode, type: string, description: 'The map shows this spot to everyone, so use a public meeting place, never a home address. The first half (like M1) works too. Leave empty to use the middle of the town.' }
+      - { name: latitude, label: Latitude, type: number, options: { min: -90, max: 90 }, description: Only needed outside the UK. If you fill in both of these they replace the postcode. }
+      - { name: longitude, label: Longitude, type: number, options: { min: -180, max: 180 } }
+      - { name: whatsapp_link, label: WhatsApp link, type: string, description: Leave empty to use the main WhatsApp link from Settings., pattern: { regex: '^(https://.*)?$', message: The link must start with https:// } }
+
+  - name: resources
+    label: Resources to download
+    type: collection
+    path: src/content/resources
+    format: yaml
+    filename: '{primary}.yml'
+    exclude: [.gitkeep]
+    view:
+      primary: title
+      fields: [title, order]
+      sort: [order, title]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: text, label: Short text, type: text }
+      - { name: file, label: File, type: file, required: true, options: { media: files } }
+      - { name: order, label: Order, type: number, description: Lower numbers come first. }
+
+  - name: page_text
+    label: Page text
+    type: group
+    items:
+      - name: page_home
+        label: Homepage
+        type: file
+        path: src/content/pages/home.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: hero_heading, label: Main heading, type: text }
+          - { name: intro, label: Introduction, type: text }
+          - { name: join_heading, label: 'Join: heading', type: string }
+          - { name: whatsapp_button, label: 'Join: WhatsApp button', type: string }
+          - { name: whatsapp_popup_text, label: 'WhatsApp pop-up: text', type: string }
+          - { name: whatsapp_popup_link, label: 'WhatsApp pop-up: link text', type: string }
+          - { name: mailing_button, label: 'Mailing list: button', type: string }
+          - { name: mailing_success, label: 'Mailing list: message after joining', type: string }
+          - { name: action_button, label: 'Take action: button', type: string }
+          - { name: action_heading, label: 'Take action: bold text', type: string }
+          - { name: action_text, label: 'Take action: text', type: text }
+          - { name: groups_heading, label: 'Local group: heading', type: string }
+          - { name: groups_label, label: 'Local group: search label', type: string }
+          - { name: groups_button, label: 'Local group: button', type: string }
+          - { name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)' }
+          - { name: photo, label: Photo, type: image, options: { media: images } }
+          - { name: photo_alt, label: What the photo shows, type: string }
+          - { name: photo_caption, label: Photo caption, type: string }
+          - { name: stand_heading, label: 'What we stand for: heading', type: string }
+          - name: stand_items
+            label: What we stand for
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.heading}' } }
+            fields:
+              - { name: heading, label: Heading, type: text }
+              - { name: text, label: Text, type: text }
+          - { name: news_heading, label: 'News: heading', type: string }
+          - { name: news_link, label: 'News: link', type: string }
+          - { name: donate_heading, label: 'Donations: heading', type: string }
+          - { name: donate_text, label: 'Donations: text', type: text }
+          - { name: donate_often_label, label: 'Donations: how often label', type: string }
+          - { name: donate_amount_label, label: 'Donations: how much label', type: string }
+          - { name: donate_amounts, label: 'Donations: amounts in £', type: number, list: true }
+
+      - name: page_find
+        label: Find a local group
+        type: file
+        path: src/content/pages/find-a-group.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: label, label: Search label, type: string }
+          - { name: button, label: Button, type: string }
+          - { name: help, label: Text below the map, type: text }
+
+      - name: page_action
+        label: Take action
+        type: file
+        path: src/content/pages/take-action.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: email_heading, label: 'Email: heading', type: string }
+          - { name: country_label, label: 'Email: country label', type: string }
+          - { name: uk_help, label: 'Email: help for the UK', type: text }
+          - { name: template_label, label: 'Email: template label', type: string }
+          - name: templates
+            label: Email templates
+            type: object
+            description: 'Write {rep} where it should say MP (or Representative, outside the UK).'
+            list: { collapsible: { collapsed: true, summary: '{fields.label}' } }
+            fields:
+              - { name: label, label: Button, type: string, required: true }
+              - { name: subject, label: Subject, type: string, required: true }
+              - { name: body, label: Message, type: text, required: true }
+          - { name: gmail_button, label: 'Email: Gmail button', type: string }
+          - { name: copy_button, label: 'Email: copy button', type: string }
+          - { name: groups_heading, label: 'Local group: heading', type: string }
+          - { name: groups_label, label: 'Local group: search label', type: string }
+          - { name: groups_button, label: 'Local group: button', type: string }
+          - { name: groups_help, label: 'Local group: text below', type: text }
+          - { name: photo, label: Photo, type: image, options: { media: images } }
+          - { name: photo_alt, label: What the photo shows, type: string }
+          - { name: photo_caption, label: Photo caption, type: string }
+          - { name: start_heading, label: 'Start a group: heading', type: string }
+          - { name: start_text, label: 'Start a group: text', type: text }
+          - { name: start_question, label: 'Start a group: question', type: string }
+          - { name: start_question_hint, label: 'Start a group: hint', type: string }
+          - { name: start_button, label: 'Start a group: button', type: string }
+          - { name: start_success, label: 'Start a group: message after sending', type: string }
+
+      - name: page_events
+        label: Events page
+        type: file
+        path: src/content/pages/events.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: empty_text, label: Text when there are no events, type: text }
+          - { name: empty_link, label: Link when there are no events, type: string }
+          - { name: upcoming_heading, label: Heading for upcoming events, type: string }
+          - { name: past_heading, label: Heading for past events, type: string }
+          - { name: signup_heading, label: 'Sign-up: heading', type: string }
+          - { name: signup_button, label: 'Sign-up: button', type: string }
+          - { name: signup_success, label: 'Sign-up: message after sending', type: string }
+
+      - name: page_resources
+        label: Resources page and manifesto
+        type: file
+        path: src/content/pages/resources.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: sections
+            label: Sections
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.heading}' } }
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: manifesto_title, label: Manifesto title, type: string }
+          - { name: manifesto_pdf, label: Manifesto PDF, type: file, options: { media: files } }
+          - { name: downloads_heading, label: Heading above the downloads, type: string }
+
+      - name: page_about
+        label: About us
+        type: file
+        path: src/content/pages/about.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: text, label: Text, type: text, description: Leave an empty line between paragraphs. }
+          - { name: photo, label: Team photo, type: image, options: { media: images } }
+          - { name: photo_alt, label: What the photo shows, type: string }
+
+      - name: page_donate
+        label: Donate
+        type: file
+        path: src/content/pages/donate.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: link, label: Link, type: string }
+
+      - name: page_petition
+        label: Petition
+        type: file
+        path: src/content/pages/petition.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: petition_pdf, label: Petition PDF, type: file, options: { media: files } }
+          - { name: button, label: Button, type: string }
+          - { name: email_note, label: Note under the button, type: string }
+          - { name: success, label: Message after signing, type: string }
+          - { name: share_heading, label: 'Share: heading', type: string }
+          - { name: share_text, label: 'Share: message people post', type: text }
+
+      - name: page_privacy
+        label: Privacy
+        type: file
+        path: src/content/pages/privacy.yml
+        format: yaml
+        operations: false
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: form_note, label: Line shown under every form, type: text }
+          - name: sections
+            label: Sections
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.heading}' } }
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: contact_heading, label: Heading above the contact email, type: string }
+
+  - name: settings
+    label: Settings
+    type: file
+    path: src/content/settings.yml
+    format: yaml
+    operations: false
+    fields:
+      - { name: whatsapp_link, label: WhatsApp link, type: string, required: true, pattern: { regex: '^https://.*$', message: The link must start with https:// } }
+      - { name: whatsapp_qr, label: WhatsApp QR code, type: image, options: { media: images } }
+      - { name: contact_email, label: Contact email, type: string, description: Shown on the privacy page. }
+      - { name: footer_heading, label: 'Footer: heading', type: string }
+      - { name: footer_button, label: 'Footer: button', type: string }
+      - name: social_links
+        label: Social links
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.label}' } }
+        fields:
+          - { name: label, label: Name, type: string, required: true }
+          - { name: url, label: Link, type: string, required: true, pattern: { regex: '^https://.*$', message: The link must start with https:// } }

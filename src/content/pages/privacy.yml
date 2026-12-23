@@ -1,0 +1,16 @@
+heading: Privacy
+form_note: Read our [privacy page](/privacy/) to see how we use your details.
+sections:
+  - heading: What we collect
+    text: '[What each form asks for: mailing list, event sign-up, start a local group and petition.]'
+  - heading: Why we collect it
+    text: '[What you use the details for, and your legal basis for using them.]'
+  - heading: Who can see it
+    text: '[Who in the group can see the details, and which services store them, such as Netlify.]'
+  - heading: How long we keep it
+    text: '[How long you keep details, and when you delete them.]'
+  - heading: If you are under 13
+    text: '[What someone under 13 should do before sending you their details.]'
+  - heading: Your rights
+    text: '[How someone can see, correct or delete their details.]'
+contact_heading: Contact us

@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { getUpload } from '../lib/content';
+interface Props { src?: string; alt?: string; caption?: string }
+const { src, alt, caption } = Astro.props;
+const image = getUpload(src);
+---
+{image && (
+  <figure class="photo">
+    <Image src={image} alt={alt ?? ''} widths={[400, 640, 960, 1120]} sizes="(max-width: 600px) 90vw, 560px" quality={65} />
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}

@@ -1,0 +1,18 @@
+whatsapp_link: https://chat.whatsapp.com/YOUR-INVITE-CODE
+whatsapp_qr: ''
+contact_email: YOUR-EMAIL@example.com
+footer_heading: Find us
+footer_button: Sign the petition
+social_links:
+  - label: Instagram
+    url: https://www.instagram.com/
+  - label: TikTok
+    url: https://www.tiktok.com/
+  - label: YouTube
+    url: https://www.youtube.com/
+  - label: X
+    url: https://www.x.com/
+  - label: Reddit
+    url: https://www.reddit.com/
+  - label: Discord
+    url: https://discord.com/

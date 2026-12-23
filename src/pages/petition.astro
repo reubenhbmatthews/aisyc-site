@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PdfViewer from '../components/PdfViewer.astro';
+import NetlifyForm from '../components/NetlifyForm.astro';
+import { getPage } from '../lib/content';
+import { safeUrl } from '../lib/text';
+const t = await getPage('petition');
+const url = new URL('/petition/', Astro.site).href;
+const share = encodeURIComponent(t.share_text);
+---
+<Layout title="Sign the petition | AI Safety Youth Coalition">
+  <PageHeader heading={t.heading} circleTop={170} />
+  <main id="content" class="main">
+    <div class="cols" style="--gap: 48px 64px">
+      {safeUrl(t.petition_pdf) ? <PdfViewer file={t.petition_pdf} title="Petition PDF" /> : <div class="pdf">Petition PDF</div>}
+      <div class="stack" style="--gap: 24px">
+        <NetlifyForm name="petition" success={t.success} class="sign">
+          <div class="field">
+            <label for="pet-email" class="label">Your email</label>
+            <input id="pet-email" name="email" class="input" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="pet-country" class="label">Your country</label>
+            <input id="pet-country" name="country" class="input" type="text" autocomplete="country-name" required data-missing="Enter your country." />
+          </div>
+          <button type="submit" class="btn orange">{t.button}</button>
+          <p slot="after">{t.email_note}</p>
+        </NetlifyForm>
+        <div class="stack" style="--gap: 12px">
+          <h2>{t.share_heading}</h2>
+          <div class="shares">
+            <button type="button" class="share" data-copy="Link copied. Paste it into your Instagram story or bio.">Instagram</button>
+            <a class="share" href={`https://x.com/intent/post?text=${share}&url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">X</a>
+            <a class="share" href={`https://wa.me/?text=${encodeURIComponent(`${t.share_text} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+            <button type="button" class="share" data-copy="Link copied.">Copy link</button>
+          </div>
+          <p role="status" class="status shared" data-shared data-url={url}></p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const note = document.querySelector<HTMLElement>('[data-shared]')!;
+  document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const url = note.dataset.url!;
+      try {
+        await navigator.clipboard.writeText(url);
+        note.textContent = b.dataset.copy!;
+      } catch {
+        note.textContent = `Copy this link: ${url}`;
+      }
+    }),
+  );
+</script>
+
+<style>
+  .pdf { width: 100%; max-width: 620px; aspect-ratio: 8.5 / 11; box-sizing: border-box; border: 2px solid rgba(26, 20, 16, 0.2); background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .sign { background: var(--ink); color: var(--cream); padding: clamp(24px, 3vw, 40px); }
+  .sign .btn { font-size: 22px; }
+  h2 { font-size: 22px; line-height: 1.3; }
+  .shares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 8px; }
+  .share { display: flex; align-items: center; justify-content: center; min-height: 56px; box-sizing: border-box; padding: 0 16px; border: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: inherit; font-size: 19px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .share:hover { background: var(--ink); color: var(--cream); }
+  .shared { overflow-wrap: anywhere; }
+</style>

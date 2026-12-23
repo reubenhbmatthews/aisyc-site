@@ -1,0 +1,84 @@
+---
+import 'leaflet/dist/leaflet.css';
+import { getGroups } from '../lib/groups';
+import { inlineJson } from '../lib/text';
+const groups = await getGroups();
+---
+<div class="map" role="region" aria-label="Map of local groups" data-map>
+  <span>Map of local groups</span>
+  <script is:inline type="application/json" set:html={inlineJson(groups)} />
+</div>
+
+<script>
+  import type { Group } from '../lib/groups';
+
+  const box = document.querySelector<HTMLElement>('[data-map]');
+
+  async function start(el: HTMLElement) {
+    const groups: Group[] = JSON.parse(el.querySelector('script')!.textContent!);
+    const { default: L } = await import('leaflet');
+    el.replaceChildren();
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    const icon = L.divIcon({ className: 'pin', iconSize: [26, 26], iconAnchor: [13, 31], popupAnchor: [0, -28] });
+    const pins = new Map<string, L.Marker>();
+    const key = (g: Group) => `${g.name}|${g.lat}|${g.lng}`;
+    const placed = groups.filter((g) => g.lat !== null && g.lng !== null);
+    for (const g of placed) {
+      const card = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = g.name;
+      card.append(name);
+      if (g.link) {
+        const a = document.createElement('a');
+        a.href = g.link;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Join on WhatsApp';
+        card.append(a);
+      }
+      pins.set(key(g), L.marker([g.lat!, g.lng!], { icon, title: g.name, alt: g.name }).addTo(map).bindPopup(card));
+    }
+
+    const frame = (points: [number, number][]) =>
+      points.length ? map.fitBounds(L.latLngBounds(points), { padding: [40, 40], maxZoom: 9 }) : map.setView([54.2, -3.2], 5);
+    const spots = (list: Group[]) => list.filter((g) => g.lat !== null).map((g): [number, number] => [g.lat!, g.lng!]);
+    // With one group, show the UK around it rather than a close-up.
+    if (placed.length > 1) frame(spots(placed));
+    else if (placed.length && (placed[0].lng! < -9 || placed[0].lng! > 2.5)) frame(spots(placed));
+    else map.fitBounds([[50, -7], [58, 2]]);
+
+    document.addEventListener('groups:found', (e) => {
+      const { place, groups: found } = (e as CustomEvent).detail;
+      map.closePopup();
+      frame([[place.lat, place.lng], ...spots(found)]);
+    });
+    document.addEventListener('group:picked', (e) => {
+      const g = (e as CustomEvent<Group | null>).detail;
+      if (g) pins.get(key(g))?.openPopup();
+    });
+  }
+
+  // Load the map only when it is about to come into view.
+  if (box) {
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((x) => x.isIntersecting)) return;
+      seen.disconnect();
+      start(box);
+    }, { rootMargin: '300px' });
+    seen.observe(box);
+  }
+</script>
+
+<style is:global>
+  .map { width: 100%; max-width: 620px; aspect-ratio: 16 / 10; background: var(--cream); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; isolation: isolate; }
+  .map.leaflet-container { display: block; font-family: var(--body); font-weight: 400; background: var(--cream); }
+  /* Leaflet moves the pin itself with a transform, so the shape is drawn on an inner element. */
+  .pin::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border: 3px solid var(--cream); border-radius: 50% 50% 50% 0; background: var(--red); transform: rotate(-45deg); }
+  .map .leaflet-popup-content { display: block; font-size: 16px; line-height: 1.4; }
+  .map .leaflet-popup-content a { display: flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: underline; }
+</style>

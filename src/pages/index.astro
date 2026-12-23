@@ -1,0 +1,263 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import GroupFinder from '../components/GroupFinder.astro';
+import GroupPhoto from '../components/GroupPhoto.astro';
+import NetlifyForm from '../components/NetlifyForm.astro';
+import { dateParts, getEvents, getPage, getSettings, getUpload } from '../lib/content';
+import { rich, safeUrl } from '../lib/text';
+
+const t = await getPage('home');
+const settings = await getSettings();
+const waLink = safeUrl(settings.whatsapp_link);
+const qr = getUpload(settings.whatsapp_qr);
+
+// The lead is the newest event marked as the main story, or simply the newest.
+// The next three newest go beside it.
+const events = await getEvents();
+const lead = events.find((e) => e.data.main_story) ?? events[0];
+const others = events.filter((e) => e !== lead).slice(0, 3);
+const leadImage = getUpload(lead?.data.image);
+
+const amounts: number[] = t.donate_amounts?.length ? t.donate_amounts : [5, 10, 25, 50];
+const chosen = amounts.includes(10) ? 10 : amounts[0];
+---
+<Layout title="AI Safety Youth Coalition" class="home">
+  <header id="content">
+    <div class="top">
+      <div class="nav"><SiteNav /></div>
+      <div class="hero">
+        <h1 set:html={rich(t.hero_heading)} />
+        <img src="/images/handprint.svg" width="400" height="400" alt="A handprint stencilled in red paint, like a cave painting" />
+      </div>
+    </div>
+
+    <div id="mailing-list">
+      <div class="inner cols">
+        <div class="intro"><p class="lede" set:html={rich(t.intro)} /></div>
+        <div class="stack" style="--gap: 12px">
+          <h2 class="h2 tight orange fight">{t.join_heading}</h2>
+          <a class="btn cream wa" href={waLink} target="_blank" rel="noopener" data-wa>{t.whatsapp_button}</a>
+          <NetlifyForm name="mailing-list" success={t.mailing_success} class="mailing">
+            <div class="row">
+              <input class="input" type="email" name="email" required aria-label="Your email address" autocomplete="email" placeholder="you@example.com" />
+              <button type="submit" class="btn orange">{t.mailing_button}</button>
+            </div>
+          </NetlifyForm>
+          <div class="act">
+            <a class="btn red" href="/take-action/">{t.action_button}</a>
+            <div>
+              <p class="five">{t.action_heading}</p>
+              <p set:html={rich(t.action_text)} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="wa-popup" aria-labelledby="wa-title">
+    <h2 id="wa-title">{t.whatsapp_button}</h2>
+    {qr ? (
+      <Image class="qr" src={qr} alt="QR code for the WhatsApp group" width={480} quality={95} loading="eager" />
+    ) : (
+      <div class="qr">WhatsApp QR code</div>
+    )}
+    <p>{t.whatsapp_popup_text}</p>
+    <a href={waLink} target="_blank" rel="noopener">{t.whatsapp_popup_link}</a>
+    <form method="dialog"><button class="btn dark">Close</button></form>
+  </dialog>
+
+  <main>
+    <section>
+      <div class="wrap cols" style="--col: 360px; align-items: center">
+        <div class="stack" style="--gap: 24px; align-self: start">
+          <div class="stack">
+            <h2 class="h2">{t.groups_heading}</h2>
+            <GroupFinder label={t.groups_label} button={t.groups_button} />
+          </div>
+          <p class="help" set:html={rich(t.groups_help)} />
+        </div>
+        <GroupPhoto src={t.photo} alt={t.photo_alt} caption={t.photo_caption} />
+      </div>
+    </section>
+
+    <section class="stand">
+      <div class="wrap stack" style="--gap: 40px">
+        <h2 class="h2 tight orange">{t.stand_heading}</h2>
+        <div class="stack" style="--gap: 32px">
+          {(t.stand_items ?? []).map((item: any) => (
+            <div class="cols" style="--gap: 12px 64px; align-items: stretch">
+              <h3 set:html={rich(item.heading)} />
+              <p set:html={rich(item.text)} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="news">
+      <div class="wrap stack" style="--gap: 32px">
+        <div class="newshead">
+          <h2 class="h2">{t.news_heading}</h2>
+          <a href="/events/">{t.news_link}</a>
+        </div>
+        <div class="cols" style="--col: 420px; --gap: 32px 64px; align-items: stretch">
+          <article class="stack">
+            {leadImage ? (
+              <Image class="slot shot" src={leadImage} alt={lead?.data.image_alt ?? ''} widths={[400, 700, 1000, 1300]} sizes="(max-width: 960px) 92vw, 640px" quality={65} />
+            ) : (
+              (!lead || !lead.data.image) && <div class="slot shot">Event photo</div>
+            )}
+            <p class="when">{lead ? [dateParts(lead.data.date).full, lead.data.place].filter(Boolean).join(', ') : '[Date], [place]'}</p>
+            <h3 class="leadtitle"><a href={lead ? `/events/#${lead.id}` : '/events/'}>{lead ? lead.data.title : '[Biggest news goes here]'}</a></h3>
+            <p class="leadtext" set:html={rich(lead ? lead.data.text : '-\n-')} />
+          </article>
+          <div class="stack side">
+            {lead
+              ? others.map((e) => {
+                  const d = dateParts(e.data.date);
+                  return (
+                    <article class="dated">
+                      <div class:list={['tile', d.month.length > 7 && 'long']}><b>{d.day}</b><span>{d.month}</span></div>
+                      <div class="stack" style="--gap: 8px">
+                        <h3><a href={`/events/#${e.id}`}>{e.data.title}</a></h3>
+                        <p set:html={rich(e.data.text)} />
+                      </div>
+                    </article>
+                  );
+                })
+              : ['[Event name]', '[Event name]', '-'].map((name) => (
+                  <article class="dated">
+                    <div class="tile"><b>00</b><span>Month</span></div>
+                    <div class="stack" style="--gap: 8px">
+                      <h3><a href="/events/">{name}</a></h3>
+                      <p>-</p>
+                    </div>
+                  </article>
+                ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="donate">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="give">
+        <div class="stack" style="--gap: 12px; text-align: center">
+          <h2 class="h2">{t.donate_heading}</h2>
+          <p class="closed" set:html={rich(t.donate_text)} />
+        </div>
+        <fieldset>
+          <legend>{t.donate_often_label}</legend>
+          <div class="freqs">
+            <button type="button" class="pick" data-monthly="true" aria-pressed="true">Every month</button>
+            <button type="button" class="pick" data-monthly="false" aria-pressed="false">Just once</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{t.donate_amount_label}</legend>
+          <div class="amounts" style={`--n: ${amounts.length}`}>
+            {amounts.map((n) => <button type="button" class="pick" data-amount={n} aria-pressed={n === chosen ? 'true' : 'false'}>£{n}</button>)}
+          </div>
+        </fieldset>
+        <!-- Payments aren't open yet, so this goes to the mailing list. -->
+        <a class="btn orange" href="#mailing-list" data-give>Donate £{chosen} a month</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  // On a computer the WhatsApp button opens the QR code. On phones it is an ordinary link, which opens the app.
+  const popup = document.querySelector<HTMLDialogElement>('#wa-popup')!;
+  document.querySelector('[data-wa]')!.addEventListener('click', (e) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    e.preventDefault();
+    popup.showModal();
+  });
+  popup.addEventListener('click', (e) => {
+    if (e.target === popup) popup.close();
+  });
+
+  const give = document.querySelector<HTMLElement>('[data-give]')!;
+  const press = (selector: string) =>
+    document.querySelectorAll<HTMLElement>(selector).forEach((b, _, all) =>
+      b.addEventListener('click', () => {
+        all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const on = (s: string) => document.querySelector<HTMLElement>(`${s}[aria-pressed="true"]`)!.dataset;
+        give.textContent = `Donate £${on('[data-amount]').amount}${on('[data-monthly]').monthly === 'true' ? ' a month' : ''}`;
+      }),
+    );
+  press('[data-monthly]');
+  press('[data-amount]');
+</script>
+
+<style>
+  .top { position: relative; overflow-x: clip; background: var(--orange); }
+  .nav { position: relative; z-index: 3; }
+  .hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2vw; padding: 0 var(--gutter) 20px; }
+  h1 { position: relative; z-index: 1; flex: none; font-family: var(--display); font-weight: 400; font-size: min(5.8vw, 96px); line-height: 1.06; letter-spacing: -0.01em; }
+  .hero img { display: block; flex: 0 1 min(27vw, 480px); min-width: 0; height: auto; margin-right: min(10vw, 160px); aspect-ratio: 1 / 1; transform: rotate(30deg) scale(1.38); }
+
+  #mailing-list { position: relative; z-index: 2; background: var(--ink); color: var(--cream); }
+  #mailing-list > .inner { max-width: 1440px; margin: 0 auto; padding: 32px var(--gutter) 44px; box-sizing: border-box; --gap: 32px 64px; align-items: end; }
+  .intro { align-self: start; padding-top: 6px; }
+  .lede { max-width: 32ch; font-size: 40px; line-height: 1.25; font-weight: 500; text-wrap: balance; }
+  .fight { margin-bottom: 8px; }
+  .wa { font-size: 25px; }
+  .mailing { --gap: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .row .input { flex: 1 1 260px; }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
+  .act .btn { flex: 1 1 240px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.5; }
+  .act > div { flex: 1 1 200px; }
+  .five { font-size: 20px; font-weight: 700; }
+
+  dialog { box-sizing: border-box; width: min(360px, calc(100vw - 40px)); padding: 28px; border: 0; background: var(--cream); color: var(--ink); text-align: center; }
+  dialog::backdrop { background: rgba(26, 20, 16, 0.7); }
+  dialog h2 { margin-bottom: 16px; font-size: 22px; line-height: 1.3; }
+  dialog p { margin-top: 16px; font-weight: 600; }
+  dialog > a { display: inline-flex; align-items: center; min-height: 44px; }
+  dialog .btn { width: 100%; margin-top: 12px; min-height: 56px; }
+  .qr { width: 240px; height: 240px; margin: 0 auto; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; object-fit: contain; }
+
+  .help { max-width: 54ch; font-size: 20px; text-wrap: pretty; }
+  .help :global(a) { font-weight: 700; }
+
+  .stand { background: var(--red); color: var(--cream); }
+  .stand h3 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; text-wrap: balance; }
+  .stand p { max-width: 50ch; font-size: 19px; text-wrap: pretty; }
+
+  .news { background: var(--cream); }
+  .newshead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+  .newshead a { display: flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 700; }
+  .shot { aspect-ratio: 16 / 8; height: auto; }
+  .when { font-weight: 700; color: #a01418; }
+  .leadtitle { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
+  .leadtext { max-width: 54ch; }
+  .leadtitle a, .side a { text-decoration: none; }
+  .leadtitle a:hover, .side a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  .side { --gap: 24px; justify-content: space-between; }
+  .side h3 { font-size: 22px; line-height: 1.2; font-weight: 700; }
+  .side p { max-width: 46ch; }
+
+  .donate { position: relative; overflow: hidden; background: var(--orange); min-height: 600px; display: flex; align-items: flex-end; justify-content: center; }
+  .sun { position: absolute; left: 50%; top: 72px; width: 1416px; height: 1416px; border-radius: 50%; background: var(--red); transform: translateX(-50%); }
+  .give { position: relative; width: 100%; max-width: 640px; box-sizing: border-box; padding: 150px 20px 56px; color: var(--cream); display: flex; flex-direction: column; gap: 20px; }
+  .give h2 { padding-bottom: 1.1em; }
+  .closed { font-size: 20px; text-wrap: balance; }
+  .freqs, .amounts { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 8px; }
+  .freqs .pick { height: 56px; }
+  .amounts .pick { height: 64px; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); }
+  .give .btn { font-size: 22px; }
+
+  @media (max-width: 760px) {
+    .hero { gap: 6px; padding-bottom: 12px; }
+    h1 { font-size: 7.4vw; }
+    .hero img { flex: 0 1 29vw; margin-right: 5vw; }
+    .lede { font-size: 24px; }
+    .wa, .mailing .btn, .give .btn { font-size: 20px; padding: 0 16px; }
+  }
+</style>

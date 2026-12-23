@@ -1,0 +1,162 @@
+---
+import { getGroups } from '../lib/groups';
+import { inlineJson } from '../lib/text';
+
+interface Props { label: string; button: string; level?: 2 | 3 }
+const { label, button, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h2';
+const groups = await getGroups();
+---
+<div class="finder" data-finder>
+  <form novalidate>
+    <label for="loc" class="label">{label}</label>
+    <div class="row">
+      <input id="loc" class="input" type="text" autocomplete="off" aria-describedby="loc-error" />
+      <button type="submit" class="btn dark">{button}</button>
+    </div>
+    <p id="loc-error" class="error" role="alert" hidden></p>
+  </form>
+  <div class="results" hidden>
+    <Heading class="title" role="status"></Heading>
+    <div class="list"></div>
+    <a class="btn dark join" target="_blank" rel="noopener" hidden>Join this group on WhatsApp</a>
+  </div>
+  <script is:inline type="application/json" set:html={inlineJson(groups)} />
+</div>
+
+<script>
+  import { findPlace, milesBetween } from '../lib/geo';
+  import type { Group } from '../lib/groups';
+
+  const SHOWN = 3;
+
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((root) => {
+    const groups: Group[] = JSON.parse(root.querySelector('script')!.textContent!);
+    const form = root.querySelector('form')!;
+    const input = root.querySelector<HTMLInputElement>('#loc')!;
+    const error = root.querySelector<HTMLElement>('.error')!;
+    const results = root.querySelector<HTMLElement>('.results')!;
+    const title = root.querySelector<HTMLElement>('.title')!;
+    const list = root.querySelector<HTMLElement>('.list')!;
+    const join = root.querySelector<HTMLAnchorElement>('.join')!;
+    let request: AbortController | undefined;
+    let timer = 0;
+    let shownFor = '';
+
+    const fail = (message: string) => {
+      error.textContent = message;
+      error.hidden = !message;
+      input.toggleAttribute('aria-invalid', false);
+      if (message) input.setAttribute('aria-invalid', 'true');
+    };
+    const clear = () => {
+      results.hidden = true;
+      shownFor = '';
+      document.dispatchEvent(new CustomEvent('group:picked', { detail: null }));
+    };
+
+    const distance = (miles: number) => {
+      if (!Number.isFinite(miles)) return '';
+      if (miles < 1) return 'Less than a mile away';
+      const n = Math.round(miles);
+      return `${n} mile${n === 1 ? '' : 's'} away`;
+    };
+
+    const show = (place: { label: string; lat: number; lng: number }) => {
+      const nearest = groups
+        .map((g) => ({ g, miles: g.lat === null || g.lng === null ? Infinity : milesBetween(place, { lat: g.lat, lng: g.lng }) }))
+        .sort((a, b) => (a.miles === b.miles ? 0 : a.miles - b.miles))
+        .slice(0, SHOWN);
+      title.textContent = nearest.length ? `Groups nearest to ${place.label}` : 'No groups are listed yet.';
+      join.hidden = true;
+      list.replaceChildren(
+        ...nearest.map(({ g, miles }) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'group';
+          b.setAttribute('aria-pressed', 'false');
+          const name = document.createElement('strong');
+          name.textContent = g.name;
+          const far = document.createElement('span');
+          far.textContent = distance(miles) || g.town;
+          b.append(name, far);
+          b.addEventListener('click', () => {
+            list.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            join.href = g.link;
+            join.hidden = !g.link;
+            document.dispatchEvent(new CustomEvent('group:picked', { detail: g }));
+          });
+          return b;
+        }),
+      );
+      results.hidden = false;
+      document.dispatchEvent(new CustomEvent('group:picked', { detail: null }));
+      document.dispatchEvent(new CustomEvent('groups:found', { detail: { place, groups: nearest.map((n) => n.g) } }));
+    };
+
+    // `typed` searches run while someone is still typing, so they never show errors.
+    const search = async (typed: boolean) => {
+      clearTimeout(timer);
+      const q = input.value.trim();
+      if (!q) {
+        clear();
+        if (!typed) {
+          fail('Enter your town or postcode.');
+          input.focus();
+        }
+        return;
+      }
+      if (q === shownFor) return;
+      request?.abort();
+      const mine = (request = new AbortController());
+      try {
+        // A town that has a group comes first. This also covers groups outside the UK, which postcodes.io doesn't know.
+        const own = groups.find((g) => g.lat !== null && g.town.toLowerCase() === q.toLowerCase());
+        const place = own ? { label: own.town, lat: own.lat!, lng: own.lng! } : await findPlace(q, mine.signal);
+        if (mine.signal.aborted) return;
+        if (place) {
+          fail('');
+          shownFor = q;
+          show(place);
+        } else {
+          clear();
+          if (!typed) fail('We couldn’t find that place. Check the spelling, or try your postcode.');
+        }
+      } catch {
+        if (mine.signal.aborted) return;
+        clear();
+        if (!typed) fail('The search isn’t working right now. Try again in a minute.');
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      search(false);
+    });
+    input.addEventListener('input', () => {
+      fail('');
+      request?.abort();
+      clearTimeout(timer);
+      const q = input.value.trim();
+      if (q.length >= 3) timer = window.setTimeout(() => search(true), 500);
+      else clear();
+    });
+  });
+</script>
+
+<style is:global>
+  .finder { display: flex; flex-direction: column; gap: 20px; }
+  .finder form { max-width: 620px; display: flex; flex-direction: column; gap: 8px; }
+  .finder .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .finder .row .input { flex: 1 1 260px; }
+  .finder .error { font-weight: 600; color: var(--dark-red); }
+  .finder .results { max-width: 620px; display: flex; flex-direction: column; gap: 12px; }
+  .finder .title { margin: 0 0 4px; font-size: 22px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
+  .finder .list { display: flex; flex-direction: column; gap: 12px; }
+  .finder .group { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 72px; padding: 12px 20px; border: 0; border-radius: 0; text-align: left; background: var(--cream); color: var(--ink); font: inherit; cursor: pointer; }
+  .finder .group strong { font-size: 20px; }
+  .finder .group:hover { box-shadow: inset 0 0 0 3px var(--red); }
+  .finder .group:focus-visible { box-shadow: 0 0 0 8px var(--ink); }
+  .finder .group[aria-pressed='true'] { background: var(--ink); color: var(--cream); }
+  .finder .join { min-height: 72px; font-size: 22px; }
+</style>

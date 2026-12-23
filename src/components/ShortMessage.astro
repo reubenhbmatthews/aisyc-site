@@ -1,0 +1,15 @@
+---
+import { rich } from '../lib/text';
+interface Props { text: string; link: string }
+const { text, link } = Astro.props;
+---
+<div class="message">
+  <p set:html={rich(text)} />
+  <a href="/">{link}</a>
+</div>
+
+<style>
+  .message { min-height: 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  p { max-width: 24em; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.35; font-weight: 500; text-wrap: balance; }
+  a { display: flex; align-items: center; min-height: 48px; font-weight: 700; }
+</style>

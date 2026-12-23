@@ -1,0 +1,21 @@
+---
+import { safeUrl } from '../lib/text';
+interface Props { file?: string; title: string }
+const { file, title } = Astro.props;
+const src = safeUrl(file);
+---
+{src && (
+  <div class="viewer">
+    <iframe src={src} title={title} loading="lazy"></iframe>
+    <div class="buttons">
+      <a class="btn dark" href={src} target="_blank" rel="noopener">Open full screen</a>
+      <a class="btn dark" href={src} download>Download</a>
+    </div>
+  </div>
+)}
+
+<style>
+  .viewer { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 8px; }
+  iframe { width: 100%; aspect-ratio: 8.5 / 11; box-sizing: border-box; border: 2px solid rgba(26, 20, 16, 0.2); background: #fff; }
+  .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px; }
+</style>

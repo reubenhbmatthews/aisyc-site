@@ -1,0 +1,43 @@
+hero_heading: |-
+  The future
+  should still
+  have humans
+  in it.
+intro: |-
+  AI companies are gambling with our lives.
+  We're a coalition of young people fighting for a say.
+join_heading: Fight for our futures
+whatsapp_button: Join the WhatsApp group
+whatsapp_popup_text: Scan this with your phone’s camera to join the group.
+whatsapp_popup_link: Or open the invite link
+mailing_button: Join our mailing list
+mailing_success: You’re on the list.
+action_button: Take Action
+action_heading: Make change in 5 minutes.
+action_text: We can have an impact
+groups_heading: Find a local group
+groups_label: Your town
+groups_button: Find groups
+groups_help: Can’t find a group? Start one in 3 minutes [here](/take-action/#start-group), and spread this cause worldwide.
+photo: /src/uploads/group-photo.jpg
+photo_alt: People sitting around a table
+photo_caption: AISYC London, first meeting
+stand_heading: What we stand for
+stand_items:
+  - heading: |-
+      -
+      -
+    text: 'Action: In the [Resources](/resources/) tab, there are posters/flyers to print out and distribute.'
+  - heading: '-'
+    text: '-'
+  - heading: '-'
+    text: '-'
+  - heading: '-'
+    text: '-'
+news_heading: Latest news
+news_link: See all events
+donate_heading: Donations
+donate_text: Donations aren’t open yet. [Join the mailing list](#mailing-list) and we’ll tell you when they are.
+donate_often_label: How often
+donate_amount_label: How much
+donate_amounts: [5, 10, 25, 50]

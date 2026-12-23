@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import GroupFinder from '../components/GroupFinder.astro';
+import GroupPhoto from '../components/GroupPhoto.astro';
+import NetlifyForm from '../components/NetlifyForm.astro';
+import { getPage } from '../lib/content';
+import { inlineJson, rich } from '../lib/text';
+const t = await getPage('take-action');
+const templates: { label: string; subject: string; body: string }[] = t.templates ?? [];
+const uk = (s: string) => String(s ?? '').replaceAll('{rep}', 'MP');
+const first = templates[0];
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=&su=${encodeURIComponent(uk(first?.subject))}&body=${encodeURIComponent(uk(first?.body))}`;
+const ages = ['Under 13', ...Array.from({ length: 13 }, (_, i) => String(13 + i)), 'Over 25'];
+---
+<Layout title="Take action | AI Safety Youth Coalition">
+  <PageHeader heading={t.heading} circleTop={200} />
+  <main id="content">
+    <section id="email-mp">
+      <div class="wrap cols" style="--col: 420px">
+        <div class="stack">
+          <h2 class="h2 orange">{t.email_heading}</h2>
+          <div class="field country">
+            <label for="mp-country" class="label">{t.country_label}</label>
+            <select id="mp-country" class="input" autocomplete="off">
+              <option value="uk">United Kingdom</option>
+              <option value="ca">Canada</option>
+              <option value="au">Australia</option>
+              <option value="nz">New Zealand</option>
+            </select>
+          </div>
+          <p class="ukhelp" data-uk set:html={rich(t.uk_help)} />
+          <fieldset>
+            <legend>{t.template_label}</legend>
+            <div class="picks">
+              {templates.map((x, i) => <button type="button" class="pick" data-template={i} aria-pressed={i === 0 ? 'true' : 'false'}>{uk(x.label)}</button>)}
+            </div>
+          </fieldset>
+        </div>
+        <div class="mail">
+          <div class="line"><span class="label">To</span><span data-to>Your MP here</span></div>
+          <div class="line"><label for="mp-subject" class="label">Subject</label><input id="mp-subject" type="text" autocomplete="off" value={uk(first?.subject)} /></div>
+          <textarea id="mp-body" aria-label="Email message" autocomplete="off" set:text={uk(first?.body)} />
+          <div class="send">
+            <a class="btn dark" id="mp-gmail" href={gmail} target="_blank" rel="noopener">{t.gmail_button}</a>
+            <button type="button" class="btn dark" id="mp-copy" aria-live="polite">{t.copy_button}</button>
+          </div>
+        </div>
+        <script is:inline type="application/json" id="mp-templates" set:html={inlineJson(templates)} />
+      </div>
+    </section>
+
+    <section class="find">
+      <div class="wrap cols" style="--col: 360px; align-items: center">
+        <div class="stack" style="--gap: 24px; align-self: start">
+          <div class="stack">
+            <h2 class="h2">{t.groups_heading}</h2>
+            <GroupFinder label={t.groups_label} button={t.groups_button} />
+          </div>
+          <p class="help" set:html={rich(t.groups_help)} />
+        </div>
+        <GroupPhoto src={t.photo} alt={t.photo_alt} caption={t.photo_caption} />
+      </div>
+    </section>
+
+    <section id="start-group">
+      <div class="wrap cols" style="--col: 420px; --gap: 24px 64px">
+        <div class="stack">
+          <h2 class="h2">{t.start_heading}</h2>
+          <p class="startnote" set:html={rich(t.start_text)} />
+        </div>
+        <NetlifyForm name="start-a-group" success={t.start_success} class="outlined start">
+          <div class="who">
+            <div class="field grow">
+              <label for="sg-name" class="label">Your name</label>
+              <input id="sg-name" name="name" class="input" type="text" autocomplete="name" required data-missing="Enter your name." />
+            </div>
+            <div class="field age">
+              <label for="sg-age" class="label">Age</label>
+              <select id="sg-age" name="age" class="input">
+                <option value="">–</option>
+                {ages.map((a) => <option value={a}>{a}</option>)}
+              </select>
+            </div>
+            <div class="field grow">
+              <label for="sg-loc" class="label">Your location</label>
+              <input id="sg-loc" name="location" class="input" type="text" autocomplete="address-level2" required data-missing="Enter your location." />
+            </div>
+          </div>
+          <!-- Not in the design: without it there is no way to reply to the person. -->
+          <div class="field">
+            <label for="sg-email" class="label">Your email</label>
+            <input id="sg-email" name="email" class="input" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <div class="stack" style="--gap: 2px">
+              <label for="sg-why" class="label">{t.start_question}</label>
+              <p id="sg-why-hint" class="small">{t.start_question_hint}</p>
+            </div>
+            <textarea id="sg-why" name="why" class="input" aria-describedby="sg-why-hint"></textarea>
+          </div>
+          <button type="submit" class="btn dark">{t.start_button}</button>
+        </NetlifyForm>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  interface Template { label: string; subject: string; body: string }
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const templates: Template[] = JSON.parse($('#mp-templates').textContent!);
+  const country = $<HTMLSelectElement>('#mp-country');
+  const subject = $<HTMLInputElement>('#mp-subject');
+  const body = $<HTMLTextAreaElement>('#mp-body');
+  const send = $<HTMLAnchorElement>('#mp-gmail');
+  const copy = $<HTMLButtonElement>('#mp-copy');
+  const picks = document.querySelectorAll<HTMLElement>('[data-template]');
+  const phone = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const rep = () => (country.value === 'uk' ? 'MP' : 'Representative');
+  const fill = (s: string) => (s ?? '').replaceAll('{rep}', rep());
+
+  // Gmail's web link doesn't open a new message on phones, so they get the email app.
+  const link = () => {
+    const su = encodeURIComponent(subject.value);
+    const text = encodeURIComponent(phone ? body.value.replace(/\r?\n/g, '\r\n') : body.value);
+    send.href = phone ? `mailto:?subject=${su}&body=${text}` : `https://mail.google.com/mail/?view=cm&fs=1&to=&su=${su}&body=${text}`;
+  };
+  if (phone) send.removeAttribute('target');
+
+  picks.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      picks.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      subject.value = fill(templates[i].subject);
+      body.value = fill(templates[i].body);
+      link();
+    }),
+  );
+
+  let before = 'MP';
+  country.addEventListener('change', () => {
+    // Swap the wording but keep anything the person has already typed.
+    body.value = body.value.replace(new RegExp(`\\b${before}\\b`, 'g'), rep());
+    before = rep();
+    picks.forEach((b, i) => (b.textContent = fill(templates[i].label)));
+    $('[data-to]').textContent = `Your ${rep()} here`;
+    $('[data-uk]').hidden = country.value !== 'uk';
+    link();
+  });
+  subject.addEventListener('input', link);
+  body.addEventListener('input', link);
+  link();
+
+  const label = copy.textContent;
+  let timer = 0;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(body.value);
+    } catch {
+      body.select();
+      if (!document.execCommand('copy')) return;
+    }
+    copy.textContent = 'Copied';
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (copy.textContent = label), 2000);
+  });
+</script>
+
+<style>
+  #email-mp { background: var(--red); color: var(--cream); }
+  .country { max-width: 360px; }
+  .country select { height: 56px; padding: 0 16px; }
+  .ukhelp { max-width: 44ch; font-size: 20px; text-wrap: pretty; }
+  .ukhelp :global(a) { overflow-wrap: anywhere; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picks .pick { flex: 1 1 220px; min-height: 56px; padding: 8px 16px; }
+  .mail { background: var(--cream); color: var(--ink); display: flex; flex-direction: column; min-width: 0; }
+  .line { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 56px; padding: 0 20px; border-bottom: 2px solid rgba(26, 20, 16, 0.2); }
+  .line input { min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; }
+  #mp-body { display: block; width: 100%; min-height: 320px; box-sizing: border-box; padding: 20px; border: 0; border-radius: 0; background: transparent; color: var(--ink); font: inherit; line-height: 1.55; resize: vertical; }
+  .send { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+  .send .btn { padding: 0 16px; }
+
+  .find { background: var(--orange); }
+  .help { max-width: 54ch; font-size: 20px; text-wrap: pretty; }
+
+  #start-group { background: var(--cream); }
+  .startnote { max-width: 32ch; font-size: 20px; font-weight: 500; text-wrap: pretty; }
+  .start { --gap: 16px; }
+  .who { display: flex; flex-wrap: wrap; gap: 16px; }
+  .grow { flex: 1 1 220px; }
+  .age { flex: 0 0 120px; }
+  .start .btn { padding: 8px 28px; }
+</style>

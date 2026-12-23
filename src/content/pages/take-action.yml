@@ -1,0 +1,59 @@
+heading: Take action
+email_heading: Email your representatives
+country_label: Your country
+uk_help: 'Go to this website to find your local MP, and also take note of how to refer to them in the email: [https://members.parliament.uk/](https://members.parliament.uk/)'
+template_label: Email template
+templates:
+  - label: I want to meet my {rep}
+    subject: Meeting on threats from AI - AI Safety Youth Coalition
+    body: |-
+      Dear [Your {rep}],
+
+      My name is ____, I’m a [state your school year/university] student in your constituency, and I’m writing to you about what I believe is the most critically important issue in human history, concerning the continued development of superintelligent AI. [Emphasis on how important you feel this is]
+      Myself and a group of sixth formers have formed a Youth Coalition for AI Safety, as we are deeply concerned that the continued development of AI systems poses a grave danger to our futures. The UK’s Geoffrey Hinton and Yoshua Bengio, the two most cited living scientists and dubbed the "Godfathers of AI", give a 20-50% chance of human extinction within the next decade. Already, we are seeing AI threaten British national security, as seen in an AI-driven cyberattack against the Department of Work and Pensions.
+
+
+      I have a deep desire to make a difference on this issue, rather than just sit in silence. I would greatly appreciate it if I could have a small amount of your time to discuss your thoughts on this matter, it would mean a huge amount! [Don’t be shy about stating your passion and drive to do something rather than sit by. You need your legislators to understand this.]
+
+
+      Thank you for your time!
+      Yours sincerely,
+      [Name]
+  - label: I don’t want to meet my {rep}
+    subject: Threats from AI - AI Safety Youth Coalition
+    body: |-
+      Dear [Your {rep}]
+
+      My name is ____, I’m a [state your school year/university] student in your constituency, and I’m very worried that the development of increasingly powerful AI systems is moving faster than our ability to control them.
+
+      Would you be willing to sign an open letter to the Prime Minister calling for an international agreement prohibiting the development of superintelligent AI?
+
+      Right now, a small number of companies are racing to build increasingly intelligent and capable AI systems, while AI safety research lags behind. Nobel prize winners, AI scientists and the CEOs of OpenAI, Anthropic and other leading AI companies have stated that mitigating the risk of extinction from AI should be a global priority. Meanwhile, the rate of development has continued to accelerate.
+
+      This is already having consequences. Recently, the DWP was attacked in a hack made possible by AI tools. In the AI Security Institute’s letter to the PM following the attack, they stated ‘We believe, though remain highly uncertain, that on the current course AI capabilities could advance faster than the ability to oversee and control them with potentially significant consequences for harm’.
+
+      Despite these risks affecting everyone, they rest in the hands of a small number of AI company CEOs, and most people have no say. Polling shows a majority of young people in the UK aged 18-35 favour significantly slowing down, pausing or permanently stopping development towards superintelligent AI. CONT:
+
+      AISYC
+
+      HOW TO SIGN LETTER
+
+      Thank you for your time!
+
+      Yours sincerely,
+      ____
+gmail_button: Open in Gmail
+copy_button: Copy text
+groups_heading: Find your local group
+groups_label: Your town/city
+groups_button: Find groups
+groups_help: Can’t find a group? Scroll down.
+photo: /src/uploads/group-photo.jpg
+photo_alt: People sitting around a table
+photo_caption: AISYC London, first meeting
+start_heading: Start a local group
+start_text: Fill out the forms and start a group for your area in 3 minutes.
+start_question: What are you fighting for when it comes to AI and our future?
+start_question_hint: Only a small statement is necessary
+start_button: Submit as an email and we'll start your group!
+start_success: Thanks. We’ve got your details and we’ll be in touch about starting your group.

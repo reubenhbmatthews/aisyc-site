@@ -1,0 +1,62 @@
+---
+import { getPage } from '../lib/content';
+import { rich } from '../lib/text';
+
+// One of our forms: saved by Netlify Forms, with a hidden field that catches spam bots.
+interface Props { name: string; success: string; class?: string }
+// `rest` carries the page's style marker, so each page can style its own form.
+const { name, success, class: classes, ...rest } = Astro.props;
+const { form_note } = await getPage('privacy');
+---
+<form name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" data-success={success} class:list={['stack', classes]} {...rest}>
+  <input type="hidden" name="form-name" value={name} />
+  <p class="trap" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <slot />
+  <p role="status" class="status" data-status></p>
+  <slot name="after" />
+  <p class="small" set:html={rich(form_note)} />
+</form>
+
+<script>
+  const problem = (el: HTMLInputElement) => {
+    const value = el.value.trim();
+    if (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return 'Enter a full email address, like you@example.com.';
+    if (el.required && !value) return el.dataset.missing ?? 'Fill in this box.';
+    return '';
+  };
+
+  document.querySelectorAll<HTMLFormElement>('form[data-netlify]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.noValidate = true;
+
+    form.addEventListener('input', (e) => {
+      (e.target as HTMLElement).removeAttribute('aria-invalid');
+      status.textContent = '';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      for (const el of form.querySelectorAll<HTMLInputElement>('.input')) {
+        const message = problem(el);
+        if (!message) continue;
+        el.setAttribute('aria-invalid', 'true');
+        el.focus();
+        status.textContent = message;
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = form.dataset.success!;
+      } catch {
+        status.textContent = 'That didn’t send. Check your connection and try again.';
+      }
+      button.disabled = false;
+    });
+  });
+</script>

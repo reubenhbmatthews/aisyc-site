@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ShortMessage from '../components/ShortMessage.astro';
+import { getPage } from '../lib/content';
+const t = await getPage('donate');
+---
+<Layout title="Donate | AI Safety Youth Coalition">
+  <PageHeader heading={t.heading} circleTop={110} />
+  <main id="content" class="main"><ShortMessage text={t.text} link={t.link} /></main>
+</Layout>

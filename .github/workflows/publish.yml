@@ -1,0 +1,43 @@
+# Sends everything on the `drafts` branch live in one go.
+# Run it with the "Publish to live site" button in Pages CMS,
+# or on GitHub: Actions > Publish drafts > Run workflow.
+name: Publish drafts
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Filled in by Pages CMS. Leave empty when running by hand.
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge drafts into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin drafts
+          if git merge-base --is-ancestor origin/drafts HEAD; then
+            echo "Nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! git merge origin/drafts -m "Publish drafts"; then
+            echo "::error::main was changed directly and conflicts with drafts. Merge main into drafts, then publish again."
+            exit 1
+          fi
+          git push origin main
+          echo "Published. Netlify will finish the live deploy in a minute or two." >> "$GITHUB_STEP_SUMMARY"
