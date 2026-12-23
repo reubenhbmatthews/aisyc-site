@@ -16,7 +16,7 @@ const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefi
   <a class="home" href="/">
     <Image class="logo" src={logo} alt="AI Safety Youth Coalition, home" widths={[279, 558]} sizes="279px" quality={90} loading="eager" />
   </a>
-  <div class="links">
+  <div class="links" data-menu>
     {links.map(([label, href]) => <a href={href} aria-current={current(href)}>{label}</a>)}
   </div>
   <div class="tools">
@@ -36,6 +36,23 @@ const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefi
   </div>
 </nav>
 
+<script>
+  // On phones the menu swipes sideways: fade its edge while there is more to see,
+  // and start with the current page's link in view.
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const update = () => menu.classList.toggle('more', menu.scrollLeft + menu.clientWidth < menu.scrollWidth - 4);
+  const here = menu.querySelector<HTMLElement>('[aria-current]');
+  if (here && menu.scrollWidth > menu.clientWidth) {
+    const a = here.getBoundingClientRect();
+    const box = menu.getBoundingClientRect();
+    if (a.right > box.right - 56) menu.scrollLeft += a.right - box.right + 56;
+  }
+  menu.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  document.fonts.ready.then(update);
+  update();
+</script>
+
 <style>
   nav { color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px clamp(8px, 2.2vw, 32px); padding: 20px var(--gutter); font-size: clamp(16px, 1.2vw, 17px); line-height: 1.2; font-weight: 600; }
   a { display: flex; align-items: center; min-height: 48px; text-decoration: none; }
@@ -53,7 +70,19 @@ const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefi
     .links { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
     .logo { margin-bottom: 0; }
   }
+  /* Phones: logo, language and petition share the top line. The menu is one row below that swipes sideways. */
   @media (max-width: 760px) {
-    .links { gap: 4px 6px; font-size: 15px; }
+    nav { gap: 4px 6px; padding: 0 var(--gutter) 8px; }
+    .home { flex: none; }
+    .logo { height: clamp(48px, 13.3vw, 64px); margin: 0 0 0 calc(-1 * var(--gutter)); }
+    .tools { gap: 6px; }
+    .lang { width: 44px; height: 44px; }
+    .petition { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+    .links { flex: none; flex-wrap: nowrap; justify-content: flex-start; gap: 26px; box-sizing: border-box; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; font-size: 16px; }
+    .links::-webkit-scrollbar { display: none; }
+    .links a { flex: none; white-space: nowrap; }
+    .links a:focus-visible { outline-offset: -4px; box-shadow: none; outline-color: var(--ink); }
+    /* A soft fade on the right shows there is more to swipe to. */
+    .links.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
   }
 </style>
