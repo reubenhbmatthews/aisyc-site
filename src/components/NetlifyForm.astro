@@ -14,7 +14,7 @@ interface Props {
 const { name, success, class: classes, privacy = true, ...rest } = Astro.props;
 const { form_note } = await getPage('privacy');
 ---
-<form name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" data-success={success} class:list={['stack', classes]} {...rest}>
+<form name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form data-success={success} class:list={['stack', classes]} {...rest}>
   <input type="hidden" name="form-name" value={name} />
   <p class="trap" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   <slot />
@@ -31,7 +31,8 @@ const { form_note } = await getPage('privacy');
     return '';
   };
 
-  document.querySelectorAll<HTMLFormElement>('form[data-netlify]').forEach((form) => {
+  // Netlify removes data-netlify when it publishes, so look for our own marker instead.
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     form.noValidate = true;
