@@ -368,6 +368,7 @@ content:
           - {name: credit_label, label: 'Footer: background credit', type: string}
           - {name: credit_place, label: 'Footer: background place', type: string}
           - {name: credit_text, label: 'Footer: background text', type: string}
+          - {name: built_by, label: 'Footer: who built the site', type: string}
           - {name: description, label: Description for search engines, type: string}
           - {name: menu_name, label: 'Read aloud: menu', type: string}
           - {name: logo_alt, label: 'Read aloud: logo', type: string}
@@ -681,6 +682,7 @@ content:
               - {name: credit_label, label: 'Footer: background credit', type: string}
               - {name: credit_place, label: 'Footer: background place', type: string}
               - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: built_by, label: 'Footer: who built the site', type: string}
               - {name: description, label: Description for search engines, type: string}
               - {name: menu_name, label: 'Read aloud: menu', type: string}
               - {name: logo_alt, label: 'Read aloud: logo', type: string}
@@ -989,6 +991,7 @@ content:
               - {name: credit_label, label: 'Footer: background credit', type: string}
               - {name: credit_place, label: 'Footer: background place', type: string}
               - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: built_by, label: 'Footer: who built the site', type: string}
               - {name: description, label: Description for search engines, type: string}
               - {name: menu_name, label: 'Read aloud: menu', type: string}
               - {name: logo_alt, label: 'Read aloud: logo', type: string}
@@ -1297,6 +1300,7 @@ content:
               - {name: credit_label, label: 'Footer: background credit', type: string}
               - {name: credit_place, label: 'Footer: background place', type: string}
               - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: built_by, label: 'Footer: who built the site', type: string}
               - {name: description, label: Description for search engines, type: string}
               - {name: menu_name, label: 'Read aloud: menu', type: string}
               - {name: logo_alt, label: 'Read aloud: logo', type: string}
@@ -1605,6 +1609,7 @@ content:
               - {name: credit_label, label: 'Footer: background credit', type: string}
               - {name: credit_place, label: 'Footer: background place', type: string}
               - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: built_by, label: 'Footer: who built the site', type: string}
               - {name: description, label: Description for search engines, type: string}
               - {name: menu_name, label: 'Read aloud: menu', type: string}
               - {name: logo_alt, label: 'Read aloud: logo', type: string}
@@ -1913,6 +1918,7 @@ content:
               - {name: credit_label, label: 'Footer: background credit', type: string}
               - {name: credit_place, label: 'Footer: background place', type: string}
               - {name: credit_text, label: 'Footer: background text', type: string}
+              - {name: built_by, label: 'Footer: who built the site', type: string}
               - {name: description, label: Description for search engines, type: string}
               - {name: menu_name, label: 'Read aloud: menu', type: string}
               - {name: logo_alt, label: 'Read aloud: logo', type: string}

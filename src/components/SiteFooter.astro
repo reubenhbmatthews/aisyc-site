@@ -38,8 +38,11 @@ const pages = [
       </div>
     </div>
     <div class="bottom">
-      <div class="pages">
-        {pages.map(([label, href]) => <a href={localise(href, lang)}>{label}</a>)}
+      <div class="left">
+        <div class="pages">
+          {pages.map(([label, href]) => <a href={localise(href, lang)}>{label}</a>)}
+        </div>
+        {ui.built_by && <p class="built">{ui.built_by}</p>}
       </div>
       <div class="credit">
         <span>{ui.credit_label}</span><span>{ui.credit_place}</span>
@@ -62,6 +65,7 @@ const pages = [
   .socials a { min-height: 48px; }
   .bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 48px; }
   .pages { display: flex; gap: 4px clamp(14px, 2vw, 28px); font-size: clamp(14px, 1.2vw, 17px); }
+  .built { margin-top: 4px; font-size: 12px; line-height: 1.4; opacity: 0.8; }
   .pages a { min-height: 44px; text-decoration: none; }
   a:hover { text-decoration: underline; text-decoration-thickness: 4px; }
   .credit { flex: none; display: grid; grid-template-columns: auto auto; column-gap: 0.6em; font-size: 15px; line-height: 1.4; }
@@ -71,6 +75,7 @@ const pages = [
   @media (max-width: 640px) {
     footer { background-image: var(--narrow); }
     .top { grid-template-columns: minmax(0, 1fr); }
+    .left { width: 100%; }
     .pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
     .pages:lang(fr) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
