@@ -12,11 +12,12 @@ export function safeUrl(url?: string | null): string {
 /**
  * Turns editor text into HTML: line breaks, **bold** and [link text](address).
  * Links to our own pages stay in the reader's language.
+ * With `newTab`, links to other sites open in a new tab.
  * Plain [square brackets] are left alone, because they mark placeholders.
  */
-export function rich(value: unknown, lang: Lang = 'en'): string {
+export function rich(value: unknown, lang: Lang = 'en', newTab = false): string {
   return escape(String(value ?? '').trim())
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, url) => (safeUrl(url) ? `<a href="${localise(url, lang)}"${label.startsWith('http') ? ' dir="ltr"' : ''}>${label}</a>` : all))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, url) => (safeUrl(url) ? `<a href="${localise(url, lang)}"${label.startsWith('http') ? ' dir="ltr"' : ''}${newTab && /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : ''}>${label}</a>` : all))
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\r?\n/g, '<br>');
 }

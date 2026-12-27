@@ -2,10 +2,18 @@ import { getCollection, getEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { LANGS, type Lang } from './i18n';
 
-/** Uses the translation where there is one, and English for anything left empty. */
+/**
+ * Uses the translation where there is one, and English for anything left empty.
+ * Lists are matched by position, unless their translations have an `en` value. Those are matched by
+ * the English name, so reordering experts or quotes can never put one person's words next to another's name.
+ */
 function overlay(english: any, translated: any): any {
   if (translated === undefined || translated === null || translated === '') return english;
-  if (Array.isArray(english)) return english.map((item, i) => overlay(item, translated[i]));
+  if (Array.isArray(english)) {
+    if (!translated.some((x: any) => x?.en)) return english.map((item, i) => overlay(item, translated[i]));
+    const nameOf = (item: any) => item?.name ?? item?.person ?? item?.label;
+    return english.map((item) => overlay(item, translated.find((x: any) => x?.en === nameOf(item))));
+  }
   if (english && typeof english === 'object') {
     const keys = new Set([...Object.keys(english), ...Object.keys(translated)]);
     return Object.fromEntries([...keys].map((k) => [k, overlay(english[k], translated[k])]));

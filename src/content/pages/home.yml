@@ -3,6 +3,7 @@ hero_heading: |-
   should still
   have humans
   in it.
+hero_button: Sign the petition
 intro: |-
   AI companies are gambling with our lives.
   We're a coalition of young people fighting for a say.
@@ -22,18 +23,9 @@ groups_help: Can’t find a group? Start one in 3 minutes [here](/take-action/#s
 photo: /src/uploads/group-photo.jpg
 photo_alt: People sitting around a table
 photo_caption: AISYC London, first meeting
-stand_heading: What we stand for
-stand_items:
-  - heading: |-
-      -
-      -
-    text: 'Action: In the [Resources](/resources/) tab, there are posters/flyers to print out and distribute.'
-  - heading: '-'
-    text: '-'
-  - heading: '-'
-    text: '-'
-  - heading: '-'
-    text: '-'
+stand_note: 'For more info on our beliefs and understanding AI risk, go to the [Resources](/resources/) page'
+experts_subheading: '% probability of human extinction due to AI'
+nuclear_link: See why we’re worried
 news_heading: Latest news
 news_link: See all events
 news_empty: Events coming soon

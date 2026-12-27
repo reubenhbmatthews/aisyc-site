@@ -1,0 +1,74 @@
+stand_heading: 我们的主张
+demands:
+  - heading: 以一项全球条约制止竞赛
+    text: 一项包括美国和中国在内的国际条约，确保在证明安全之前，不得建造超级智能 AI。
+  - heading: 让 AI 公司为危害负责
+    text: 通过法律，让开发者为其模型造成的损害和死亡承担责任。
+  - heading: 年轻人并非无能为力
+    text: 我们告诉年轻人：在决定自己的未来时，我们并非无能为力。我们可以有所作为，**我们有计划**，也需要尽可能多的帮助。
+worry_heading: 我们担忧自己的未来，也担忧我们是否还会有未来。
+worries:
+  - text: 以目前的速度发展这项技术，会给我们的生命带来重大风险。
+  - text: 这一风险不由我们掌控，而是由少数几位 CEO 在硅谷的几个房间里决定。
+  - text: 不应信任 AI 公司来做出这些关乎我们生命的决定，尤其是它们为了留在军备竞赛中，一再承担极端风险、牺牲安全。
+  - text: 我们认为，涉及如此极端风险的决定必须以民主方式作出。发展超级智能影响我们所有人，因此每个人都应有发言权。
+worry_box: 我们被要求努力学习，为一个大学毕业后可能已不存在的就业市场做准备。如果专家告诉我们可能没有未来，我们又怎能对未来充满期待？
+chart_heading: 104 个国家的年轻人反对 AI 军备竞赛
+chart_slices:
+  - en: Stop all AI development
+    label: 停止一切 AI 开发
+    label_home: 停止 AI 开发
+  - en: Pause AI development until proven safe
+    label: 在证明安全之前暂停 AI 开发
+  - en: Development only with strict oversight
+    label: 仅在严格监管下开发
+  - en: Unsure
+    label: 不确定
+chart_source_label: 来源：
+experts_heading: 专家怎么说
+experts_note: 实心条：估计值或其下限。条纹：直至上限的区间。点击数字可查看来源。
+experts:
+  - en: Dr. Roman Yampolskiy
+    role: AI 安全科学家
+  - en: Eliezer Yudkowsky
+    role: Machine Intelligence Research Institute 创始人
+  - en: Jan Leike
+    role: 前 OpenAI 对齐团队负责人
+  - en: Dan Hendrycks
+    role: Center for AI Safety 负责人
+  - en: Daniel Kokotajlo
+    role: 前 OpenAI 研究员、预测专家、AI Futures Project 负责人
+  - en: Mean value for AI safety researchers
+    name: AI 安全研究人员的平均值
+  - en: Geoffrey Hinton
+    role: “AI 教父”
+  - en: Gunshot wound to the chest
+    name: 胸部枪伤
+    role: 死亡概率，供对比
+  - en: Dario Amodei
+    role: Anthropic CEO
+  - en: Yoshua Bengio
+    role: 被引用次数最多的在世科学家，另一位“AI 教父”
+  - en: Elon Musk
+    role: xAI CEO
+  - en: Median value for machine learning researchers
+    name: 机器学习研究人员的中位数
+  - en: Russian roulette
+    name: 俄罗斯轮盘赌
+    role: 死亡概率，供对比
+quotes:
+  - en: Sam Altman, CEO of OpenAI
+    person: Sam Altman，OpenAI CEO
+    text: “超人类机器智能的发展，可能是人类继续存在所面临的最大威胁。”
+    photo_alt: Sam Altman 在美国参议院作证
+  - en: Dario Amodei, CEO of Anthropic
+    person: Dario Amodei，Anthropic CEO
+    text: “事情有 25% 的可能会变得非常、非常糟糕。”
+    photo_alt: Dario Amodei 接受采访
+  - en: Mustafa Suleyman, CEO of Microsoft AI
+    person: Mustafa Suleyman，Microsoft AI CEO
+    text: “在我们能够明确证明超级智能是安全的之前，我们不应该发明它。”
+nuclear_number: 100,000×
+nuclear_text: 在第一次核武器试验中，存在炸弹点燃大气层、毁灭地球的风险。如果该风险被认为高于 0.0003%，试验就不得进行。而 AI 安全研究人员估计的平均灾难风险，是它的 100,000 倍。
+nuclear_heading: 别再继续下去了。
+nuclear_button: 加入我们

@@ -1,0 +1,74 @@
+stand_heading: O que defendemos
+demands:
+  - heading: Um tratado global para parar a corrida
+    text: Um tratado internacional, incluindo os EUA e a China, para garantir que a IA superinteligente não seja construída até que se prove que é segura.
+  - heading: Que as empresas de IA respondam pelos danos
+    text: Leis que responsabilizem os desenvolvedores pelos danos e mortes causados por seus modelos.
+  - heading: Os jovens não são impotentes
+    text: Dizemos aos jovens que não somos impotentes para decidir o nosso futuro. Podemos fazer algo, **temos um plano** e precisamos de toda a ajuda possível.
+worry_heading: Estamos preocupados com o nosso futuro, e se sequer teremos um.
+worries:
+  - text: Desenvolver esta tecnologia no ritmo atual traz um risco significativo para as nossas vidas.
+  - text: Esse risco não está em nossas mãos. Está sendo decidido em algumas salas do Vale do Silício, por um punhado de CEOs.
+  - text: Não se deve confiar às empresas de IA essas decisões sobre as nossas vidas, ainda mais quando elas assumiram continuamente riscos extremos e sacrificaram a segurança para continuar na corrida armamentista.
+  - text: Acreditamos que decisões sobre um risco tão extremo devem ser tomadas democraticamente. Como o desenvolvimento da superinteligência afeta todos nós, todos deveriam ter voz.
+worry_box: Espera-se que estudemos e nos preparemos para um mercado de trabalho que talvez não exista depois da faculdade. Como podemos nos animar com o futuro se especialistas dizem que talvez não tenhamos um?
+chart_heading: Jovens de 104 países rejeitam a corrida armamentista da IA
+chart_slices:
+  - en: Stop all AI development
+    label: Parar todo o desenvolvimento da IA
+    label_home: Parar o desenvolvimento da IA
+  - en: Pause AI development until proven safe
+    label: Pausar o desenvolvimento da IA até que se prove segura
+  - en: Development only with strict oversight
+    label: Desenvolvimento apenas com supervisão rigorosa
+  - en: Unsure
+    label: Não sabem
+chart_source_label: 'Fonte:'
+experts_heading: O que dizem os especialistas
+experts_note: 'Barra sólida: a estimativa, ou o seu valor mais baixo. Listrada: o intervalo até o valor mais alto. Toque em um número para ver a fonte.'
+experts:
+  - en: Dr. Roman Yampolskiy
+    role: Cientista de segurança da IA
+  - en: Eliezer Yudkowsky
+    role: Fundador do Machine Intelligence Research Institute
+  - en: Jan Leike
+    role: Ex-líder de alinhamento da OpenAI
+  - en: Dan Hendrycks
+    role: Diretor do Center for AI Safety
+  - en: Daniel Kokotajlo
+    role: Ex-pesquisador da OpenAI, especialista em previsões e diretor do AI Futures Project
+  - en: Mean value for AI safety researchers
+    name: Média entre pesquisadores de segurança da IA
+  - en: Geoffrey Hinton
+    role: “Padrinho da IA”
+  - en: Gunshot wound to the chest
+    name: Ferimento a bala no peito
+    role: Chance de morte, para comparação
+  - en: Dario Amodei
+    role: CEO da Anthropic
+  - en: Yoshua Bengio
+    role: Cientista vivo mais citado, outro “padrinho da IA”
+  - en: Elon Musk
+    role: CEO da xAI
+  - en: Median value for machine learning researchers
+    name: Mediana entre pesquisadores de aprendizado de máquina
+  - en: Russian roulette
+    name: Roleta-russa
+    role: Chance de morte, para comparação
+quotes:
+  - en: Sam Altman, CEO of OpenAI
+    person: Sam Altman, CEO da OpenAI
+    text: “O desenvolvimento de uma inteligência artificial sobre-humana é provavelmente a maior ameaça à continuidade da existência da humanidade.”
+    photo_alt: Sam Altman depondo no Senado dos EUA
+  - en: Dario Amodei, CEO of Anthropic
+    person: Dario Amodei, CEO da Anthropic
+    text: “Há 25% de chance de as coisas darem muito, muito errado.”
+    photo_alt: Dario Amodei em uma entrevista
+  - en: Mustafa Suleyman, CEO of Microsoft AI
+    person: Mustafa Suleyman, CEO da Microsoft AI
+    text: “Até que possamos provar de forma inequívoca que a superinteligência é segura, não deveríamos inventá-la.”
+nuclear_number: 100.000×
+nuclear_text: No primeiro teste de armas nucleares, havia o risco de que a bomba incendiasse a atmosfera e destruísse o planeta. Se o risco fosse considerado maior que 0,0003%, o teste não deveria acontecer. O risco médio de catástrofe estimado por pesquisadores de segurança da IA é 100.000 vezes maior.
+nuclear_heading: Não vamos seguir em frente com isso.
+nuclear_button: Junte-se a nós

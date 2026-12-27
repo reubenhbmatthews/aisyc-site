@@ -1,0 +1,74 @@
+stand_heading: Qué defendemos
+demands:
+  - heading: Un tratado mundial para detener la carrera
+    text: Un tratado internacional, que incluya a Estados Unidos y China, para garantizar que no se construya una IA superinteligente hasta que se demuestre que es segura.
+  - heading: Que las empresas de IA respondan por los daños
+    text: Leyes que responsabilicen a los desarrolladores de los daños y las muertes que causen sus modelos.
+  - heading: Los jóvenes tenemos poder
+    text: Les decimos a los jóvenes que no somos impotentes a la hora de decidir nuestro futuro. Podemos hacer algo, **tenemos un plan** y necesitamos toda la ayuda posible.
+worry_heading: Nos preocupa nuestro futuro, y si llegaremos siquiera a tenerlo.
+worries:
+  - text: Desarrollar esta tecnología al ritmo actual conlleva un riesgo considerable para nuestras vidas.
+  - text: Este riesgo no está en nuestras manos. Lo están decidiendo un puñado de directores ejecutivos en unas pocas salas de Silicon Valley.
+  - text: No se debería confiar a las empresas de IA estas decisiones sobre nuestras vidas, sobre todo cuando han asumido continuamente riesgos extremos y sacrificado la seguridad para seguir en la carrera armamentística.
+  - text: Creemos que las decisiones sobre un riesgo tan extremo deben tomarse de forma democrática. Como el desarrollo de la superinteligencia nos afecta a todos, todo el mundo debería tener voz.
+worry_box: Se espera que estudiemos y nos preparemos para un mercado laboral que quizá no exista cuando acabemos la universidad. ¿Cómo vamos a ilusionarnos con nuestro futuro si los expertos nos dicen que quizá no lo tengamos?
+chart_heading: Jóvenes de 104 países rechazan la carrera armamentística de la IA
+chart_slices:
+  - en: Stop all AI development
+    label: Detener todo el desarrollo de la IA
+    label_home: Detener el desarrollo de la IA
+  - en: Pause AI development until proven safe
+    label: Pausar el desarrollo de la IA hasta demostrar que es segura
+  - en: Development only with strict oversight
+    label: Desarrollo solo con una supervisión estricta
+  - en: Unsure
+    label: No lo saben
+chart_source_label: 'Fuente:'
+experts_heading: Qué dicen los expertos
+experts_note: 'Barra sólida: la estimación, o su valor más bajo. A rayas: el intervalo hasta el valor más alto. Pulsa una cifra para ver la fuente.'
+experts:
+  - en: Dr. Roman Yampolskiy
+    role: Científico especializado en seguridad de la IA
+  - en: Eliezer Yudkowsky
+    role: Fundador del Machine Intelligence Research Institute
+  - en: Jan Leike
+    role: Exresponsable de alineamiento en OpenAI
+  - en: Dan Hendrycks
+    role: Director del Center for AI Safety
+  - en: Daniel Kokotajlo
+    role: Exinvestigador de OpenAI, analista de previsiones y director de AI Futures Project
+  - en: Mean value for AI safety researchers
+    name: Valor medio entre investigadores de seguridad de la IA
+  - en: Geoffrey Hinton
+    role: «Padrino de la IA»
+  - en: Gunshot wound to the chest
+    name: Herida de bala en el pecho
+    role: Probabilidad de muerte, a modo de comparación
+  - en: Dario Amodei
+    role: Director ejecutivo de Anthropic
+  - en: Yoshua Bengio
+    role: El científico vivo más citado, otro «padrino de la IA»
+  - en: Elon Musk
+    role: Director ejecutivo de xAI
+  - en: Median value for machine learning researchers
+    name: Valor mediano entre investigadores de aprendizaje automático
+  - en: Russian roulette
+    name: Ruleta rusa
+    role: Probabilidad de muerte, a modo de comparación
+quotes:
+  - en: Sam Altman, CEO of OpenAI
+    person: Sam Altman, director ejecutivo de OpenAI
+    text: «El desarrollo de una inteligencia artificial sobrehumana es probablemente la mayor amenaza para la supervivencia de la humanidad».
+    photo_alt: Sam Altman declarando ante el Senado de Estados Unidos
+  - en: Dario Amodei, CEO of Anthropic
+    person: Dario Amodei, director ejecutivo de Anthropic
+    text: «Hay un 25 % de probabilidades de que las cosas salgan muy, muy mal».
+    photo_alt: Dario Amodei en una entrevista
+  - en: Mustafa Suleyman, CEO of Microsoft AI
+    person: Mustafa Suleyman, director ejecutivo de Microsoft AI
+    text: «Hasta que podamos demostrar de forma inequívoca que la superinteligencia es segura, no deberíamos inventarla».
+nuclear_number: 100.000×
+nuclear_text: En la primera prueba de armas nucleares, existía el riesgo de que la bomba incendiara la atmósfera y destruyera el planeta. Si se consideraba que el riesgo superaba el 0,0003 %, la prueba no debía seguir adelante. El riesgo medio de catástrofe que estiman los investigadores de seguridad de la IA es 100.000 veces mayor.
+nuclear_heading: No sigamos adelante con esto.
+nuclear_button: Únete

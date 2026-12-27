@@ -21,9 +21,6 @@ groups_button: Buscar grupos
 groups_help: ¿No encuentras un grupo? Crea uno en 3 minutos [aquí](/take-action/#start-group) y lleva esta causa a todo el mundo.
 photo_alt: Personas sentadas alrededor de una mesa
 photo_caption: AISYC Londres, primera reunión
-stand_heading: Qué defendemos
-stand_items:
-  - text: 'Actúa: en la sección [Recursos](/resources/) hay carteles y folletos para imprimir y repartir.'
 news_heading: Últimas noticias
 news_link: Ver todos los eventos
 news_empty: Próximamente habrá eventos
@@ -31,3 +28,7 @@ donate_heading: Donaciones
 donate_text: Aún no aceptamos donaciones. [Suscríbete a nuestra lista de correo](#mailing-list) y te avisaremos cuando sea posible.
 donate_often_label: Frecuencia
 donate_amount_label: Cantidad
+hero_button: Firmar la petición
+stand_note: 'Para saber más sobre nuestras ideas y entender los riesgos de la IA, visita la página de [Recursos](/resources/)'
+experts_subheading: '% de probabilidad de extinción humana a causa de la IA'
+nuclear_link: Descubre por qué nos preocupa

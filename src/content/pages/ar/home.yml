@@ -20,9 +20,6 @@ groups_button: ابحثوا
 groups_help: لم تجدوا مجموعة؟ أنشئوا واحدة خلال 3 دقائق [من هنا](/take-action/#start-group)، وانشروا هذه القضية في أنحاء العالم.
 photo_alt: أشخاص يجلسون حول طاولة
 photo_caption: AISYC لندن، الاجتماع الأول
-stand_heading: ما ندافع عنه
-stand_items:
-  - text: 'للتحرك: في صفحة [الموارد](/resources/) ملصقات ومنشورات يمكنكم طباعتها وتوزيعها.'
 news_heading: آخر الأخبار
 news_link: عرض كل الفعاليات
 news_empty: فعاليات قريبًا
@@ -30,3 +27,7 @@ donate_heading: التبرعات
 donate_text: لم نفتح باب التبرعات بعد. [اشتركوا في القائمة البريدية](#mailing-list) وسنخبركم عندما يصبح ذلك ممكنًا.
 donate_often_label: عدد المرات
 donate_amount_label: المبلغ
+hero_button: وقّعوا العريضة
+stand_note: 'لمعرفة المزيد عن قناعاتنا وفهم مخاطر الذكاء الاصطناعي، انتقلوا إلى صفحة [الموارد](/resources/)'
+experts_subheading: احتمال انقراض البشر بسبب الذكاء الاصطناعي (%)
+nuclear_link: اعرفوا سبب قلقنا

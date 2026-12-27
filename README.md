@@ -16,6 +16,7 @@ The code and content for [aisyc.org](https://aisyc.org). Edit the site in **Page
 | The manifesto PDF | Page text > Resources page and manifesto |
 | The petition PDF | Page text > Petition |
 | Words and photos on a page | Page text |
+| Our demands, expert figures, quotes and pie chart | Page text > Demands, experts and quotes |
 | WhatsApp link and QR code, contact email, social links | Settings |
 | A translation | Translations, then the language |
 
@@ -35,6 +36,7 @@ You can also publish from GitHub: **Actions > Publish drafts > Run workflow**.
 - **Bold** looks like this: `**bold**`.
 - **Events:** the homepage shows one big story and the next three newest entries. Tick **Main story** to choose the big one. Otherwise it's the newest. The sample boxes disappear once you add your first event.
 - **Local groups:** the map shows the exact place you enter, so use a public meeting place, never a home address. For a group outside the UK, fill in latitude and longitude.
+- **Experts:** the homepage and About us share one list. The bar is drawn from **Low value** and **High value**, so change those as well as **Figure as text**.
 - **Photos:** use JPG, PNG or WebP. They are compressed for you. iPhone HEIC photos need converting first.
 - **Email templates:** write `{rep}` where it should say MP. It turns into "Representative" for other countries.
 
@@ -47,6 +49,7 @@ The site is in English, Spanish, Chinese (simplified), Arabic, French and Portug
 - Photos, PDFs, donation amounts and Settings are shared by every language.
 - Events, local groups and downloads appear as you typed them. Only the dates and buttons around them are translated.
 - The emails to MPs stay in English, because MPs read them.
+- Each translated expert and quote is matched to the English one by name. If you change a name in English, change **Which expert** or **Which quote** in each language too, or that entry shows in English.
 - Keep words in curly brackets, such as `{place}`, exactly as they are. The site fills them in.
 
 ## See who filled in a form

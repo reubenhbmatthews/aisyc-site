@@ -20,9 +20,6 @@ groups_button: 查找小组
 groups_help: 找不到小组？只需 3 分钟，[在这里](/take-action/#start-group)创建一个，把这项事业传播到全世界。
 photo_alt: 几个人围坐在桌旁
 photo_caption: AISYC 伦敦小组，第一次聚会
-stand_heading: 我们的主张
-stand_items:
-  - text: 行动：[资源](/resources/)页面提供可打印和分发的海报与传单。
 news_heading: 最新消息
 news_link: 查看全部活动
 news_empty: 活动即将推出
@@ -30,3 +27,7 @@ donate_heading: 捐款
 donate_text: 目前尚未开放捐款。[订阅我们的邮件](#mailing-list)，开放后我们会通知你。
 donate_often_label: 捐款频率
 donate_amount_label: 捐款金额
+hero_button: 签署请愿书
+stand_note: '想进一步了解我们的理念和 AI 风险，请访问[资源](/resources/)页面'
+experts_subheading: AI 导致人类灭绝的概率（%）
+nuclear_link: 了解我们为何担忧

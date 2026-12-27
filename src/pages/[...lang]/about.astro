@@ -2,32 +2,158 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import PieChart from '../../components/PieChart.astro';
+import ExpertList from '../../components/ExpertList.astro';
 import { getPage, getUpload } from '../../lib/content';
-import { langOf, langPaths } from '../../lib/i18n';
-import { paragraphs, rich } from '../../lib/text';
+import { langOf, langPaths, localise } from '../../lib/i18n';
+import { paragraphs, rich, safeUrl } from '../../lib/text';
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 const t = await getPage('about', lang);
+// The demands, worries, chart, experts and quotes are shared with the homepage.
+const c = await getPage('case', lang);
 const photo = getUpload(t.photo);
+const slices = (c.chart_slices ?? []).filter((s: any) => !s.home_only);
+const quotes = (c.quotes ?? []).map((q: any) => ({ ...q, image: getUpload(q.photo), href: safeUrl(q.link) }));
 ---
 <Layout title={`${t.heading} | AI Safety Youth Coalition`}>
-  <PageHeader heading={t.heading} circleTop={300} />
-  <main id="content" class="main">
-    <div class="cols" style="--col: 460px; --gap: 64px">
-      <div class="stack" style="--gap: 32px">
-        <p class="intro" set:html={rich(t.intro, lang)} />
-        {paragraphs(t.text).map((p) => <p class="measure" set:html={rich(p, lang)} />)}
+  <PageHeader heading={t.heading} circleTop={300} circleTopPhone={166} />
+  <main id="content">
+    <div class="main story">
+      <div class="cols" style="--col: 460px; --gap: 64px">
+        <div class="stack" style="--gap: 26px">
+          <p class="intro" set:html={rich(t.intro, lang, true)} />
+          {paragraphs(t.text).map((p) => <p class="measure" set:html={rich(p, lang, true)} />)}
+        </div>
+        {photo ? (
+          <Image class="slot team" src={photo} alt={t.photo_alt || 'Team photo'} widths={[400, 700, 1000, 1300]} sizes="(max-width: 1040px) 92vw, 640px" quality={65} />
+        ) : (
+          <div class="slot team">{t.photo_alt}</div>
+        )}
       </div>
-      {photo ? (
-        <Image class="slot team" src={photo} alt={t.photo_alt || 'Team photo'} widths={[400, 700, 1000, 1300]} sizes="(max-width: 1040px) 92vw, 640px" quality={65} />
-      ) : (
-        <div class="slot team">{t.photo_alt}</div>
-      )}
+      <div class="closing">
+        <img src="/images/handprint.svg" width="400" height="400" alt="" />
+        <p set:html={rich(t.closing, lang, true)} />
+      </div>
     </div>
+
+    <section class="stand">
+      <div class="wrap stack" style="--gap: 44px">
+        <h2 class="h2 tight orange">{c.stand_heading}</h2>
+        {(c.demands ?? []).map((d: any) => (
+          <div class="cols" style="--gap: 12px 64px">
+            <h3 set:html={rich(d.heading, lang, true)} />
+            <p set:html={rich(d.text, lang, true)} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="worry">
+      <div class="wrap cols" style="--col: 480px; --gap: 72px">
+        <div class="stack" style="--gap: 26px">
+          <h2 class="h2">{c.worry_heading}</h2>
+          <ul class="stack" style="--gap: 26px">
+            {(c.worries ?? []).map((w: any) => <li set:html={rich(w.text, lang, true)} />)}
+          </ul>
+          {c.worry_box && <p class="box" set:html={rich(c.worry_box, lang, true)} />}
+        </div>
+        <figure>
+          <h3>{c.chart_heading}</h3>
+          <PieChart slices={slices} large />
+        </figure>
+      </div>
+    </section>
+
+    <section class="experts">
+      <div class="wrap stack" style="--gap: 36px">
+        <div class="stack" style="--gap: 12px">
+          <h2>{c.experts_heading}</h2>
+          <h3>{t.experts_subheading}</h3>
+          <p>{c.experts_note}</p>
+        </div>
+        <ExpertList experts={c.experts ?? []} large />
+      </div>
+    </section>
+
+    <section class="quotes">
+      <div class="wrap stack" style="--gap: 80px">
+        <div class="cols" style="--col: 420px; --gap: 48px 64px">
+          {quotes.filter((q: any) => q.image).map((q: any) => (
+            <figure class="stack" style="--gap: 22px">
+              <Image class="face" src={q.image} alt={q.photo_alt ?? ''} widths={[400, 560, 718]} sizes="(max-width: 940px) 92vw, 640px" quality={70} style={`object-position: center ${Number(q.photo_focus ?? 50)}%`} />
+              <blockquote>{q.href ? <a href={q.href} target="_blank" rel="noopener">{q.text}</a> : q.text}</blockquote>
+              <figcaption>{q.person}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {quotes.filter((q: any) => !q.image).map((q: any) => (
+          <figure class="big stack" style="--gap: 20px">
+            <blockquote>{q.href ? <a href={q.href} target="_blank" rel="noopener">{q.text}</a> : q.text}</blockquote>
+            <figcaption>{q.person}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="nuclear">
+      <div class="wrap stack" style="--gap: 56px">
+        <div class="cols" style="--col: 460px; --gap: 40px 72px; align-items: center">
+          <p class="why" set:html={rich(c.nuclear_text, lang, true)} />
+          <p class="number" aria-hidden="true"><bdi dir="ltr">{c.nuclear_number}</bdi></p>
+        </div>
+        <div class="end">
+          <p class="stop">{c.nuclear_heading}</p>
+          <a class="btn cream" href={localise('/find-a-group/', lang)}>{c.nuclear_button}</a>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>
 
 <style>
-  .intro { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.3; font-weight: 500; text-wrap: pretty; }
-  .team { aspect-ratio: 4 / 3; height: auto; }
+  .story { padding-bottom: 112px; }
+  .intro { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.32; font-weight: 500; text-wrap: pretty; }
+  .measure { text-wrap: pretty; }
+  .team { position: sticky; top: 32px; aspect-ratio: 4 / 3; height: auto; }
+  .closing { margin-top: 72px; display: flex; align-items: center; gap: clamp(20px, 4vw, 64px); flex-wrap: wrap; }
+  .closing img { width: clamp(120px, 16vw, 220px); height: auto; transform: rotate(-12deg); }
+  .closing p { flex: 1 1 520px; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(30px, 3.6vw, 56px); line-height: 1.12; text-wrap: balance; }
+  figure, blockquote { margin: 0; }
+
+  .stand { background: var(--red); color: var(--cream); }
+  .stand .wrap { padding-top: 80px; padding-bottom: 88px; }
+  .stand h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(28px, 2.8vw, 44px); line-height: 1.15; text-wrap: balance; }
+  .stand p { max-width: 50ch; font-size: 21px; line-height: 1.5; text-wrap: pretty; }
+
+  .worry { background: var(--cream); }
+  .worry .wrap { padding-top: 96px; padding-bottom: 104px; }
+  .worry h2 { margin-bottom: 12px; line-height: 1.08; }
+  .worry li { padding-top: 18px; border-top: 2px solid var(--ink); font-size: 22px; line-height: 1.45; text-wrap: pretty; }
+  .box { margin-top: 12px; padding: 24px 28px; background: var(--ink); color: var(--cream); font-size: 24px; line-height: 1.4; font-weight: 600; text-wrap: pretty; }
+  .worry figure { display: flex; flex-direction: column; gap: 28px; }
+  .worry figure h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(24px, 2.2vw, 34px); line-height: 1.15; text-wrap: balance; }
+
+  .experts { background: var(--ink); color: var(--cream); }
+  .experts .wrap { padding-top: 96px; padding-bottom: 104px; }
+  .experts h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(36px, 4.4vw, 68px); line-height: 1.04; color: var(--orange); }
+  .experts h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.3; }
+  .experts p { font-size: 16px; color: #bdb2a4; }
+
+  .quotes { background: var(--orange); }
+  .quotes .wrap { padding-top: 96px; padding-bottom: 104px; }
+  .face { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; }
+  .quotes blockquote { font-size: clamp(22px, 2vw, 28px); line-height: 1.35; font-weight: 600; text-wrap: pretty; }
+  .quotes figcaption { font-size: 18px; }
+  .big { max-width: 1100px; }
+  .big blockquote { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(30px, 3.8vw, 60px); line-height: 1.12; text-wrap: balance; }
+  .big figcaption { font-size: 20px; }
+
+  .nuclear { background: var(--red); color: var(--cream); }
+  .nuclear .wrap { padding-top: 104px; padding-bottom: 112px; }
+  .why { font-size: clamp(22px, 2vw, 28px); line-height: 1.45; text-wrap: pretty; }
+  .number { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(44px, 5.4vw, 84px); line-height: 0.95; color: var(--orange); white-space: nowrap; }
+  .end { display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center; justify-content: space-between; }
+  .stop { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(40px, 5.4vw, 88px); line-height: 1.02; }
+  .end .btn { padding: 0 32px; font-size: 22px; }
 </style>

@@ -101,6 +101,7 @@ content:
         operations: false
         fields:
           - { name: hero_heading, label: Main heading, type: text }
+          - { name: hero_button, label: Petition button, type: string }
           - { name: intro, label: Introduction, type: text }
           - { name: join_heading, label: 'Join: heading', type: string }
           - { name: whatsapp_button, label: 'Join: WhatsApp button', type: string }
@@ -118,14 +119,9 @@ content:
           - { name: photo, label: Photo, type: image, options: { media: images } }
           - { name: photo_alt, label: What the photo shows, type: string }
           - { name: photo_caption, label: Photo caption, type: string }
-          - { name: stand_heading, label: 'What we stand for: heading', type: string }
-          - name: stand_items
-            label: What we stand for
-            type: object
-            list: { collapsible: { collapsed: true, summary: '{fields.heading}' } }
-            fields:
-              - { name: heading, label: Heading, type: text }
-              - { name: text, label: Text, type: text }
+          - { name: stand_note, label: 'What we stand for: line about Resources', type: text }
+          - { name: experts_subheading, label: 'Experts: line under the heading', type: string }
+          - { name: nuclear_link, label: 'Nuclear test: link to About us', type: string }
           - { name: news_heading, label: 'News: heading', type: string }
           - { name: news_link, label: 'News: link', type: string }
           - { name: news_empty, label: 'News: heading when there are no events', type: string }
@@ -134,6 +130,74 @@ content:
           - { name: donate_often_label, label: 'Donations: how often label', type: string }
           - { name: donate_amount_label, label: 'Donations: how much label', type: string }
           - { name: donate_amounts, label: 'Donations: amounts in £', type: number, list: true }
+
+      - name: page_case
+        label: Demands, experts and quotes
+        type: file
+        path: src/content/pages/case.yml
+        format: yaml
+        operations: false
+        fields:
+          - {name: stand_heading, label: 'What we stand for: heading', type: string, description: Everything here shows on both the homepage and About us.}
+          - name: demands
+            label: Our demands
+            type: object
+            list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+            fields:
+              - {name: heading, label: Headline, type: string, required: true}
+              - {name: text, label: Sentence, type: text, description: Put two stars on each side of words to make them **bold**.}
+          - {name: worry_heading, label: 'Why we are worried: heading', type: string}
+          - name: worries
+            label: Why we are worried
+            type: object
+            list: {collapsible: {collapsed: true, summary: '{fields.text}'}}
+            fields:
+              - {name: text, label: Point, type: text, required: true}
+          - {name: worry_box, label: Text in the black box, type: text}
+          - {name: chart_heading, label: 'Pie chart: heading', type: string}
+          - name: chart_slices
+            label: 'Pie chart: slices'
+            type: object
+            list: {collapsible: {collapsed: true, summary: '{fields.value}% {fields.label}'}}
+            fields:
+              - {name: value, label: Percent, type: number, required: true, options: {min: 0, max: 100}, description: 'The pie is drawn from these. If they add up to less than 100, the rest stays empty.'}
+              - {name: label, label: Label, type: string, required: true}
+              - {name: label_home, label: Shorter label for the homepage, type: string, description: Optional.}
+              - {name: colour, label: Colour, type: string, description: 'A colour code, like #C9302A.', pattern: {regex: '^#[0-9a-fA-F]{6}$', message: 'Use a # and six letters or numbers, like #C9302A'}}
+              - {name: home_only, label: Only show on the homepage, type: boolean, default: false}
+          - {name: chart_source_label, label: 'Pie chart: word before the source', type: string}
+          - {name: chart_source_name, label: 'Pie chart: source name', type: string}
+          - {name: chart_source_link, label: 'Pie chart: source link', type: string, pattern: {regex: ^(https://.*)?$, message: The link must start with https://}}
+          - {name: experts_heading, label: 'Experts: heading', type: string}
+          - {name: experts_note, label: 'Experts: how to read the bars', type: text}
+          - name: experts
+            label: Experts
+            type: object
+            list: {collapsible: {collapsed: true, summary: '{fields.name}: {fields.figure}'}}
+            fields:
+              - {name: name, label: Name, type: string, required: true, description: 'If you change this, change "Which expert" in each translation too.'}
+              - {name: role, label: Role, type: string}
+              - {name: figure, label: Figure as text, type: string, required: true, description: 'What people read, like 10–25% or >80%.'}
+              - {name: low, label: Low value, type: number, required: true, options: {min: 0, max: 100}, description: The solid bar goes from 0 to here. Use the exact figure if there is only one.}
+              - {name: high, label: High value, type: number, options: {min: 0, max: 100}, description: The striped bar goes from the low value to here. Leave empty if there is only one figure.}
+              - {name: link, label: Source link, type: string, pattern: {regex: ^(https://.*)?$, message: The link must start with https://}}
+              - {name: comparison, label: Comparison row, type: boolean, default: false, description: For things like Russian roulette. Shows a cream bar.}
+          - name: quotes
+            label: Quotes
+            type: object
+            list: {collapsible: {collapsed: true, summary: '{fields.person}'}}
+            fields:
+              - {name: text, label: Quote, type: text, required: true, description: Include the quotation marks.}
+              - {name: person, label: Person and job, type: string, required: true, description: 'If you change this, change "Which quote" in each translation too.'}
+              - {name: link, label: Source link, type: string, pattern: {regex: ^(https://.*)?$, message: The link must start with https://}}
+              - {name: photo, label: Photo, type: image, options: {media: images}, description: A quote without a photo is shown in large letters.}
+              - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: photo_focus, label: Photo position, type: number, options: {min: 0, max: 100}, description: 'Which part to keep when the photo is cropped. 0 is the top, 100 is the bottom.'}
+          - {name: nuclear_number, label: 'Nuclear test: big number', type: string}
+          - {name: nuclear_text, label: 'Nuclear test: text', type: text}
+          - {name: nuclear_heading, label: 'Nuclear test: heading', type: string}
+          - {name: nuclear_button, label: 'Nuclear test: button', type: string}
+          - {name: nuclear_photo, label: 'Nuclear test: photo behind the text', type: image, options: {media: images}, description: Homepage only.}
 
       - name: page_find
         label: Find a local group
@@ -229,7 +293,9 @@ content:
         fields:
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Introduction, type: text }
-          - { name: text, label: Text, type: text, description: Leave an empty line between paragraphs. }
+          - { name: text, label: Our story, type: text, description: 'Leave an empty line between paragraphs. Links look like this: [Resources](/resources/)' }
+          - { name: closing, label: Large text by the handprint, type: text }
+          - { name: experts_subheading, label: 'Experts: line under the heading', type: string }
           - { name: photo, label: Team photo, type: image, options: { media: images } }
           - { name: photo_alt, label: What the photo shows, type: string }
 
@@ -375,6 +441,7 @@ content:
             operations: false
             fields:
               - {name: hero_heading, label: Main heading, type: text}
+              - {name: hero_button, label: Petition button, type: string}
               - {name: intro, label: Introduction, type: text}
               - {name: join_heading, label: 'Join: heading', type: string}
               - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
@@ -391,14 +458,9 @@ content:
               - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
               - {name: photo_alt, label: What the photo shows, type: string}
               - {name: photo_caption, label: Photo caption, type: string}
-              - {name: stand_heading, label: 'What we stand for: heading', type: string}
-              - name: stand_items
-                label: What we stand for
-                type: object
-                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
-                fields:
-                  - {name: heading, label: Heading, type: text}
-                  - {name: text, label: Text, type: text}
+              - {name: stand_note, label: 'What we stand for: line about Resources', type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
+              - {name: nuclear_link, label: 'Nuclear test: link to About us', type: string}
               - {name: news_heading, label: 'News: heading', type: string}
               - {name: news_link, label: 'News: link', type: string}
               - {name: news_empty, label: 'News: heading when there are no events', type: string}
@@ -406,6 +468,62 @@ content:
               - {name: donate_text, label: 'Donations: text', type: text}
               - {name: donate_often_label, label: 'Donations: how often label', type: string}
               - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: es_page_case
+            label: Demands, experts and quotes
+            type: file
+            path: src/content/pages/es/case.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: stand_heading, label: 'What we stand for: heading', type: string, description: Everything here shows on both the homepage and About us.}
+              - name: demands
+                label: Our demands
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Headline, type: string}
+                  - {name: text, label: Sentence, type: text, description: Put two stars on each side of words to make them **bold**.}
+              - {name: worry_heading, label: 'Why we are worried: heading', type: string}
+              - name: worries
+                label: Why we are worried
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.text}'}}
+                fields:
+                  - {name: text, label: Point, type: text}
+              - {name: worry_box, label: Text in the black box, type: text}
+              - {name: chart_heading, label: 'Pie chart: heading', type: string}
+              - name: chart_slices
+                label: 'Pie chart: slices'
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which slice, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: label, label: Label, type: string}
+                  - {name: label_home, label: Shorter label for the homepage, type: string, description: Optional.}
+              - {name: chart_source_label, label: 'Pie chart: word before the source', type: string}
+              - {name: experts_heading, label: 'Experts: heading', type: string}
+              - {name: experts_note, label: 'Experts: how to read the bars', type: text}
+              - name: experts
+                label: Experts
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which expert, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: name, label: Name, type: string}
+                  - {name: role, label: Role, type: string}
+              - name: quotes
+                label: Quotes
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which quote, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: text, label: Quote, type: text, description: Include the quotation marks.}
+                  - {name: person, label: Person and job, type: string}
+                  - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: nuclear_number, label: 'Nuclear test: big number', type: string}
+              - {name: nuclear_text, label: 'Nuclear test: text', type: text}
+              - {name: nuclear_heading, label: 'Nuclear test: heading', type: string}
+              - {name: nuclear_button, label: 'Nuclear test: button', type: string}
           - name: es_page_find
             label: Find a local group
             type: file
@@ -492,7 +610,9 @@ content:
             fields:
               - {name: heading, label: Heading, type: string}
               - {name: intro, label: Introduction, type: text}
-              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: text, label: Our story, type: text, description: 'Leave an empty line between paragraphs. Links look like this: [Resources](/resources/)'}
+              - {name: closing, label: Large text by the handprint, type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
               - {name: photo_alt, label: What the photo shows, type: string}
           - name: es_page_donate
             label: Donate
@@ -629,6 +749,7 @@ content:
             operations: false
             fields:
               - {name: hero_heading, label: Main heading, type: text}
+              - {name: hero_button, label: Petition button, type: string}
               - {name: intro, label: Introduction, type: text}
               - {name: join_heading, label: 'Join: heading', type: string}
               - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
@@ -645,14 +766,9 @@ content:
               - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
               - {name: photo_alt, label: What the photo shows, type: string}
               - {name: photo_caption, label: Photo caption, type: string}
-              - {name: stand_heading, label: 'What we stand for: heading', type: string}
-              - name: stand_items
-                label: What we stand for
-                type: object
-                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
-                fields:
-                  - {name: heading, label: Heading, type: text}
-                  - {name: text, label: Text, type: text}
+              - {name: stand_note, label: 'What we stand for: line about Resources', type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
+              - {name: nuclear_link, label: 'Nuclear test: link to About us', type: string}
               - {name: news_heading, label: 'News: heading', type: string}
               - {name: news_link, label: 'News: link', type: string}
               - {name: news_empty, label: 'News: heading when there are no events', type: string}
@@ -660,6 +776,62 @@ content:
               - {name: donate_text, label: 'Donations: text', type: text}
               - {name: donate_often_label, label: 'Donations: how often label', type: string}
               - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: zh_page_case
+            label: Demands, experts and quotes
+            type: file
+            path: src/content/pages/zh/case.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: stand_heading, label: 'What we stand for: heading', type: string, description: Everything here shows on both the homepage and About us.}
+              - name: demands
+                label: Our demands
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Headline, type: string}
+                  - {name: text, label: Sentence, type: text, description: Put two stars on each side of words to make them **bold**.}
+              - {name: worry_heading, label: 'Why we are worried: heading', type: string}
+              - name: worries
+                label: Why we are worried
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.text}'}}
+                fields:
+                  - {name: text, label: Point, type: text}
+              - {name: worry_box, label: Text in the black box, type: text}
+              - {name: chart_heading, label: 'Pie chart: heading', type: string}
+              - name: chart_slices
+                label: 'Pie chart: slices'
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which slice, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: label, label: Label, type: string}
+                  - {name: label_home, label: Shorter label for the homepage, type: string, description: Optional.}
+              - {name: chart_source_label, label: 'Pie chart: word before the source', type: string}
+              - {name: experts_heading, label: 'Experts: heading', type: string}
+              - {name: experts_note, label: 'Experts: how to read the bars', type: text}
+              - name: experts
+                label: Experts
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which expert, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: name, label: Name, type: string}
+                  - {name: role, label: Role, type: string}
+              - name: quotes
+                label: Quotes
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which quote, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: text, label: Quote, type: text, description: Include the quotation marks.}
+                  - {name: person, label: Person and job, type: string}
+                  - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: nuclear_number, label: 'Nuclear test: big number', type: string}
+              - {name: nuclear_text, label: 'Nuclear test: text', type: text}
+              - {name: nuclear_heading, label: 'Nuclear test: heading', type: string}
+              - {name: nuclear_button, label: 'Nuclear test: button', type: string}
           - name: zh_page_find
             label: Find a local group
             type: file
@@ -746,7 +918,9 @@ content:
             fields:
               - {name: heading, label: Heading, type: string}
               - {name: intro, label: Introduction, type: text}
-              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: text, label: Our story, type: text, description: 'Leave an empty line between paragraphs. Links look like this: [Resources](/resources/)'}
+              - {name: closing, label: Large text by the handprint, type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
               - {name: photo_alt, label: What the photo shows, type: string}
           - name: zh_page_donate
             label: Donate
@@ -883,6 +1057,7 @@ content:
             operations: false
             fields:
               - {name: hero_heading, label: Main heading, type: text}
+              - {name: hero_button, label: Petition button, type: string}
               - {name: intro, label: Introduction, type: text}
               - {name: join_heading, label: 'Join: heading', type: string}
               - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
@@ -899,14 +1074,9 @@ content:
               - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
               - {name: photo_alt, label: What the photo shows, type: string}
               - {name: photo_caption, label: Photo caption, type: string}
-              - {name: stand_heading, label: 'What we stand for: heading', type: string}
-              - name: stand_items
-                label: What we stand for
-                type: object
-                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
-                fields:
-                  - {name: heading, label: Heading, type: text}
-                  - {name: text, label: Text, type: text}
+              - {name: stand_note, label: 'What we stand for: line about Resources', type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
+              - {name: nuclear_link, label: 'Nuclear test: link to About us', type: string}
               - {name: news_heading, label: 'News: heading', type: string}
               - {name: news_link, label: 'News: link', type: string}
               - {name: news_empty, label: 'News: heading when there are no events', type: string}
@@ -914,6 +1084,62 @@ content:
               - {name: donate_text, label: 'Donations: text', type: text}
               - {name: donate_often_label, label: 'Donations: how often label', type: string}
               - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: ar_page_case
+            label: Demands, experts and quotes
+            type: file
+            path: src/content/pages/ar/case.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: stand_heading, label: 'What we stand for: heading', type: string, description: Everything here shows on both the homepage and About us.}
+              - name: demands
+                label: Our demands
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Headline, type: string}
+                  - {name: text, label: Sentence, type: text, description: Put two stars on each side of words to make them **bold**.}
+              - {name: worry_heading, label: 'Why we are worried: heading', type: string}
+              - name: worries
+                label: Why we are worried
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.text}'}}
+                fields:
+                  - {name: text, label: Point, type: text}
+              - {name: worry_box, label: Text in the black box, type: text}
+              - {name: chart_heading, label: 'Pie chart: heading', type: string}
+              - name: chart_slices
+                label: 'Pie chart: slices'
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which slice, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: label, label: Label, type: string}
+                  - {name: label_home, label: Shorter label for the homepage, type: string, description: Optional.}
+              - {name: chart_source_label, label: 'Pie chart: word before the source', type: string}
+              - {name: experts_heading, label: 'Experts: heading', type: string}
+              - {name: experts_note, label: 'Experts: how to read the bars', type: text}
+              - name: experts
+                label: Experts
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which expert, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: name, label: Name, type: string}
+                  - {name: role, label: Role, type: string}
+              - name: quotes
+                label: Quotes
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which quote, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: text, label: Quote, type: text, description: Include the quotation marks.}
+                  - {name: person, label: Person and job, type: string}
+                  - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: nuclear_number, label: 'Nuclear test: big number', type: string}
+              - {name: nuclear_text, label: 'Nuclear test: text', type: text}
+              - {name: nuclear_heading, label: 'Nuclear test: heading', type: string}
+              - {name: nuclear_button, label: 'Nuclear test: button', type: string}
           - name: ar_page_find
             label: Find a local group
             type: file
@@ -1000,7 +1226,9 @@ content:
             fields:
               - {name: heading, label: Heading, type: string}
               - {name: intro, label: Introduction, type: text}
-              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: text, label: Our story, type: text, description: 'Leave an empty line between paragraphs. Links look like this: [Resources](/resources/)'}
+              - {name: closing, label: Large text by the handprint, type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
               - {name: photo_alt, label: What the photo shows, type: string}
           - name: ar_page_donate
             label: Donate
@@ -1137,6 +1365,7 @@ content:
             operations: false
             fields:
               - {name: hero_heading, label: Main heading, type: text}
+              - {name: hero_button, label: Petition button, type: string}
               - {name: intro, label: Introduction, type: text}
               - {name: join_heading, label: 'Join: heading', type: string}
               - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
@@ -1153,14 +1382,9 @@ content:
               - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
               - {name: photo_alt, label: What the photo shows, type: string}
               - {name: photo_caption, label: Photo caption, type: string}
-              - {name: stand_heading, label: 'What we stand for: heading', type: string}
-              - name: stand_items
-                label: What we stand for
-                type: object
-                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
-                fields:
-                  - {name: heading, label: Heading, type: text}
-                  - {name: text, label: Text, type: text}
+              - {name: stand_note, label: 'What we stand for: line about Resources', type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
+              - {name: nuclear_link, label: 'Nuclear test: link to About us', type: string}
               - {name: news_heading, label: 'News: heading', type: string}
               - {name: news_link, label: 'News: link', type: string}
               - {name: news_empty, label: 'News: heading when there are no events', type: string}
@@ -1168,6 +1392,62 @@ content:
               - {name: donate_text, label: 'Donations: text', type: text}
               - {name: donate_often_label, label: 'Donations: how often label', type: string}
               - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: fr_page_case
+            label: Demands, experts and quotes
+            type: file
+            path: src/content/pages/fr/case.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: stand_heading, label: 'What we stand for: heading', type: string, description: Everything here shows on both the homepage and About us.}
+              - name: demands
+                label: Our demands
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Headline, type: string}
+                  - {name: text, label: Sentence, type: text, description: Put two stars on each side of words to make them **bold**.}
+              - {name: worry_heading, label: 'Why we are worried: heading', type: string}
+              - name: worries
+                label: Why we are worried
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.text}'}}
+                fields:
+                  - {name: text, label: Point, type: text}
+              - {name: worry_box, label: Text in the black box, type: text}
+              - {name: chart_heading, label: 'Pie chart: heading', type: string}
+              - name: chart_slices
+                label: 'Pie chart: slices'
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which slice, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: label, label: Label, type: string}
+                  - {name: label_home, label: Shorter label for the homepage, type: string, description: Optional.}
+              - {name: chart_source_label, label: 'Pie chart: word before the source', type: string}
+              - {name: experts_heading, label: 'Experts: heading', type: string}
+              - {name: experts_note, label: 'Experts: how to read the bars', type: text}
+              - name: experts
+                label: Experts
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which expert, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: name, label: Name, type: string}
+                  - {name: role, label: Role, type: string}
+              - name: quotes
+                label: Quotes
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which quote, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: text, label: Quote, type: text, description: Include the quotation marks.}
+                  - {name: person, label: Person and job, type: string}
+                  - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: nuclear_number, label: 'Nuclear test: big number', type: string}
+              - {name: nuclear_text, label: 'Nuclear test: text', type: text}
+              - {name: nuclear_heading, label: 'Nuclear test: heading', type: string}
+              - {name: nuclear_button, label: 'Nuclear test: button', type: string}
           - name: fr_page_find
             label: Find a local group
             type: file
@@ -1254,7 +1534,9 @@ content:
             fields:
               - {name: heading, label: Heading, type: string}
               - {name: intro, label: Introduction, type: text}
-              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: text, label: Our story, type: text, description: 'Leave an empty line between paragraphs. Links look like this: [Resources](/resources/)'}
+              - {name: closing, label: Large text by the handprint, type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
               - {name: photo_alt, label: What the photo shows, type: string}
           - name: fr_page_donate
             label: Donate
@@ -1391,6 +1673,7 @@ content:
             operations: false
             fields:
               - {name: hero_heading, label: Main heading, type: text}
+              - {name: hero_button, label: Petition button, type: string}
               - {name: intro, label: Introduction, type: text}
               - {name: join_heading, label: 'Join: heading', type: string}
               - {name: whatsapp_button, label: 'Join: WhatsApp button', type: string}
@@ -1407,14 +1690,9 @@ content:
               - {name: groups_help, label: 'Local group: text below', type: text, description: 'Links look like this: [here](/take-action/)'}
               - {name: photo_alt, label: What the photo shows, type: string}
               - {name: photo_caption, label: Photo caption, type: string}
-              - {name: stand_heading, label: 'What we stand for: heading', type: string}
-              - name: stand_items
-                label: What we stand for
-                type: object
-                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
-                fields:
-                  - {name: heading, label: Heading, type: text}
-                  - {name: text, label: Text, type: text}
+              - {name: stand_note, label: 'What we stand for: line about Resources', type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
+              - {name: nuclear_link, label: 'Nuclear test: link to About us', type: string}
               - {name: news_heading, label: 'News: heading', type: string}
               - {name: news_link, label: 'News: link', type: string}
               - {name: news_empty, label: 'News: heading when there are no events', type: string}
@@ -1422,6 +1700,62 @@ content:
               - {name: donate_text, label: 'Donations: text', type: text}
               - {name: donate_often_label, label: 'Donations: how often label', type: string}
               - {name: donate_amount_label, label: 'Donations: how much label', type: string}
+          - name: pt_page_case
+            label: Demands, experts and quotes
+            type: file
+            path: src/content/pages/pt/case.yml
+            format: yaml
+            operations: false
+            fields:
+              - {name: stand_heading, label: 'What we stand for: heading', type: string, description: Everything here shows on both the homepage and About us.}
+              - name: demands
+                label: Our demands
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.heading}'}}
+                fields:
+                  - {name: heading, label: Headline, type: string}
+                  - {name: text, label: Sentence, type: text, description: Put two stars on each side of words to make them **bold**.}
+              - {name: worry_heading, label: 'Why we are worried: heading', type: string}
+              - name: worries
+                label: Why we are worried
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.text}'}}
+                fields:
+                  - {name: text, label: Point, type: text}
+              - {name: worry_box, label: Text in the black box, type: text}
+              - {name: chart_heading, label: 'Pie chart: heading', type: string}
+              - name: chart_slices
+                label: 'Pie chart: slices'
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which slice, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: label, label: Label, type: string}
+                  - {name: label_home, label: Shorter label for the homepage, type: string, description: Optional.}
+              - {name: chart_source_label, label: 'Pie chart: word before the source', type: string}
+              - {name: experts_heading, label: 'Experts: heading', type: string}
+              - {name: experts_note, label: 'Experts: how to read the bars', type: text}
+              - name: experts
+                label: Experts
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which expert, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: name, label: Name, type: string}
+                  - {name: role, label: Role, type: string}
+              - name: quotes
+                label: Quotes
+                type: object
+                list: {collapsible: {collapsed: true, summary: '{fields.en}'}}
+                fields:
+                  - {name: en, label: Which quote, type: string, description: 'The exact English wording, so the translation goes with the right one.'}
+                  - {name: text, label: Quote, type: text, description: Include the quotation marks.}
+                  - {name: person, label: Person and job, type: string}
+                  - {name: photo_alt, label: What the photo shows, type: string}
+              - {name: nuclear_number, label: 'Nuclear test: big number', type: string}
+              - {name: nuclear_text, label: 'Nuclear test: text', type: text}
+              - {name: nuclear_heading, label: 'Nuclear test: heading', type: string}
+              - {name: nuclear_button, label: 'Nuclear test: button', type: string}
           - name: pt_page_find
             label: Find a local group
             type: file
@@ -1508,7 +1842,9 @@ content:
             fields:
               - {name: heading, label: Heading, type: string}
               - {name: intro, label: Introduction, type: text}
-              - {name: text, label: Text, type: text, description: Leave an empty line between paragraphs.}
+              - {name: text, label: Our story, type: text, description: 'Leave an empty line between paragraphs. Links look like this: [Resources](/resources/)'}
+              - {name: closing, label: Large text by the handprint, type: text}
+              - {name: experts_subheading, label: 'Experts: line under the heading', type: string}
               - {name: photo_alt, label: What the photo shows, type: string}
           - name: pt_page_donate
             label: Donate
