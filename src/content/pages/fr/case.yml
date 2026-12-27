@@ -51,8 +51,8 @@ experts:
     role: Scientifique vivant le plus cité, autre « parrain de l’IA »
   - en: Elon Musk
     role: PDG de xAI
-  - en: Median value for machine learning researchers
-    name: Médiane des chercheurs en apprentissage automatique
+  - en: Mean value for machine learning researchers
+    name: Moyenne des chercheurs en apprentissage automatique
   - en: Russian roulette
     name: Roulette russe
     role: Risque de décès, à titre de comparaison

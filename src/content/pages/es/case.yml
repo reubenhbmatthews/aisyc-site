@@ -51,8 +51,8 @@ experts:
     role: El científico vivo más citado, otro «padrino de la IA»
   - en: Elon Musk
     role: Director ejecutivo de xAI
-  - en: Median value for machine learning researchers
-    name: Valor mediano entre investigadores de aprendizaje automático
+  - en: Mean value for machine learning researchers
+    name: Valor medio entre investigadores de aprendizaje automático
   - en: Russian roulette
     name: Ruleta rusa
     role: Probabilidad de muerte, a modo de comparación

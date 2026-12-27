@@ -114,7 +114,7 @@ experts:
     high: 20
     link: https://www.youtube.com/watch?v=akXMYvKjUxM
     comparison: false
-  - name: Median value for machine learning researchers
+  - name: Mean value for machine learning researchers
     role: ''
     figure: 9–19.4%
     low: 9

@@ -51,8 +51,8 @@ experts:
     role: 被引用次数最多的在世科学家，另一位“AI 教父”
   - en: Elon Musk
     role: xAI CEO
-  - en: Median value for machine learning researchers
-    name: 机器学习研究人员的中位数
+  - en: Mean value for machine learning researchers
+    name: 机器学习研究人员的平均值
   - en: Russian roulette
     name: 俄罗斯轮盘赌
     role: 死亡概率，供对比

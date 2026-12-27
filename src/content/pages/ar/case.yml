@@ -51,8 +51,8 @@ experts:
     role: أكثر العلماء الأحياء استشهادًا بأعماله، و«عرّاب» آخر للذكاء الاصطناعي
   - en: Elon Musk
     role: الرئيس التنفيذي لشركة xAI
-  - en: Median value for machine learning researchers
-    name: وسيط تقديرات باحثي التعلم الآلي
+  - en: Mean value for machine learning researchers
+    name: متوسط تقديرات باحثي التعلم الآلي
   - en: Russian roulette
     name: الروليت الروسية
     role: احتمال الوفاة، للمقارنة
