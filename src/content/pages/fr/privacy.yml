@@ -10,7 +10,7 @@ sections:
     text: 'Nous utilisons tes données uniquement pour la raison pour laquelle tu nous les as données : t’envoyer des nouvelles, compter ta signature, organiser des événements ou t’aider à créer un groupe. Nous le faisons parce que tu as donné ton accord en envoyant le formulaire. Tu peux changer d’avis à tout moment en nous écrivant par e-mail.'
   - heading: Qui peut les voir
     text: |-
-      Seules [qui, par ex. nos deux personnes organisatrices principales] peuvent voir tes données. Netlify, qui héberge notre site, les stocke pour nous. Nous ne les vendons jamais et ne les rendons jamais publiques.
+      Seules [qui, par ex. nos deux personnes organisatrices principales] peuvent voir tes données. Netlify, qui héberge notre site, les stocke pour nous. Nous ne les vendons jamais et ne les rendons jamais publiques. Notre liste de diffusion est gérée par beehiiv, qui stocke ton adresse e-mail si tu t’inscris.
 
       Certaines parties du site utilisent d’autres services qui peuvent voir ton adresse IP : Google (polices), OpenStreetMap (la carte) et postcodes.io (la ville ou le code postal que tu cherches). Si tu rejoins notre groupe WhatsApp, les autres membres peuvent voir ton numéro de téléphone.
   - heading: Combien de temps nous les gardons

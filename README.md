@@ -17,7 +17,7 @@ The code and content for [aisyc.org](https://aisyc.org). Edit the site in **Page
 | The petition PDF | Page text > Petition |
 | Words and photos on a page | Page text |
 | Our demands, expert figures, quotes and pie chart | Page text > Demands, experts and quotes |
-| WhatsApp link and QR code, contact email, social links | Settings |
+| WhatsApp link and QR code, mailing list link, contact email, social links | Settings |
 | A translation | Translations, then the language |
 
 Your changes show on the preview site after a minute or two: `https://drafts--aisyc-site.netlify.app`
@@ -54,7 +54,7 @@ The site is in English, Spanish, Chinese (simplified), Arabic, French and Portug
 
 ## See who filled in a form
 
-In Netlify, open the site and go to **Forms**. There are up to four: `mailing-list`, `petition`, `start-a-group` and `event-signup`. The event one appears after you publish your first upcoming event. To get an email for each entry, set up form notifications there.
+In Netlify, open the site and go to **Forms**. There are up to three: `petition`, `start-a-group` and `event-signup`. The event one appears after you publish your first upcoming event. To get an email for each entry, set up form notifications there.
 
 ## First-time setup
 

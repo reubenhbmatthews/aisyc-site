@@ -4,7 +4,6 @@ import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import GroupFinder from '../../components/GroupFinder.astro';
 import GroupPhoto from '../../components/GroupPhoto.astro';
-import NetlifyForm from '../../components/NetlifyForm.astro';
 import PieChart from '../../components/PieChart.astro';
 import ExpertList from '../../components/ExpertList.astro';
 import { dateParts, getEvents, getPage, getSettings, getUi, getUpload } from '../../lib/content';
@@ -21,6 +20,8 @@ const { form_note } = await getPage('privacy', lang);
 const settings = await getSettings();
 const waLink = safeUrl(settings.whatsapp_link);
 const qr = getUpload(settings.whatsapp_qr);
+// The mailing list lives on another site. Links to #mailing-list in the text go straight there too.
+const mailing = safeUrl(settings.mailing_link) || '#mailing-list';
 const slices = (c.chart_slices ?? []).map((s: any) => ({ ...s, label: s.label_home || s.label }));
 const quotes = (c.quotes ?? []).map((q: any) => ({ ...q, image: getUpload(q.photo), href: safeUrl(q.link) }));
 const bomb = getUpload(c.nuclear_photo);
@@ -54,12 +55,6 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
         <div class="stack" style="--gap: 12px">
           <h2 class="h2 tight orange fight">{t.join_heading}</h2>
           <a class="btn cream wa" href={waLink} target="_blank" rel="noopener" data-wa>{t.whatsapp_button}</a>
-          <NetlifyForm name="mailing-list" success={t.mailing_success} class="mailing" privacy={false}>
-            <div class="row">
-              <input class="input" type="email" name="email" required aria-label={ui.label_email} autocomplete="email" placeholder="you@example.com" />
-              <button type="submit" class="btn orange">{t.mailing_button}</button>
-            </div>
-          </NetlifyForm>
           <div class="act">
             <a class="btn red" href={localise('/take-action/', lang)}>{t.action_button}</a>
             <div>
@@ -67,6 +62,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
               <p set:html={rich(t.action_text, lang)} />
             </div>
           </div>
+          <a class="btn orange mailing" href={mailing} target="_blank" rel="noopener">{t.mailing_button}</a>
           <p class="privacy" set:html={rich(form_note, lang)} />
         </div>
       </div>
@@ -228,7 +224,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
       <div class="give">
         <div class="stack" style="--gap: 12px; text-align: center">
           <h2 class="h2">{t.donate_heading}</h2>
-          <p class="closed" set:html={rich(t.donate_text, lang)} />
+          <p class="closed" set:html={rich(String(t.donate_text ?? '').replaceAll('(#mailing-list)', `(${mailing})`), lang, true)} />
         </div>
         <fieldset>
           <legend>{t.donate_often_label}</legend>
@@ -244,7 +240,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
           </div>
         </fieldset>
         <!-- Payments aren't open yet, so this goes to the mailing list. -->
-        <a class="btn orange" href="#mailing-list" data-give data-month={ui.give_month} data-once={ui.give_once}>{ui.give_month.replace('{amount}', lang === 'ar' ? `\u2066£${chosen}\u2069` : `£${chosen}`)}</a>
+        <a class="btn orange" href={mailing} target="_blank" rel="noopener" data-give data-month={ui.give_month} data-once={ui.give_once}>{ui.give_month.replace('{amount}', lang === 'ar' ? `\u2066£${chosen}\u2069` : `£${chosen}`)}</a>
       </div>
     </section>
   </main>
@@ -293,9 +289,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
   .lede { max-width: 32ch; font-size: 40px; line-height: 1.25; font-weight: 500; text-wrap: balance; }
   .fight { margin-bottom: 8px; }
   .wa { font-size: 25px; }
-  .mailing { --gap: 8px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .row .input { flex: 1 1 260px; }
+  .mailing { margin-top: 8px; }
   .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
   .act .btn { flex: 1 1 240px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.5; }
   .act > div { flex: 1 1 200px; }
@@ -386,7 +380,7 @@ const chosen = amounts.includes(10) ? 10 : amounts[0];
     h1 { font-size: 7.4vw; }
     .hero img { flex: 0 1 29vw; margin-inline-end: 5vw; }
     .lede { font-size: 24px; }
-    .wa, .mailing .btn, .give .btn, .end .btn { font-size: 20px; padding: 0 16px; }
+    .wa, .mailing, .give .btn, .end .btn { font-size: 20px; padding: 0 16px; }
     .pet { min-height: 48px; margin-top: 16px; padding: 0 16px; font-size: 17px; }
   }
 </style>

@@ -10,7 +10,7 @@ sections:
     text: 'Usamos os seus dados apenas para o motivo pelo qual você os forneceu: enviar novidades, contar a sua assinatura, organizar eventos ou ajudar você a criar um grupo. Fazemos isso porque você concordou ao enviar o formulário. Você pode mudar de ideia a qualquer momento, enviando um e-mail para nós.'
   - heading: Quem pode ver
     text: |-
-      Apenas [quem, por ex. as duas pessoas que lideram a organização] pode ver os seus dados. A Netlify, que hospeda o nosso site, armazena os dados para nós. Nunca vendemos nem divulgamos os seus dados.
+      Apenas [quem, por ex. as duas pessoas que lideram a organização] pode ver os seus dados. A Netlify, que hospeda o nosso site, armazena os dados para nós. Nunca vendemos nem divulgamos os seus dados. Nossa lista de e-mails é gerida pelo beehiiv, que armazena o seu e-mail se você se inscrever.
 
       Algumas partes do site usam outros serviços, que podem ver o seu endereço IP: Google (fontes), OpenStreetMap (o mapa) e postcodes.io (a cidade ou o código postal que você busca). Se você entrar no nosso grupo do WhatsApp, os outros membros poderão ver o seu número de telefone.
   - heading: Por quanto tempo guardamos

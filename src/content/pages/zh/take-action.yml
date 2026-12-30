@@ -2,6 +2,7 @@ heading: 采取行动
 email_heading: 给你的议员写信
 country_label: 你所在的国家
 uk_help: 请在此网站查找你所在选区的议员（MP），并留意邮件中应如何称呼对方：[https://members.parliament.uk/](https://members.parliament.uk/)
+other_help: 请查找你的议员及其邮箱地址。这封邮件是用英文为英国撰写的，请修改不适合你所在国家的内容，必要时翻译成当地语言。
 template_label: 邮件模板
 templates:
   - label: 我想与议员见面

@@ -2,6 +2,7 @@ heading: Participe
 email_heading: Escreva aos seus representantes
 country_label: Seu país
 uk_help: 'Acesse este site para encontrar quem representa você no Parlamento (MP) e veja como se dirigir a essa pessoa no e-mail: [https://members.parliament.uk/](https://members.parliament.uk/)'
+other_help: Procure quem representa você e o e-mail dessa pessoa. Este e-mail foi escrito em inglês para o Reino Unido, então mude o que não se aplica ao seu país e traduza se precisar.
 template_label: Modelo de e-mail
 templates:
   - label: Quero me reunir com meu representante

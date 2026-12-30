@@ -67,9 +67,16 @@ const rows = experts.map((e) => {
 
   /* Phones: the name on its own line, then the bar with its figure */
   @media (max-width: 760px) {
-    .small li, .large li { grid-template-columns: minmax(0, 1fr) auto; }
+    .small li, .large li { grid-template-columns: minmax(0, 1fr) 128px; }
     .large li { gap: 10px 20px; }
     .who { grid-column: 1 / -1; }
     .large .figure { font-size: 26px; }
+  }
+  /* All rows share one set of columns, as wide as the longest figure, so every bar is the same length. */
+  @supports (grid-template-columns: subgrid) {
+    @media (max-width: 760px) {
+      .small, .large { columns: auto; display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 20px; }
+      .small li, .large li { grid-column: 1 / -1; grid-template-columns: subgrid; }
+    }
   }
 </style>

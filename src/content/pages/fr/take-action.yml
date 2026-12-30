@@ -2,6 +2,7 @@ heading: Agir
 email_heading: Écris à tes représentants
 country_label: Ton pays
 uk_help: 'Va sur ce site pour trouver ton député ou ta députée (MP) et regarde comment t’adresser à cette personne dans l’e-mail : [https://members.parliament.uk/](https://members.parliament.uk/)'
+other_help: Cherche qui te représente et son adresse e-mail. Cet e-mail a été écrit en anglais pour le Royaume-Uni, alors modifie ce qui ne convient pas à ton pays et traduis-le si besoin.
 template_label: Modèle d’e-mail
 templates:
   - label: Je veux un rendez-vous

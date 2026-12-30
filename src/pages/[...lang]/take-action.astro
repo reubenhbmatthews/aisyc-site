@@ -5,6 +5,7 @@ import GroupFinder from '../../components/GroupFinder.astro';
 import GroupPhoto from '../../components/GroupPhoto.astro';
 import NetlifyForm from '../../components/NetlifyForm.astro';
 import { getPage, getUi } from '../../lib/content';
+import { countries } from '../../lib/countries';
 import { langOf, langPaths } from '../../lib/i18n';
 import { inlineJson, rich } from '../../lib/text';
 export const getStaticPaths = langPaths;
@@ -28,20 +29,18 @@ const ages = [['Under 13', ui.age_under], ...Array.from({ length: 13 }, (_, i) =
           <div class="field country">
             <label for="mp-country" class="label">{t.country_label}</label>
             <select id="mp-country" class="input" autocomplete="off">
-              <option value="uk">{ui.country_uk}</option>
-              <option value="ca">{ui.country_ca}</option>
-              <option value="au">{ui.country_au}</option>
-              <option value="nz">{ui.country_nz}</option>
+              {countries(lang).map(({ code, name }) => <option value={code} selected={code === 'GB'}>{name}</option>)}
             </select>
           </div>
           <p class="ukhelp" data-uk set:html={rich(t.uk_help, lang)} />
+          <p class="ukhelp" data-abroad hidden set:html={rich(t.other_help, lang)} />
           <fieldset>
             <legend>{t.template_label}</legend>
             <div class="picks">
               {templates.map((x, i) => <button type="button" class="pick" data-template={i} aria-pressed={i === 0 ? 'true' : 'false'}>{uk(x.label)}</button>)}
             </div>
           </fieldset>
-          {ui.mail_note && <p>{ui.mail_note}</p>}
+          {ui.mail_note && <p data-uk>{ui.mail_note}</p>}
         </div>
         <div class="mail">
           <div class="line"><span class="label">{ui.mail_to}</span><span data-to={ui.mail_to_hint}>{uk(ui.mail_to_hint)}</span></div>
@@ -124,7 +123,7 @@ const ages = [['Under 13', ui.age_under], ...Array.from({ length: 13 }, (_, i) =
   const picks = document.querySelectorAll<HTMLElement>('[data-template]');
   const phone = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  const rep = () => (country.value === 'uk' ? 'MP' : 'Representative');
+  const rep = () => (country.value === 'GB' ? 'MP' : 'Representative');
   const fill = (s: string) => (s ?? '').replaceAll('{rep}', rep());
 
   // Gmail's web link doesn't open a new message on phones, so they get the email app.
@@ -151,7 +150,8 @@ const ages = [['Under 13', ui.age_under], ...Array.from({ length: 13 }, (_, i) =
     before = rep();
     picks.forEach((b, i) => (b.textContent = fill(templates[i].label)));
     $('[data-to]').textContent = fill($('[data-to]').dataset.to!);
-    $('[data-uk]').hidden = country.value !== 'uk';
+    document.querySelectorAll<HTMLElement>('[data-uk]').forEach((e) => (e.hidden = country.value !== 'GB'));
+    $('[data-abroad]').hidden = country.value === 'GB';
     link();
   });
   subject.addEventListener('input', link);

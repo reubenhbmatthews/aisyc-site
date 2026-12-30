@@ -57,10 +57,6 @@ place_empty: 请输入城镇或邮编。
 place_unknown: 找不到该地点。请检查拼写，或尝试输入邮编。
 place_down: 搜索暂时无法使用，请稍后再试。
 map: 本地小组地图
-country_uk: 英国
-country_ca: 加拿大
-country_au: 澳大利亚
-country_nz: 新西兰
 mail_to: 收件人
 mail_to_hint: 你的议员
 mail_subject: 主题

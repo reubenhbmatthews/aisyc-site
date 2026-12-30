@@ -2,6 +2,7 @@ heading: Take action
 email_heading: Email your representatives
 country_label: Your country
 uk_help: 'Go to this website to find your local MP, and also take note of how to refer to them in the email: [https://members.parliament.uk/](https://members.parliament.uk/)'
+other_help: Look up who represents you and their email address. This email was written for the UK, so change anything that doesn’t fit your country, and translate it if you need to.
 template_label: Email template
 templates:
   - label: I want to meet my {rep}

@@ -55,10 +55,6 @@ place_empty: Enter your town or postcode.
 place_unknown: We couldn’t find that place. Check the spelling, or try your postcode.
 place_down: The search isn’t working right now. Try again in a minute.
 map: Map of local groups
-country_uk: United Kingdom
-country_ca: Canada
-country_au: Australia
-country_nz: New Zealand
 mail_to: To
 mail_to_hint: Your {rep} here
 mail_subject: Subject

@@ -10,7 +10,7 @@ sections:
     text: 'Usamos tus datos solo para aquello para lo que nos los diste: enviarte novedades, contar tu firma, organizar eventos o ayudarte a crear un grupo. Lo hacemos porque diste tu consentimiento al enviar el formulario. Puedes cambiar de opinión en cualquier momento escribiéndonos un correo.'
   - heading: Quién puede verlos
     text: |-
-      Solo [quién, p. ej. nuestras dos personas organizadoras principales] puede ver tus datos. Netlify, que aloja nuestro sitio web, los almacena por nosotros. Nunca los vendemos ni los hacemos públicos.
+      Solo [quién, p. ej. nuestras dos personas organizadoras principales] puede ver tus datos. Netlify, que aloja nuestro sitio web, los almacena por nosotros. Nunca los vendemos ni los hacemos públicos. Nuestra lista de correo la gestiona beehiiv, que almacena tu correo si te suscribes.
 
       Algunas partes del sitio usan otros servicios que pueden ver tu dirección IP: Google (tipografías), OpenStreetMap (el mapa) y postcodes.io (la ciudad o el código postal que buscas). Si te unes a nuestro grupo de WhatsApp, los demás miembros pueden ver tu número de teléfono.
   - heading: Cuánto tiempo los guardamos

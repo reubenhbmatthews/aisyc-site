@@ -50,6 +50,7 @@ export const collections = {
     schema: z.object({
       whatsapp_link: text,
       whatsapp_qr: text,
+      mailing_link: text,
       contact_email: text,
       footer_heading: text,
       footer_button: text,

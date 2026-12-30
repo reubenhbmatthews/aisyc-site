@@ -57,10 +57,6 @@ place_empty: Digite sua cidade ou código postal.
 place_unknown: Não encontramos esse lugar. Confira a ortografia ou tente o código postal.
 place_down: A busca não está funcionando agora. Tente de novo em um minuto.
 map: Mapa dos grupos locais
-country_uk: Reino Unido
-country_ca: Canadá
-country_au: Austrália
-country_nz: Nova Zelândia
 mail_to: Para
 mail_to_hint: Seu representante
 mail_subject: Assunto
