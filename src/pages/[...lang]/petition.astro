@@ -52,6 +52,7 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
               <label><input type="radio" name="signing-as" value="young person" data-list="petition-young-people" required data-missing={t.as_missing} /><span>{t.as_young}</span></label>
               <label><input type="radio" name="signing-as" value="adult" data-list="petition-adults" required data-missing={t.as_missing} /><span>{t.as_adult}</span></label>
             </div>
+            <div aria-live="polite"><p class="support" data-support hidden>{t.adult_line}</p></div>
           </fieldset>
           <div class="field">
             <label for="pet-name" class="label">{ui.label_name}</label>
@@ -143,6 +144,7 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
   form.querySelectorAll<HTMLInputElement>('[name="signing-as"]').forEach((radio) =>
     radio.addEventListener('change', () => {
       form.querySelectorAll<HTMLInputElement>('[name="form-name"]').forEach((field) => (field.value = radio.dataset.list!));
+      $('[data-support]').hidden = radio.value !== 'adult';
     }),
   );
 
@@ -201,6 +203,7 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
   .as input:checked + span { background: var(--cream); color: var(--ink); }
   .as input:focus-visible + span { outline: 4px solid var(--orange); outline-offset: 3px; }
   .as input[aria-invalid='true'] + span { border-color: var(--orange); }
+  .support { margin-top: 14px; padding-inline-start: 14px; border-inline-start: 4px solid var(--orange); font-weight: 600; line-height: 1.4; }
   .agree { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; cursor: pointer; line-height: 1.4; }
   .agree input { width: 28px; height: 28px; margin: 0; accent-color: var(--orange); cursor: pointer; }
   .thanks { outline: none; }

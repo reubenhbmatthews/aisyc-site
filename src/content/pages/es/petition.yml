@@ -16,6 +16,7 @@ show_label: Mostrar la petición para
 as_label: Firmo como
 as_young: Joven (menos de 25 años)
 as_adult: Persona adulta (25 años o más)
+adult_line: Como persona adulta, apoyo esta declaración de los jóvenes.
 as_missing: Elige si firmas como joven o como persona adulta.
 button: Firmar la petición
 consent: Tengo 13 años o más y acepto que guardéis mis datos para contar mi firma.

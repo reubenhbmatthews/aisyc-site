@@ -16,6 +16,7 @@ show_label: Show the petition for
 as_label: I’m signing as
 as_young: A young person (under 25)
 as_adult: An adult (25 or over)
+adult_line: As an adult, I support this declaration by young people.
 as_missing: Choose whether you’re signing as a young person or an adult.
 button: Sign the petition
 consent: I’m 13 or over, and I agree to you storing my details to count my signature.

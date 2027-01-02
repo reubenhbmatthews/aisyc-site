@@ -326,6 +326,7 @@ content:
           - { name: as_label, label: 'Signing as: question', type: string }
           - { name: as_young, label: 'Signing as: young person', type: string }
           - { name: as_adult, label: 'Signing as: adult', type: string }
+          - { name: adult_line, label: 'Signing as: extra line for adults', type: string }
           - { name: as_missing, label: 'Signing as: nothing chosen', type: string }
           - { name: button, label: Button, type: string }
           - { name: consent, label: Text next to the tick box, type: text }
@@ -650,6 +651,7 @@ content:
               - { name: as_label, label: 'Signing as: question', type: string }
               - { name: as_young, label: 'Signing as: young person', type: string }
               - { name: as_adult, label: 'Signing as: adult', type: string }
+              - { name: adult_line, label: 'Signing as: extra line for adults', type: string }
               - { name: as_missing, label: 'Signing as: nothing chosen', type: string }
               - {name: button, label: Button, type: string}
               - { name: consent, label: Text next to the tick box, type: text }
@@ -969,6 +971,7 @@ content:
               - { name: as_label, label: 'Signing as: question', type: string }
               - { name: as_young, label: 'Signing as: young person', type: string }
               - { name: as_adult, label: 'Signing as: adult', type: string }
+              - { name: adult_line, label: 'Signing as: extra line for adults', type: string }
               - { name: as_missing, label: 'Signing as: nothing chosen', type: string }
               - {name: button, label: Button, type: string}
               - { name: consent, label: Text next to the tick box, type: text }
@@ -1288,6 +1291,7 @@ content:
               - { name: as_label, label: 'Signing as: question', type: string }
               - { name: as_young, label: 'Signing as: young person', type: string }
               - { name: as_adult, label: 'Signing as: adult', type: string }
+              - { name: adult_line, label: 'Signing as: extra line for adults', type: string }
               - { name: as_missing, label: 'Signing as: nothing chosen', type: string }
               - {name: button, label: Button, type: string}
               - { name: consent, label: Text next to the tick box, type: text }
@@ -1607,6 +1611,7 @@ content:
               - { name: as_label, label: 'Signing as: question', type: string }
               - { name: as_young, label: 'Signing as: young person', type: string }
               - { name: as_adult, label: 'Signing as: adult', type: string }
+              - { name: adult_line, label: 'Signing as: extra line for adults', type: string }
               - { name: as_missing, label: 'Signing as: nothing chosen', type: string }
               - {name: button, label: Button, type: string}
               - { name: consent, label: Text next to the tick box, type: text }
@@ -1926,6 +1931,7 @@ content:
               - { name: as_label, label: 'Signing as: question', type: string }
               - { name: as_young, label: 'Signing as: young person', type: string }
               - { name: as_adult, label: 'Signing as: adult', type: string }
+              - { name: adult_line, label: 'Signing as: extra line for adults', type: string }
               - { name: as_missing, label: 'Signing as: nothing chosen', type: string }
               - {name: button, label: Button, type: string}
               - { name: consent, label: Text next to the tick box, type: text }

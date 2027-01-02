@@ -16,6 +16,7 @@ show_label: 显示哪个国家的请愿书
 as_label: 我的签署身份
 as_young: 青年（未满 25 岁）
 as_adult: 成年人（25 岁及以上）
+adult_line: 作为成年人，我支持这份由年轻人发起的宣言。
 as_missing: 请选择以青年还是成年人身份签署。
 button: 签署请愿书
 consent: 我已年满 13 岁，并同意你们保存我的信息以统计我的签名。

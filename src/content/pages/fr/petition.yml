@@ -16,6 +16,7 @@ show_label: Afficher la pétition pour
 as_label: Je signe en tant que
 as_young: Jeune (moins de 25 ans)
 as_adult: Adulte (25 ans ou plus)
+adult_line: En tant qu’adulte, je soutiens cette déclaration des jeunes.
 as_missing: Choisis si tu signes en tant que jeune ou en tant qu’adulte.
 button: Signer la pétition
 consent: J’ai 13 ans ou plus et j’accepte que vous conserviez mes données pour compter ma signature.
