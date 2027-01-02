@@ -13,6 +13,10 @@ petition_text: |-
 ending_uk: Le Royaume-Uni préside le G20. Nous appelons le gouvernement à ouvrir dès maintenant les négociations du traité, pour protéger nos emplois, notre liberté et notre avenir.
 ending_other: 'Nous appelons {country} à ouvrir dès maintenant la voie aux négociations d’un traité, pour protéger nos emplois, notre liberté et notre avenir.'
 show_label: Afficher la pétition pour
+as_label: Je signe en tant que
+as_young: Jeune (moins de 25 ans)
+as_adult: Adulte (25 ans ou plus)
+as_missing: Choisis si tu signes en tant que jeune ou en tant qu’adulte.
 button: Signer la pétition
 consent: J’ai 13 ans ou plus et j’accepte que vous conserviez mes données pour compter ma signature.
 email_note: Nous ne rendrons publics ni ton nom, ni ton adresse e-mail, ni ton code postal.

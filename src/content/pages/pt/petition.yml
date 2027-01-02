@@ -13,6 +13,10 @@ petition_text: |-
 ending_uk: O Reino Unido ocupa a presidência do G20. Pedimos ao governo que abra agora as negociações do tratado, para proteger nossos empregos, nossa liberdade e nosso futuro.
 ending_other: 'Conclamamos {country} a liderar agora o caminho para as negociações de um tratado, para proteger nossos empregos, nossa liberdade e nosso futuro.'
 show_label: Mostrar a petição para
+as_label: Estou assinando como
+as_young: Jovem (menos de 25 anos)
+as_adult: Pessoa adulta (25 anos ou mais)
+as_missing: Escolha se está assinando como jovem ou como pessoa adulta.
 button: Assinar a petição
 consent: Tenho 13 anos ou mais e concordo que vocês guardem os meus dados para contar a minha assinatura.
 email_note: Não vamos divulgar o seu nome, e-mail ou código postal.

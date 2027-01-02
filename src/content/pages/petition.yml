@@ -13,6 +13,10 @@ petition_text: |-
 ending_uk: The UK holds the G20 presidency. We call on the government to open treaty negotiations now, to protect our jobs, our freedom and our future.
 ending_other: 'We call on {country} to lead the way to treaty negotiations now, to protect our jobs, our freedom and our future.'
 show_label: Show the petition for
+as_label: I’m signing as
+as_young: A young person (under 25)
+as_adult: An adult (25 or over)
+as_missing: Choose whether you’re signing as a young person or an adult.
 button: Sign the petition
 consent: I’m 13 or over, and I agree to you storing my details to count my signature.
 email_note: We won’t make your name, email or postcode public.

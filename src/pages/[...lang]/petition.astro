@@ -42,9 +42,17 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
       </div>
 
       <div class="stack" style="--gap: 24px">
-        <NetlifyForm name="petition" success={t.success} class="sign">
+        {/* Each way of signing has its own list in Netlify: this form, or the hidden one below it. */}
+        <NetlifyForm name="petition-young-people" success={t.success} class="sign">
           <input type="hidden" name="version" value="UK" />
           <input type="hidden" name="language" value={lang} />
+          <fieldset>
+            <legend>{t.as_label}</legend>
+            <div class="as">
+              <label><input type="radio" name="signing-as" value="young person" data-list="petition-young-people" required data-missing={t.as_missing} /><span>{t.as_young}</span></label>
+              <label><input type="radio" name="signing-as" value="adult" data-list="petition-adults" required data-missing={t.as_missing} /><span>{t.as_adult}</span></label>
+            </div>
+          </fieldset>
           <div class="field">
             <label for="pet-name" class="label">{ui.label_name}</label>
             <input id="pet-name" name="name" class="input" type="text" autocomplete="name" required data-missing={ui.need_name} />
@@ -68,6 +76,12 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
           <button type="submit" class="btn orange">{t.button}</button>
           <p slot="after">{t.email_note}</p>
         </NetlifyForm>
+        {/* Netlify only accepts forms it has seen in the page, so this introduces the list for adults. Nobody sees it. */}
+        <form name="petition-adults" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+          <input type="hidden" name="form-name" value="petition-adults" />
+          {['bot-field', 'version', 'language', 'signing-as', 'name', 'country', 'postcode', 'consent'].map((name) => <input type="text" name={name} />)}
+          <input type="email" name="email" />
+        </form>
         <div class="sign thanks stack" data-thanks tabindex="-1" hidden>
           <h2>{t.success}</h2>
           <p set:html={rich(t.thanks_text, lang, true)} />
@@ -91,7 +105,7 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
 
 <script>
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
-  const form = $<HTMLFormElement>('form[name="petition"]');
+  const form = $<HTMLFormElement>('form[name="petition-young-people"]');
   const shown = $<HTMLSelectElement>('#show-country');
   const signing = $<HTMLSelectElement>('#pet-country');
   const postcode = $('[data-postcode]');
@@ -124,6 +138,13 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
   signing.addEventListener('change', () => choose(signing.selectedOptions[0].dataset.code ?? ''));
   // A shared link can open one country's petition: /petition/?country=br
   choose((new URLSearchParams(location.search).get('country') ?? '').toUpperCase());
+
+  // Signatures from young people and adults are saved to separate lists.
+  form.querySelectorAll<HTMLInputElement>('[name="signing-as"]').forEach((radio) =>
+    radio.addEventListener('change', () => {
+      form.querySelectorAll<HTMLInputElement>('[name="form-name"]').forEach((field) => (field.value = radio.dataset.list!));
+    }),
+  );
 
   // After signing, swap the form for a thank-you, right above the share buttons.
   form.addEventListener('form:sent', () => {
@@ -172,6 +193,14 @@ const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<s
   .paper p { text-wrap: pretty; }
   .sign { background: var(--ink); color: var(--cream); padding: clamp(24px, 3vw, 40px); }
   .sign .btn { font-size: 22px; }
+  .as { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px; }
+  .as label { position: relative; display: flex; cursor: pointer; }
+  .as input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .as span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 64px; box-sizing: border-box; padding: 8px 14px; border: 2px solid var(--cream); font-size: 19px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; }
+  .as label:hover span { box-shadow: inset 0 0 0 2px var(--orange); border-color: var(--orange); }
+  .as input:checked + span { background: var(--cream); color: var(--ink); }
+  .as input:focus-visible + span { outline: 4px solid var(--orange); outline-offset: 3px; }
+  .as input[aria-invalid='true'] + span { border-color: var(--orange); }
   .agree { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; cursor: pointer; line-height: 1.4; }
   .agree input { width: 28px; height: 28px; margin: 0; accent-color: var(--orange); cursor: pointer; }
   .thanks { outline: none; }

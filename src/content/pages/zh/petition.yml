@@ -13,6 +13,10 @@ petition_text: |-
 ending_uk: 英国目前担任 G20 主席国。我们呼吁政府立即启动条约谈判，保护我们的工作、自由和未来。
 ending_other: '我们呼吁{country}立即带头推动条约谈判，保护我们的工作、自由和未来。'
 show_label: 显示哪个国家的请愿书
+as_label: 我的签署身份
+as_young: 青年（未满 25 岁）
+as_adult: 成年人（25 岁及以上）
+as_missing: 请选择以青年还是成年人身份签署。
 button: 签署请愿书
 consent: 我已年满 13 岁，并同意你们保存我的信息以统计我的签名。
 email_note: 我们不会公开你的姓名、邮箱或邮编。

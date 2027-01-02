@@ -55,7 +55,7 @@ The site is in English, Spanish, Chinese (simplified), Arabic, French and Portug
 
 ## See who filled in a form
 
-In Netlify, open the site and go to **Forms**. There are up to three: `petition`, `start-a-group` and `event-signup`. The event one appears after you publish your first upcoming event. Each petition signature has the person's name, email, country, UK postcode (if they gave one), the `version` they signed (UK or International) and the `language` they read it in. Download them as a CSV, and never put that file in this repository, because it's public. To get an email for each entry, set up form notifications there.
+In Netlify, open the site and go to **Forms**. There are up to four: `petition-young-people` (under 25), `petition-adults` (25 or over), `start-a-group` and `event-signup`. An older `petition` list holds entries from before the two were split. The event one appears after you publish your first upcoming event. Each petition signature has the person's name, email, country, UK postcode (if they gave one), the `version` they signed (UK or International) and the `language` they read it in. Download them as a CSV, and never put that file in this repository, because it's public. To get an email for each entry, set up form notifications there.
 
 ## First-time setup
 

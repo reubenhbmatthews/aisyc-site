@@ -13,6 +13,10 @@ petition_text: |-
 ending_uk: El Reino Unido ostenta la presidencia del G20. Pedimos al Gobierno que abra ya las negociaciones del tratado para proteger nuestros empleos, nuestra libertad y nuestro futuro.
 ending_other: 'Instamos a {country} a liderar desde ya el camino hacia las negociaciones de un tratado, para proteger nuestros empleos, nuestra libertad y nuestro futuro.'
 show_label: Mostrar la petición para
+as_label: Firmo como
+as_young: Joven (menos de 25 años)
+as_adult: Persona adulta (25 años o más)
+as_missing: Elige si firmas como joven o como persona adulta.
 button: Firmar la petición
 consent: Tengo 13 años o más y acepto que guardéis mis datos para contar mi firma.
 email_note: No haremos públicos tu nombre, tu correo ni tu código postal.
