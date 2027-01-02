@@ -318,10 +318,16 @@ content:
         operations: false
         fields:
           - { name: heading, label: Heading, type: string }
-          - { name: petition_pdf, label: Petition PDF, type: file, options: { media: files } }
+          - { name: petition_title, label: Petition title, type: string }
+          - { name: petition_text, label: Petition text, type: text, description: 'Shown to everyone. Leave an empty line between paragraphs. Do not change the meaning after people have signed.' }
+          - { name: ending_uk, label: Last paragraph for the UK, type: text }
+          - { name: ending_other, label: Last paragraph for other countries, type: text, description: 'Write {country} where the name of the country should go.' }
+          - { name: show_label, label: Label above the petition, type: string }
           - { name: button, label: Button, type: string }
+          - { name: consent, label: Text next to the tick box, type: text }
           - { name: email_note, label: Note under the button, type: string }
           - { name: success, label: Message after signing, type: string }
+          - { name: thanks_text, label: Text under that message, type: text }
           - { name: share_heading, label: 'Share: heading', type: string }
           - { name: share_text, label: 'Share: message people post', type: text }
 
@@ -415,7 +421,10 @@ content:
           - {name: more, label: 'Events: link', type: string}
           - {name: download, label: Download button, type: string}
           - {name: full_screen, label: 'PDF: full screen', type: string}
-          - {name: petition_pdf, label: Petition PDF, type: string}
+          - {name: choose_country, label: 'Forms: choose a country', type: string}
+          - {name: label_postcode, label: 'Forms: postcode', type: string}
+          - {name: need_consent, label: 'Petition: box not ticked', type: string}
+          - {name: share, label: 'Share: phone share button', type: string}
           - {name: copy_link, label: 'Share: copy link', type: string}
           - {name: link_copied, label: 'Share: copied', type: string}
           - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
@@ -629,9 +638,16 @@ content:
             operations: false
             fields:
               - {name: heading, label: Heading, type: string}
+              - { name: petition_title, label: Petition title, type: string }
+              - { name: petition_text, label: Petition text, type: text, description: 'Shown to everyone. Leave an empty line between paragraphs. Do not change the meaning after people have signed.' }
+              - { name: ending_uk, label: Last paragraph for the UK, type: text }
+              - { name: ending_other, label: Last paragraph for other countries, type: text, description: 'Write {country} where the name of the country should go.' }
+              - { name: show_label, label: Label above the petition, type: string }
               - {name: button, label: Button, type: string}
+              - { name: consent, label: Text next to the tick box, type: text }
               - {name: email_note, label: Note under the button, type: string}
               - {name: success, label: Message after signing, type: string}
+              - { name: thanks_text, label: Text under that message, type: text }
               - {name: share_heading, label: 'Share: heading', type: string}
               - {name: share_text, label: 'Share: message people post', type: text}
           - name: es_page_privacy
@@ -726,7 +742,10 @@ content:
               - {name: more, label: 'Events: link', type: string}
               - {name: download, label: Download button, type: string}
               - {name: full_screen, label: 'PDF: full screen', type: string}
-              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: choose_country, label: 'Forms: choose a country', type: string}
+              - {name: label_postcode, label: 'Forms: postcode', type: string}
+              - {name: need_consent, label: 'Petition: box not ticked', type: string}
+              - {name: share, label: 'Share: phone share button', type: string}
               - {name: copy_link, label: 'Share: copy link', type: string}
               - {name: link_copied, label: 'Share: copied', type: string}
               - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
@@ -934,9 +953,16 @@ content:
             operations: false
             fields:
               - {name: heading, label: Heading, type: string}
+              - { name: petition_title, label: Petition title, type: string }
+              - { name: petition_text, label: Petition text, type: text, description: 'Shown to everyone. Leave an empty line between paragraphs. Do not change the meaning after people have signed.' }
+              - { name: ending_uk, label: Last paragraph for the UK, type: text }
+              - { name: ending_other, label: Last paragraph for other countries, type: text, description: 'Write {country} where the name of the country should go.' }
+              - { name: show_label, label: Label above the petition, type: string }
               - {name: button, label: Button, type: string}
+              - { name: consent, label: Text next to the tick box, type: text }
               - {name: email_note, label: Note under the button, type: string}
               - {name: success, label: Message after signing, type: string}
+              - { name: thanks_text, label: Text under that message, type: text }
               - {name: share_heading, label: 'Share: heading', type: string}
               - {name: share_text, label: 'Share: message people post', type: text}
           - name: zh_page_privacy
@@ -1031,7 +1057,10 @@ content:
               - {name: more, label: 'Events: link', type: string}
               - {name: download, label: Download button, type: string}
               - {name: full_screen, label: 'PDF: full screen', type: string}
-              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: choose_country, label: 'Forms: choose a country', type: string}
+              - {name: label_postcode, label: 'Forms: postcode', type: string}
+              - {name: need_consent, label: 'Petition: box not ticked', type: string}
+              - {name: share, label: 'Share: phone share button', type: string}
               - {name: copy_link, label: 'Share: copy link', type: string}
               - {name: link_copied, label: 'Share: copied', type: string}
               - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
@@ -1239,9 +1268,16 @@ content:
             operations: false
             fields:
               - {name: heading, label: Heading, type: string}
+              - { name: petition_title, label: Petition title, type: string }
+              - { name: petition_text, label: Petition text, type: text, description: 'Shown to everyone. Leave an empty line between paragraphs. Do not change the meaning after people have signed.' }
+              - { name: ending_uk, label: Last paragraph for the UK, type: text }
+              - { name: ending_other, label: Last paragraph for other countries, type: text, description: 'Write {country} where the name of the country should go.' }
+              - { name: show_label, label: Label above the petition, type: string }
               - {name: button, label: Button, type: string}
+              - { name: consent, label: Text next to the tick box, type: text }
               - {name: email_note, label: Note under the button, type: string}
               - {name: success, label: Message after signing, type: string}
+              - { name: thanks_text, label: Text under that message, type: text }
               - {name: share_heading, label: 'Share: heading', type: string}
               - {name: share_text, label: 'Share: message people post', type: text}
           - name: ar_page_privacy
@@ -1336,7 +1372,10 @@ content:
               - {name: more, label: 'Events: link', type: string}
               - {name: download, label: Download button, type: string}
               - {name: full_screen, label: 'PDF: full screen', type: string}
-              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: choose_country, label: 'Forms: choose a country', type: string}
+              - {name: label_postcode, label: 'Forms: postcode', type: string}
+              - {name: need_consent, label: 'Petition: box not ticked', type: string}
+              - {name: share, label: 'Share: phone share button', type: string}
               - {name: copy_link, label: 'Share: copy link', type: string}
               - {name: link_copied, label: 'Share: copied', type: string}
               - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
@@ -1544,9 +1583,16 @@ content:
             operations: false
             fields:
               - {name: heading, label: Heading, type: string}
+              - { name: petition_title, label: Petition title, type: string }
+              - { name: petition_text, label: Petition text, type: text, description: 'Shown to everyone. Leave an empty line between paragraphs. Do not change the meaning after people have signed.' }
+              - { name: ending_uk, label: Last paragraph for the UK, type: text }
+              - { name: ending_other, label: Last paragraph for other countries, type: text, description: 'Write {country} where the name of the country should go.' }
+              - { name: show_label, label: Label above the petition, type: string }
               - {name: button, label: Button, type: string}
+              - { name: consent, label: Text next to the tick box, type: text }
               - {name: email_note, label: Note under the button, type: string}
               - {name: success, label: Message after signing, type: string}
+              - { name: thanks_text, label: Text under that message, type: text }
               - {name: share_heading, label: 'Share: heading', type: string}
               - {name: share_text, label: 'Share: message people post', type: text}
           - name: fr_page_privacy
@@ -1641,7 +1687,10 @@ content:
               - {name: more, label: 'Events: link', type: string}
               - {name: download, label: Download button, type: string}
               - {name: full_screen, label: 'PDF: full screen', type: string}
-              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: choose_country, label: 'Forms: choose a country', type: string}
+              - {name: label_postcode, label: 'Forms: postcode', type: string}
+              - {name: need_consent, label: 'Petition: box not ticked', type: string}
+              - {name: share, label: 'Share: phone share button', type: string}
               - {name: copy_link, label: 'Share: copy link', type: string}
               - {name: link_copied, label: 'Share: copied', type: string}
               - {name: insta_copied, label: 'Share: copied for Instagram', type: string}
@@ -1849,9 +1898,16 @@ content:
             operations: false
             fields:
               - {name: heading, label: Heading, type: string}
+              - { name: petition_title, label: Petition title, type: string }
+              - { name: petition_text, label: Petition text, type: text, description: 'Shown to everyone. Leave an empty line between paragraphs. Do not change the meaning after people have signed.' }
+              - { name: ending_uk, label: Last paragraph for the UK, type: text }
+              - { name: ending_other, label: Last paragraph for other countries, type: text, description: 'Write {country} where the name of the country should go.' }
+              - { name: show_label, label: Label above the petition, type: string }
               - {name: button, label: Button, type: string}
+              - { name: consent, label: Text next to the tick box, type: text }
               - {name: email_note, label: Note under the button, type: string}
               - {name: success, label: Message after signing, type: string}
+              - { name: thanks_text, label: Text under that message, type: text }
               - {name: share_heading, label: 'Share: heading', type: string}
               - {name: share_text, label: 'Share: message people post', type: text}
           - name: pt_page_privacy
@@ -1946,7 +2002,10 @@ content:
               - {name: more, label: 'Events: link', type: string}
               - {name: download, label: Download button, type: string}
               - {name: full_screen, label: 'PDF: full screen', type: string}
-              - {name: petition_pdf, label: Petition PDF, type: string}
+              - {name: choose_country, label: 'Forms: choose a country', type: string}
+              - {name: label_postcode, label: 'Forms: postcode', type: string}
+              - {name: need_consent, label: 'Petition: box not ticked', type: string}
+              - {name: share, label: 'Share: phone share button', type: string}
               - {name: copy_link, label: 'Share: copy link', type: string}
               - {name: link_copied, label: 'Share: copied', type: string}
               - {name: insta_copied, label: 'Share: copied for Instagram', type: string}

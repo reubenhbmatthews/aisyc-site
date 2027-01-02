@@ -42,7 +42,7 @@ age_over: أكثر من 25
 bad_email: أدخلوا بريدًا إلكترونيًا كاملًا، مثل you@example.com.
 bad_empty: املؤوا هذا الحقل.
 need_name: أدخلوا اسمكم.
-need_country: أدخلوا بلدكم.
+need_country: اختاروا بلدكم.
 need_location: أدخلوا موقعكم.
 sending: جارٍ الإرسال…
 send_failed: تعذّر الإرسال. تحققوا من الاتصال وحاولوا مرة أخرى.
@@ -66,7 +66,10 @@ copied: تم النسخ
 more: اعرفوا المزيد
 download: تنزيل
 full_screen: فتح بملء الشاشة
-petition_pdf: ملف العريضة PDF
+choose_country: اختاروا بلدكم
+label_postcode: الرمز البريدي في المملكة المتحدة (اختياري)
+need_consent: ضعوا علامة في المربع للتوقيع.
+share: مشاركة
 copy_link: نسخ الرابط
 link_copied: تم نسخ الرابط.
 insta_copied: تم نسخ الرابط. الصقوه في قصتكم أو نبذتكم على إنستغرام.

@@ -42,7 +42,7 @@ age_over: Plus de 25
 bad_email: Saisis une adresse e-mail complète, comme toi@exemple.com.
 bad_empty: Remplis ce champ.
 need_name: Saisis ton nom.
-need_country: Saisis ton pays.
+need_country: Choisis ton pays.
 need_location: Saisis ta localisation.
 sending: Envoi en cours…
 send_failed: L’envoi a échoué. Vérifie ta connexion et réessaie.
@@ -66,7 +66,10 @@ copied: Copié
 more: En savoir plus
 download: Télécharger
 full_screen: Plein écran
-petition_pdf: PDF de la pétition
+choose_country: Choisis ton pays
+label_postcode: Code postal britannique (facultatif)
+need_consent: Coche la case pour signer.
+share: Partager
 copy_link: Copier le lien
 link_copied: Lien copié.
 insta_copied: Lien copié. Colle-le dans ta story ou ta bio Instagram.

@@ -29,6 +29,7 @@ const words = JSON.stringify({ email: ui.bad_email, empty: ui.bad_empty, sending
 
 <script>
   const problem = (el: HTMLInputElement, words: Record<string, string>) => {
+    if (el.type === 'checkbox') return el.required && !el.checked ? (el.dataset.missing ?? words.empty) : '';
     const value = el.value.trim();
     if (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return words.email;
     if (el.required && !value) return el.dataset.missing ?? words.empty;
@@ -49,7 +50,7 @@ const words = JSON.stringify({ email: ui.bad_email, empty: ui.bad_empty, sending
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      for (const el of form.querySelectorAll<HTMLInputElement>('.input')) {
+      for (const el of form.querySelectorAll<HTMLInputElement>('.input, input[type="checkbox"]')) {
         const message = problem(el, words);
         if (!message) continue;
         el.setAttribute('aria-invalid', 'true');
@@ -65,6 +66,7 @@ const words = JSON.stringify({ email: ui.bad_email, empty: ui.bad_empty, sending
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         status.textContent = form.dataset.success!;
+        form.dispatchEvent(new CustomEvent('form:sent'));
       } catch {
         status.textContent = words.failed;
       }

@@ -11,11 +11,13 @@ interface Props {
   class?: string;
   /** Pages with the large orange header put the menu inside it themselves. */
   nav?: boolean;
+  /** The picture people see when this page is shared, 1200 by 630 pixels. */
+  image?: string;
 }
 const lang = langOf(Astro.url);
 const ui = await getUi(lang);
 const path = basePath(Astro.url);
-const { title, description = ui.description, class: name, nav = false } = Astro.props;
+const { title, description = ui.description, class: name, nav = false, image } = Astro.props;
 // Netlify sets CONTEXT. Only the live site should turn up in search engines.
 const hidden = process.env.CONTEXT !== undefined && process.env.CONTEXT !== 'production';
 // The design's fonts have no Arabic or Chinese letters, so those pages load a matching pair.
@@ -36,6 +38,11 @@ const fonts = `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=S
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    {image && <meta property="og:image:width" content="1200" />}
+    {image && <meta property="og:image:height" content="630" />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <meta name="theme-color" content="#F5A31A" />
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

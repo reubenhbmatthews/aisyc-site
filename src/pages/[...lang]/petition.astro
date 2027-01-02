@@ -1,45 +1,88 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import PdfViewer from '../../components/PdfViewer.astro';
 import NetlifyForm from '../../components/NetlifyForm.astro';
-import { getPage, getUi } from '../../lib/content';
+import { getPage, getSettings, getUi } from '../../lib/content';
+import { countries } from '../../lib/countries';
 import { langOf, langPaths, localise } from '../../lib/i18n';
-import { safeUrl } from '../../lib/text';
+import { paragraphs, rich, safeUrl } from '../../lib/text';
 export const getStaticPaths = langPaths;
 const lang = langOf(Astro.url);
 const t = await getPage('petition', lang);
 const ui = await getUi(lang);
+const { mailing_button } = await getPage('home', lang);
+const mailing = safeUrl((await getSettings()).mailing_link);
 const url = new URL(localise('/petition/', lang), Astro.site).href;
-const share = encodeURIComponent(t.share_text);
+const body = paragraphs(t.petition_text);
+// The UK comes first, then every other country from A to Z.
+const all = countries(lang);
+const list = [...all.filter((c) => c.code === 'GB'), ...all.filter((c) => c.code !== 'GB')];
+// The UK has its own last paragraph. Everyone else's names their country.
+const endingOther = rich(t.ending_other, lang, true).replaceAll('{country}', '<span data-country></span>');
 ---
-<Layout title={`${t.heading} | AI Safety Youth Coalition`}>
+<Layout title={`${t.heading} | AI Safety Youth Coalition`} description={body.slice(0, 2).join(' ')} image={`/images/share/petition-${lang}.png`}>
   <PageHeader heading={t.heading} circleTop={170} />
   <main id="content" class="main">
     <div class="cols" style="--gap: 48px 64px">
-      {safeUrl(t.petition_pdf) ? <PdfViewer file={t.petition_pdf} title={ui.petition_pdf} /> : <div class="pdf">{ui.petition_pdf}</div>}
+      <div class="stack declaration" style="--gap: 20px">
+        <div class="field outlined">
+          <label for="show-country" class="label">{t.show_label}</label>
+          <select id="show-country" class="input" autocomplete="off">
+            {list.map((c) => <option value={c.code}>{c.name}</option>)}
+          </select>
+        </div>
+        <article class="paper stack" style="--gap: 18px">
+          <h2>{t.petition_title}</h2>
+          {body.map((p) => <p set:html={rich(p, lang, true)} />)}
+          <div aria-live="polite">
+            <p data-ending="uk" set:html={rich(t.ending_uk, lang, true)} />
+            <p data-ending="other" hidden set:html={endingOther} />
+          </div>
+        </article>
+      </div>
+
       <div class="stack" style="--gap: 24px">
         <NetlifyForm name="petition" success={t.success} class="sign">
+          <input type="hidden" name="version" value="UK" />
+          <input type="hidden" name="language" value={lang} />
+          <div class="field">
+            <label for="pet-name" class="label">{ui.label_name}</label>
+            <input id="pet-name" name="name" class="input" type="text" autocomplete="name" required data-missing={ui.need_name} />
+          </div>
           <div class="field">
             <label for="pet-email" class="label">{ui.label_email}</label>
             <input id="pet-email" name="email" class="input" type="email" autocomplete="email" placeholder="you@example.com" required />
           </div>
           <div class="field">
             <label for="pet-country" class="label">{ui.label_country}</label>
-            <input id="pet-country" name="country" class="input" type="text" autocomplete="country-name" required data-missing={ui.need_country} />
+            <select id="pet-country" name="country" class="input" required data-missing={ui.need_country} autocomplete="off">
+              <option value="">{ui.choose_country}</option>
+              {list.map((c) => <option value={c.english} data-code={c.code} data-phrase={c.phrase}>{c.name}</option>)}
+            </select>
           </div>
+          <div class="field" data-postcode hidden>
+            <label for="pet-postcode" class="label">{ui.label_postcode}</label>
+            <input id="pet-postcode" name="postcode" class="input" type="text" autocomplete="postal-code" maxlength="10" />
+          </div>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required data-missing={ui.need_consent} /><span>{t.consent}</span></label>
           <button type="submit" class="btn orange">{t.button}</button>
           <p slot="after">{t.email_note}</p>
         </NetlifyForm>
+        <div class="sign thanks stack" data-thanks tabindex="-1" hidden>
+          <h2>{t.success}</h2>
+          <p set:html={rich(t.thanks_text, lang, true)} />
+          {mailing && <a class="btn orange" href={mailing} target="_blank" rel="noopener">{mailing_button}</a>}
+        </div>
         <div class="stack" style="--gap: 12px">
           <h2>{t.share_heading}</h2>
           <div class="shares">
+            <button type="button" class="share native" data-native hidden>{ui.share}</button>
             <button type="button" class="share" data-copy={ui.insta_copied}>Instagram</button>
-            <a class="share" href={`https://x.com/intent/post?text=${share}&url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">X</a>
-            <a class="share" href={`https://wa.me/?text=${encodeURIComponent(`${t.share_text} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+            <a class="share" data-x href={`https://x.com/intent/post?text=${encodeURIComponent(t.share_text)}&url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">X</a>
+            <a class="share" data-whatsapp href={`https://wa.me/?text=${encodeURIComponent(`${t.share_text} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
             <button type="button" class="share" data-copy={ui.link_copied}>{ui.copy_link}</button>
           </div>
-          <p role="status" class="status shared" data-shared data-url={url} data-manual={ui.copy_by_hand}></p>
+          <p role="status" class="status shared" data-shared data-url={url} data-text={t.share_text} data-manual={ui.copy_by_hand}></p>
         </div>
       </div>
     </div>
@@ -47,27 +90,97 @@ const share = encodeURIComponent(t.share_text);
 </Layout>
 
 <script>
-  const note = document.querySelector<HTMLElement>('[data-shared]')!;
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('form[name="petition"]');
+  const shown = $<HTMLSelectElement>('#show-country');
+  const signing = $<HTMLSelectElement>('#pet-country');
+  const postcode = $('[data-postcode]');
+  const note = $('[data-shared]');
+  const options = [...signing.options];
+  let link = note.dataset.url!;
+
+  /** Shows one country's petition. The form and the links people share follow it. */
+  function choose(code: string) {
+    const option = options.find((o) => o.dataset.code === code);
+    if (!option) return;
+    const uk = code === 'GB';
+    shown.value = code;
+    signing.value = option.value;
+    signing.removeAttribute('aria-invalid');
+    $('[data-country]').textContent = option.dataset.phrase!;
+    $('[data-ending="uk"]').hidden = !uk;
+    $('[data-ending="other"]').hidden = uk;
+    form.querySelector<HTMLInputElement>('[name="version"]')!.value = uk ? 'UK' : 'International';
+    postcode.hidden = !uk;
+    postcode.querySelector('input')!.disabled = !uk;
+
+    link = note.dataset.url! + (uk ? '' : `?country=${code.toLowerCase()}`);
+    const text = note.dataset.text!;
+    $<HTMLAnchorElement>('[data-x]').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`;
+    $<HTMLAnchorElement>('[data-whatsapp]').href = `https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`;
+    note.textContent = '';
+  }
+  shown.addEventListener('change', () => choose(shown.value));
+  signing.addEventListener('change', () => choose(signing.selectedOptions[0].dataset.code ?? ''));
+  // A shared link can open one country's petition: /petition/?country=br
+  choose((new URLSearchParams(location.search).get('country') ?? '').toUpperCase());
+
+  // After signing, swap the form for a thank-you, right above the share buttons.
+  form.addEventListener('form:sent', () => {
+    const thanks = $('[data-thanks]');
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
+  });
+
+  // The browsers inside apps like Instagram can block the usual way of copying, so try the old way too.
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const box = document.createElement('textarea');
+      box.value = text;
+      box.readOnly = true;
+      box.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(box);
+      box.select();
+      const done = document.execCommand('copy');
+      box.remove();
+      return done;
+    }
+  }
   document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) =>
     b.addEventListener('click', async () => {
-      const url = note.dataset.url!;
-      try {
-        await navigator.clipboard.writeText(url);
-        note.textContent = b.dataset.copy!;
-      } catch {
-        note.textContent = note.dataset.manual!.replace('{url}', () => url);
-      }
+      const done = await copy(link);
+      note.textContent = done ? b.dataset.copy! : note.dataset.manual!.replace('{url}', () => link);
     }),
   );
+
+  // Phones have their own share menu, with every app the person uses.
+  const native = $('[data-native]');
+  if (typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches) {
+    native.hidden = false;
+    native.addEventListener('click', () => navigator.share({ title: document.title, text: note.dataset.text, url: link }).catch(() => {}));
+  }
 </script>
 
 <style>
-  .pdf { width: 100%; max-width: 620px; aspect-ratio: 8.5 / 11; box-sizing: border-box; border: 2px solid rgba(26, 20, 16, 0.2); background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .declaration { width: 100%; max-width: 620px; }
+  .paper { box-sizing: border-box; padding: clamp(24px, 3vw, 44px); border: 2px solid rgba(26, 20, 16, 0.2); background: #fff; }
+  .paper h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(28px, 2.6vw, 38px); line-height: 1.15; text-wrap: balance; }
+  .paper p { text-wrap: pretty; }
   .sign { background: var(--ink); color: var(--cream); padding: clamp(24px, 3vw, 40px); }
   .sign .btn { font-size: 22px; }
+  .agree { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; cursor: pointer; line-height: 1.4; }
+  .agree input { width: 28px; height: 28px; margin: 0; accent-color: var(--orange); cursor: pointer; }
+  .thanks { outline: none; }
   h2 { font-size: 22px; line-height: 1.3; }
+  .thanks h2 { font-size: 28px; line-height: 1.2; color: var(--orange); }
   .shares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 8px; }
   .share { display: flex; align-items: center; justify-content: center; min-height: 56px; box-sizing: border-box; padding: 0 16px; border: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: inherit; font-size: 19px; font-weight: 700; text-decoration: none; cursor: pointer; }
   .share:hover { background: var(--ink); color: var(--cream); }
+  .native { grid-column: 1 / -1; background: var(--ink); color: var(--cream); }
+  .native:hover { background: var(--red); }
   .shared { overflow-wrap: anywhere; }
 </style>

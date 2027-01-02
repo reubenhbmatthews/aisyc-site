@@ -42,7 +42,7 @@ age_over: Mais de 25
 bad_email: Digite um e-mail completo, como voce@exemplo.com.
 bad_empty: Preencha este campo.
 need_name: Digite seu nome.
-need_country: Digite seu país.
+need_country: Escolha seu país.
 need_location: Digite sua localização.
 sending: Enviando…
 send_failed: Não foi possível enviar. Verifique sua conexão e tente de novo.
@@ -66,7 +66,10 @@ copied: Copiado
 more: Saiba mais
 download: Baixar
 full_screen: Abrir em tela cheia
-petition_pdf: PDF da petição
+choose_country: Escolha seu país
+label_postcode: Código postal do Reino Unido (opcional)
+need_consent: Marque a caixa para assinar.
+share: Compartilhar
 copy_link: Copiar link
 link_copied: Link copiado.
 insta_copied: Link copiado. Cole no seu story ou na bio do Instagram.

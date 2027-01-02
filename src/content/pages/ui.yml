@@ -40,7 +40,7 @@ age_over: Over 25
 bad_email: Enter a full email address, like you@example.com.
 bad_empty: Fill in this box.
 need_name: Enter your name.
-need_country: Enter your country.
+need_country: Choose your country.
 need_location: Enter your location.
 sending: Sending…
 send_failed: That didn’t send. Check your connection and try again.
@@ -63,7 +63,10 @@ copied: Copied
 more: Find out more
 download: Download
 full_screen: Open full screen
-petition_pdf: Petition PDF
+choose_country: Choose your country
+label_postcode: UK postcode (optional)
+need_consent: Tick the box to sign.
+share: Share
 copy_link: Copy link
 link_copied: Link copied.
 insta_copied: Link copied. Paste it into your Instagram story or bio.

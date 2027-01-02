@@ -1,7 +1,22 @@
 heading: Sign the petition
-petition_pdf: ''
+petition_title: Declaration by young people
+petition_text: |-
+  We are the generation whose lives will be decided by the decisions made about AI today.
+
+  Companies are racing to build AI more intelligent than any human. We have had no say in whether to take that risk.
+
+  Time is short. Anthropic reportedly expects AI developing its own more powerful successors independent of humans as early as this summer.
+
+  At that point, we will have crossed a threshold of no return. In the scenarios predicted by these firms, the majority of our generation will be made permanently obsolete, without economic opportunity. In the worst scenarios predicted by AI scientists, we will face extinction.
+
+  We call for an international treaty to ensure superintelligent AI is not built until there is unequivocal scientific consensus that it is safe.
+ending_uk: The UK holds the G20 presidency. We call on the government to open treaty negotiations now, to protect our jobs, our freedom and our future.
+ending_other: 'We call on {country} to lead the way to treaty negotiations now, to protect our jobs, our freedom and our future.'
+show_label: Show the petition for
 button: Sign the petition
-email_note: Your email will not be made public.
+consent: I’m 13 or over, and I agree to you storing my details to count my signature.
+email_note: We won’t make your name, email or postcode public.
 success: Thanks for signing.
+thanks_text: Now help it grow. Share it with your friends, and join our mailing list to hear what happens next.
 share_heading: Share the petition
 share_text: Sign the AI Safety Youth Coalition petition

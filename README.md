@@ -14,7 +14,7 @@ The code and content for [aisyc.org](https://aisyc.org). Edit the site in **Page
 | A local group | Local groups |
 | Posters, flyers and other downloads | Resources to download |
 | The manifesto PDF | Page text > Resources page and manifesto |
-| The petition PDF | Page text > Petition |
+| The petition text | Page text > Petition |
 | Words and photos on a page | Page text |
 | Our demands, expert figures, quotes and pie chart | Page text > Demands, experts and quotes |
 | WhatsApp link and QR code, mailing list link, contact email, social links | Settings |
@@ -38,6 +38,7 @@ You can also publish from GitHub: **Actions > Publish drafts > Run workflow**.
 - **Local groups:** the map shows the exact place you enter, so use a public meeting place, never a home address. For a group outside the UK, fill in latitude and longitude.
 - **Experts:** the homepage and About us share one list. The bar is drawn from **Low value** and **High value**, so change those as well as **Figure as text**.
 - **Photos:** use JPG, PNG or WebP. They are compressed for you. iPhone HEIC photos need converting first.
+- **Petition:** the UK has its own last paragraph. Every other country gets the other one, with its name filled in. To share one country's version, add its two-letter code to the link: `aisyc.org/petition/?country=br`. The picture shown with shared links is a file in `public/images/share/`, so it doesn't change when you edit the title.
 - **Email templates:** write `{rep}` where it should say MP. It turns into "Representative" for other countries.
 
 ## Translations
@@ -54,7 +55,7 @@ The site is in English, Spanish, Chinese (simplified), Arabic, French and Portug
 
 ## See who filled in a form
 
-In Netlify, open the site and go to **Forms**. There are up to three: `petition`, `start-a-group` and `event-signup`. The event one appears after you publish your first upcoming event. To get an email for each entry, set up form notifications there.
+In Netlify, open the site and go to **Forms**. There are up to three: `petition`, `start-a-group` and `event-signup`. The event one appears after you publish your first upcoming event. Each petition signature has the person's name, email, country, UK postcode (if they gave one), the `version` they signed (UK or International) and the `language` they read it in. Download them as a CSV, and never put that file in this repository, because it's public. To get an email for each entry, set up form notifications there.
 
 ## First-time setup
 

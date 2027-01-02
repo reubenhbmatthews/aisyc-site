@@ -1,6 +1,22 @@
 heading: Assine a petição
+petition_title: Declaração dos jovens
+petition_text: |-
+  Somos a geração cujas vidas serão definidas pelas decisões tomadas hoje sobre a IA.
+
+  As empresas estão correndo para criar uma IA mais inteligente do que qualquer ser humano. Não tivemos voz na decisão de correr esse risco.
+
+  O tempo é curto. Segundo relatos, a Anthropic espera que a IA desenvolva seus próprios sucessores, mais poderosos e sem intervenção humana, já em meados de 2027.
+
+  Nesse momento, teremos cruzado um limiar sem volta. Nos cenários previstos por essas empresas, a maioria da nossa geração se tornará permanentemente obsoleta, sem oportunidades econômicas. Nos piores cenários previstos por cientistas da IA, enfrentaremos a extinção.
+
+  Pedimos um tratado internacional que garanta que a IA superinteligente não seja construída até que haja um consenso científico inequívoco de que ela é segura.
+ending_uk: O Reino Unido ocupa a presidência do G20. Pedimos ao governo que abra agora as negociações do tratado, para proteger nossos empregos, nossa liberdade e nosso futuro.
+ending_other: 'Conclamamos {country} a liderar agora o caminho para as negociações de um tratado, para proteger nossos empregos, nossa liberdade e nosso futuro.'
+show_label: Mostrar a petição para
 button: Assinar a petição
-email_note: Seu e-mail não será divulgado.
+consent: Tenho 13 anos ou mais e concordo que vocês guardem os meus dados para contar a minha assinatura.
+email_note: Não vamos divulgar o seu nome, e-mail ou código postal.
 success: Agradecemos a sua assinatura.
+thanks_text: Agora ajude a petição a crescer. Compartilhe com seus amigos e entre na nossa lista de e-mails para saber o que vem depois.
 share_heading: Compartilhe a petição
 share_text: Assine a petição da AI Safety Youth Coalition
